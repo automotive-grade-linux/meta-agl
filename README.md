@@ -19,7 +19,7 @@ URI: git://git.openembedded.org/meta-openembedded
 
 URI: https://gerrit.automotivelinux.org/gerrit/AGL/meta-renesas
 > branch:   agl-1.0-bsp-1.8.0
-> revision: 0a69b07cfca17d1435f2bc7bf779139c5fac09a3
+> revision: c28172567a6325f5692e5d33b1ae1c1e64e59ddf
 
 Layers
 ------
