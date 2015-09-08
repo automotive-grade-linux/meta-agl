@@ -1,10 +1,20 @@
-meta-agl, the Yocto layer for Automotive Grade Linux Distribution
+gl, the Yocto layer for Automotive Grade Linux Distribution
 =================================================================
 
 This layer's purpose is ... [TBD]
 
+Meta-AGL Layer
+------------------
+
+URI: https://gerrit.automotivelinux.org/gerrit/AGL/meta-agl
+> branch:   master
+> revision: latest
+
+
 Layer Dependencies
 ------------------
+Checkout these layer into the meta-agl-folder:
+cd meta-agl
 
 URI: git://git.yoctoproject.org/poky
 > branch:   dizzy
@@ -19,7 +29,15 @@ URI: git://git.openembedded.org/meta-openembedded
 
 URI: https://gerrit.automotivelinux.org/gerrit/AGL/meta-renesas
 > branch:   agl-1.0-bsp-1.8.0
-> revision: 13a2551505942808752a1721c9a27ce7d35cec33
+> revision: bf30de66badcac7ef82d3758aa44c116ee791a28
+
+
+## Qt5
+
+URI: https://github.com/meta-qt5/meta-qt5.git
+> branch:   dizzy  
+> revision: adeca0db212d61a933d7952ad44ea1064cfca747
+
 
 Layers
 ------
@@ -87,6 +105,7 @@ Supposed Directory Trees of Layers to build
       ${TOPDIR}/
                 meta-agl/
                 meta-openembedded/
+                meta-qt5/
                 poky/
 
 * For R-Car M2
@@ -94,8 +113,169 @@ Supposed Directory Trees of Layers to build
       ${TOPDIR}/
                 meta-agl/
                 meta-openembedded/
+                meta-qt5/
                 meta-renesas/
                 poky/
+
+Prepare Qt5 setup
+------------------
+Add zwo additional layers to 
+./meta-agl/meta-agl/conf/bblayers.conf.sample
+
+-meta-openembedded/meta-ruby
+-meta-qt5
+
+So the bblayers.conf looks something like ->
+
+[...]
+BBLAYERS ?= " \
+  ##OEROOT##/meta \
+  ##OEROOT##/meta-yocto \
+  ##OEROOT##/meta-yocto-bsp \
+  ##OEROOT##/../meta-agl/meta-ivi-common \
+  ##OEROOT##/../meta-agl/meta-agl \
+  ##OEROOT##/../meta-agl/meta-agl-bsp \
+  ##OEROOT##/../meta-openembedded/meta-oe \
+  ##OEROOT##/../meta-openembedded/meta-ruby \
+  ##OEROOT##/../meta-qt5 \
+  "
+[...]
+
+
+For the integration of qt and qt examples two packagegroups have to be added:
+
+  Add the file
+  ./meta-agl/meta-agl/recipes-ivi/packagegroups/packagegroup-agl-ivi-qt5.bb
+
+  with the following content: (Remove the leading spaces before the keywords, like SUMMARY, DESCRIPTION...)
+
+  SUMMARY = "The middlewares for AGL IVI profile"
+  DESCRIPTION = "The set of QT5 components"
+  LICENSE = "MIT"
+
+  PR = "r0"
+
+  inherit packagegroup
+
+  PACKAGES = "\
+    packagegroup-agl-ivi-qt5 \
+  "
+
+  ALLOW_EMPTY_${PN} = "1"
+
+  RDEPENDS_${PN} += "\
+    qtbase \
+    qtbase-dev \
+    qtbase-fonts \
+    qtbase-fonts-pfa \
+    qtbase-fonts-pfb \
+    qtbase-fonts-qpf \
+    qtbase-fonts-ttf-dejavu \
+    qtbase-fonts-ttf-vera \
+    qtbase-plugins \
+    qtbase-staticdev \
+    qtbase-tools \
+    qtdeclarative \
+    qtdeclarative-plugins \
+    qtdeclarative-qmlplugins \
+    qtdeclarative-tools \
+    qtquick1 \
+    qtquick1-plugins \
+    qtquick1-tools \
+    qtwayland \
+    qtwayland-examples \
+    qtwayland-plugins \
+    qtwayland-tools \
+    qtwebkit \
+    qtwebkit-qmlplugins \
+    qtgraphicaleffects-qmlplugins \
+    "
+
+  Add the file
+  ./meta-agl/meta-agl/recipes-ivi/packagegroups/packagegroup-agl-ivi-qt5-examples.bb
+
+  with the following content: (Remove the leading spaces before the keywords, like SUMMARY, DESCRIPTION...)
+
+  SUMMARY = "The middlewares for AGL IVI profile"
+  DESCRIPTION = "The set of QT5 examples"
+  LICENSE = "MIT"
+
+  PR = "r0"
+
+  inherit packagegroup
+
+  PACKAGES = "\
+    packagegroup-agl-ivi-qt5-examples \
+  "
+
+  ALLOW_EMPTY_${PN} = "1"
+
+  RDEPENDS_${PN} += "\
+   qt3d-examples \
+   qtbase-examples \
+   qtconnectivity-examples \
+   qtdeclarative-examples \
+   qtlocation-examples \
+   qtmultimedia-examples \
+   qtquick1-examples \
+   qtscript-examples \
+   qtsensors-examples \
+   qtsvg-examples \
+   qtsystems-examples \
+   qttools-examples \
+   qtwayland-examples \
+   qtxmlpatterns-examples \
+   qtquick1-examples \
+   qtwebkit-examples-examples \
+   "
+
+
+   Now those two have to be added to the file
+  ./meta-agl/meta-agl/recipes-ivi/packagegroups/packagegroup-agl-ivi.bb
+
+  [...]
+  RDEPENDS_${PN} += "\
+    packagegroup-agl-ivi-automotive \
+    packagegroup-agl-ivi-connectivity \
+    packagegroup-agl-ivi-graphics \
+    packagegroup-agl-ivi-multimedia \
+    packagegroup-agl-ivi-navi-lbs \
+    packagegroup-agl-ivi-os-commonlibs \
+    packagegroup-agl-ivi-speech-services \
+    packagegroup-agl-ivi-security \
+    packagegroup-agl-ivi-kernel \
+    packagegroup-agl-ivi-qt5 \
+    packagegroup-agl-ivi-qt5-examples \
+    "
+  [...]
+
+
+
+Two config options in the file
+./meta-qt5/recipes-qt/qt5/qtbase.inc
+have to be added.
+
+Add these lines:
+
+// Adding icu in qtbase.inc, because its necessary to have qtwebkit
+PACKAGECONFIG_ICU ?= "icu"
+// Adding examples in qtbase.inc, because its necessary to have qt examples in rootfs
+PACKAGECONFIG_EXAMPLES ?= "examples"
+
+And add the qto new PACKAGEINFO_XXX to the PACKAGECONFIG variable:
+
+PACKAGECONFIG ?= " \
+[...]
+    ${PACKAGECONFIG_ICU} \
+    ${PACKAGECONFIG_EXAMPLES} \
+"
+
+One config option has to be changed in the file
+./meta-qt5/recipes-qt/qt5/qtbase.inc
+
+Exchange "opengl" with "es2" in qtbase.inc to get this line:
+PACKAGECONFIG_GL ?= "${@base_contains('DISTRO_FEATURES', 'es2', 'gl', '', d)}"
+
 
 Build a QEMU image
 ------------------
@@ -250,3 +430,4 @@ NOTE: To boot weston on porter board, we need keyboard and mouse. (USB2.0 can be
 2. Then weston is booted automatically, and weston-terminal appears.
 
 3. Have fun! :)
+
