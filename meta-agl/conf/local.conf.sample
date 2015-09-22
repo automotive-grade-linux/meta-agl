@@ -85,7 +85,7 @@ MACHINE ??= "qemux86-64"
 # these defaults.
 #
 #DISTRO ?= "poky"
-DISTRO ?= "poky-agl"
+DISTRO ?= "poky-agl-systemd"
 # As an example of a subclass there is a "bleeding" edge policy configuration
 # where many versions are set to the absolute latest code from the upstream
 # source control systems. This is just mentioned here as an example, its not
