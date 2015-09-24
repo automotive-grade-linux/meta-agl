@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a0e1d27_172bb431",
+        "filename": "meta-agl/conf/distro/poky-agl.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 56
+      },
+      "writtenOn": "2015-09-24T14:14:53Z",
+      "side": 1,
+      "message": "What is DISTRO_FEATURES_BACKFILL_CONSIDERED? \nhttp://www.yoctoproject.org/docs/1.6/ref-manual/ref-manual.html#ref-features-backfill",
+      "revId": "02b2db7178a9f8cc20a9da743c85a3cccf0004b7",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
