@@ -52,7 +52,8 @@ Distribution and other platforms for In-Vehicle Infotainment system.
 `meta-agl` is a layer which contains AGL common and middleware packages.
 > meta-agl/meta-agl
 
-`meta-agl-bsp` is a layer which contains required packages to boot AGL distribution on an emulated machine(QEMU).
+`meta-agl-bsp` is a layer which contains required packages to boot AGL
+distribution on an emulated machine(QEMU).
 > meta-agl/meta-agl-bsp
 
 Packagegroups
@@ -60,29 +61,28 @@ Packagegroups
 
 AGL package group design:
 
-These are the top-level packagegroups for AGL Distribution.
-> packagegroup-agl-core  (minimal packages to boot system)
-> packagegroup-agl-ivi   (middlewares for AGL IVI)
-> packagegroup-ivi-common (common packages to AGL and others)
+* packagegroup-agl-core*
 
-Each package group can contain sub-package groups like these.
-> packagegroup-agl-core-multimedia
-> packagegroup-agl-core-connectivity
-> ...
-> packagegroup-agl-ivi-multimedia
-> packagegroup-agl-ivi-connectivity
-> ...
-> packagegroup-ivi-common-multimedia
-> packagegroup-ivi-common-connectivity
+These are for making image ``image-agl-core-minimal`` which is small image just
+capable of allowing a device to boot.
 
-The recipe for `packagegroup-ivi-common-*.bb` will contain common packages to
-AGL Distribution(meta-agl) and other In-Vehicle Infotainment system(e.g. meta-ivi and meta-tizen).
-> directory: meta-agl/meta-ivi-common/recipes-core/packagegroups
-> recipes  : packagegroup-ivi-common-[subsystem].bb
+Subsystem should maintain packagegroup-agl-core-[subsystem].bb which should
+hold sufficient packages to build ``image-agl-core-minimal``.
 
-The "packagegroups-agl-ivi-*" will contain AGL specific middleware packages.
-> directory: meta-agl/meta-agl/recipes-ivi/packagegroups
-> recipes  : packagegroup-agl-ivi-[subsystem].bb
+* packagegroup-agl-ivi*
+
+These are for making image ``image-agl-ivi`` which is baseline for IVI profile
+of AGL distro. 'Baseline' means Service Layer and Operating System Layer defined
+in AGL Spec v1.0. I think this is the same as GENIVI baseline.
+All packages which belong to AppHMI and Application Framework should be put
+into ``meta-agl-demo``.
+
+* packagegroup-ivi-common*
+
+These are for picking up some packages from GENIVI/Tizen/Others. The layer of
+``meta-ivi-common`` has no image to build, all packagegroups are aggregated
+to ``packagegrou-ivi-common-core' and it is included by images,
+``image-agl-ivi.bb`` and ``image-agl-demo-platform.bb``.
 
 Supported Machine
 -----------------
@@ -93,10 +93,9 @@ Supported Machine
 Supported Target of bitbake
 ------------------------
 
-* `agl-image-ivi` The baseline image of AGL Distributions
+* `image-agl-ivi` The baseline image of AGL Distributions
 
-* `agl-image-minimal` For internal use to develop distribution (experimental)
-* `agl-image-weston`  For internal use to develop distribution (experimental)
+* `image-agl-core-minimal` For internal use to develop distribution (experimental)
 
 Supposed Directory Trees of Layers to build
 -------------------------------------------
@@ -128,13 +127,13 @@ You can build a QEMU image using the following steps:
    > $ source poky/oe-init-build-env
 
 3. Build the minimal image of AGL Distribution
-   > $ bitbake agl-image-ivi
+   > $ bitbake image-agl-ivi
 
 4. Run the emulator
-   > $ PATH_TO_POKY/poky/scripts/runqemu agl-image-ivi qemux86-64
+   > $ PATH_TO_POKY/poky/scripts/runqemu image-agl-ivi qemux86-64
 
    For large screen:
-   > $ PATH_TO_POKY/poky/scripts/runqemu agl-image-ivi qemux86-64 bootparams="uvesafb.mode_option=1280x720-32"
+   > $ PATH_TO_POKY/poky/scripts/runqemu image-agl-ivi qemux86-64 bootparams="uvesafb.mode_option=1280x720-32"
 
 5. Some weston samples are available from weston terminal.
 
@@ -249,7 +248,7 @@ You can build a R-Car2 M2 (porter) image using the following steps:
    to 1.2.3 (meta-renesas prefers) from 1.4.1(meta-agl default) by this switch.
 
 4. Build the minimal image of AGL Distribution
-        $ bitbake agl-image-ivi
+        $ bitbake image-agl-ivi
 
 ### Deployment (SDCARD)
 
@@ -266,7 +265,7 @@ NOTE: These instructions are based on GENIVI wiki, [here](http://wiki.projects.g
            $ cd $AGL_TOP/build/tmp/deploy/images/porter
    2. Extract the root file system into the SD-Card
            $ sudo tar --extract --numeric-owner --preserve-permissions --preserve-order \
-           --totals --directory=/media/$SDCARD_LABEL --file=agl-image-ivi-porter.tar.bz2
+           --totals --directory=/media/$SDCARD_LABEL --file=image-agl-ivi-porter.tar.bz2
    3. Copy kernel and DTB into the `/boot` of the SD-Card
            $ sudo cp uImage uImage-r8a7791-porter.dtb /media/$SDCARD_LABEL/boot
 

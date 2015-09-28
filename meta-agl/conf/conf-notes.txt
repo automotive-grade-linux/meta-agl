@@ -1,5 +1,4 @@
 Common targets are:
-    agl-image-ivi
+    image-agl-ivi
 
-    agl-image-minimal
-    agl-image-weston
+    image-agl-core-minimal
