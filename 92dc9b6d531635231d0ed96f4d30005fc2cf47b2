@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a1a2d67_7337a0b1",
+        "filename": "meta-ivi-common/recipes-graphics/wayland/wayland-ivi-extension/apply_weston-1.5.x.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 125
+      },
+      "writtenOn": "2015-10-01T23:52:34Z",
+      "side": 1,
+      "message": "Excellent. These static method needs to be backport for 1.5.",
+      "revId": "92dc9b6d531635231d0ed96f4d30005fc2cf47b2",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
