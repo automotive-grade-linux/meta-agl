@@ -15,4 +15,6 @@ RDEPENDS_${PN} += "\
     alsa-lib \
     alsa-utils \
     gstreamer1.0-meta-base \
+    gstreamer1.0-plugins-base-meta \
+    gstreamer1.0-plugins-good-meta \
     "
