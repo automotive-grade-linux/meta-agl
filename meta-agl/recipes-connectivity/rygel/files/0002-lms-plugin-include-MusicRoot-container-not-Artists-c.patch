@@ -1,0 +1,26 @@
+From e48a58658e58638619b9e81bee109293baa24bcd Mon Sep 17 00:00:00 2001
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Mon, 10 Mar 2014 20:04:16 +0200
+Subject: [PATCH 02/13] lms plugin: include MusicRoot container, not Artists
+ container under the root container
+
+---
+ src/plugins/lms/rygel-lms-root-container.vala | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/plugins/lms/rygel-lms-root-container.vala b/src/plugins/lms/rygel-lms-root-container.vala
+index 67dd5ed..d7307be 100644
+--- a/src/plugins/lms/rygel-lms-root-container.vala
++++ b/src/plugins/lms/rygel-lms-root-container.vala
+@@ -51,7 +51,7 @@ public class Rygel.LMS.RootContainer : Rygel.SimpleContainer {
+         try {
+             this.lms_db = new LMS.Database (db_path);
+ 
+-            this.add_child_container (new Artists ("artists", this, _("Music"), this.lms_db));
++            this.add_child_container (new MusicRoot ("music", this, _("Music"), this.lms_db));
+             this.add_child_container (new AllVideos ("all-videos", this, _("Videos"), this.lms_db));
+             this.add_child_container (new ImageRoot ("images", this, _("Pictures"), this.lms_db));
+ 
+-- 
+1.8.3.1
+

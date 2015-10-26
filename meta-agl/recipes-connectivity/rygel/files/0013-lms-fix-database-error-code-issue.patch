@@ -1,0 +1,25 @@
+From fbf168dd561db4fac8a9d39db2d28a746addb20f Mon Sep 17 00:00:00 2001
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Tue, 13 Jan 2015 14:40:45 +0200
+Subject: [PATCH 13/13] lms: fix database error code issue
+
+---
+ src/plugins/lms/rygel-lms-database.vala | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/plugins/lms/rygel-lms-database.vala b/src/plugins/lms/rygel-lms-database.vala
+index 53eb218..e898d66 100644
+--- a/src/plugins/lms/rygel-lms-database.vala
++++ b/src/plugins/lms/rygel-lms-database.vala
+@@ -107,7 +107,7 @@ public class Rygel.LMS.Database {
+         if (this.db.errcode () != Sqlite.OK) {
+             throw new DatabaseError.OPEN ("Failed to open '%s': %d",
+                                           db_path,
+-                                          this.db.errcode);
++                                          this.db.errcode () );
+         }
+ 
+         this.db.create_function ("contains",
+-- 
+1.8.3.1
+
