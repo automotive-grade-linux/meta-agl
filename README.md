@@ -336,3 +336,4 @@ NOTE: To boot weston on porter board, we need keyboard and mouse. (USB2.0 can be
             $ gst-launch-1.0 filesrc location=./sample.mp4  ! qtdemux name=d d. ! \
             queue ! omxh264dec no-copy=true ! v4l2sink device=/dev/video1 \
             io-mode=userptr d. ! queue ! faad ! alsasink device=hw:0,0
+a
