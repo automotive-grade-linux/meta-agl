@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "da3975d1_9aba3109",
+        "filename": "meta-agl/recipes-multimedia/lightmediascanner/files/session-bus.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 153
+      },
+      "writtenOn": "2015-11-24T16:07:47Z",
+      "side": 1,
+      "message": "OK, thanks.",
+      "parentUuid": "da3975d1_dac0b97e",
+      "range": {
+        "startLine": 6,
+        "startChar": 70,
+        "endLine": 6,
+        "endChar": 86
+      },
+      "revId": "5df8c29acf0c721d73f5fbc65ed1fa1c40169b1a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da3975d1_da0f992d",
         "filename": "meta-agl/recipes-multimedia/lightmediascanner/files/session-bus.service",
         "patchSetId": 1
@@ -161,6 +185,24 @@
       "side": 1,
       "message": "If I understand correctly, the need is a dbus for the session, the user session.\nFor me starting of dbus for sessions is conceptally installed by dbus and I was expecting to found here a RDEPEND on dbus but I\u0027ve just checked dbus recipe and surprisingly found no reference to dbus user session.",
       "parentUuid": "da3975d1_dad9d984",
+      "revId": "5df8c29acf0c721d73f5fbc65ed1fa1c40169b1a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da3975d1_7a378db1",
+        "filename": "meta-agl/recipes-multimedia/lightmediascanner/files/session-bus.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 153
+      },
+      "writtenOn": "2015-11-24T16:07:47Z",
+      "side": 1,
+      "message": "Yes, exactly. LMS, Rygel and MediaManager need dbus user session.",
+      "parentUuid": "da3975d1_fac37d88",
       "revId": "5df8c29acf0c721d73f5fbc65ed1fa1c40169b1a",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
