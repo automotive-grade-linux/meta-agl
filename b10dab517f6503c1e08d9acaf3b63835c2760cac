@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da3975d1_850532c4",
+        "filename": "meta-agl/recipes-connectivity/rygel/rygel_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 153
+      },
+      "writtenOn": "2015-12-08T08:41:06Z",
+      "side": 1,
+      "message": "I saw the same work around in the lightmediascanner recipe. Could you please provide more details? In my opinion it will be better to inherit systemd as this is a standard approach for this case. If there is a bug it is better to fix it in class systemd.",
+      "revId": "b10dab517f6503c1e08d9acaf3b63835c2760cac",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
