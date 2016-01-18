@@ -25,6 +25,10 @@ case "$1" in
                 # template conf for MinnowBoard MAX
                 TEMPLATECONF=$PWD/meta-agl-demo/conf
                 ;;
+        "wandboard")
+                # template conf for MinnowBoard MAX
+                TEMPLATECONF=$PWD/meta-agl-demo/conf
+                ;;
         "qemux86-64")
                 # template conf for QEMU x86-64
                 TEMPLATECONF=$PWD/meta-agl-demo/conf
