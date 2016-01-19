@@ -23,7 +23,7 @@ case "$1" in
                 ;;
         "intel-corei7-64")
                 # template conf for MinnowBoard MAX
-                TEMPLATECONF=$PWD/meta-agl-demo/conf
+                TEMPLATECONF=$PWD/meta-agl-demo/conf/template/$1
                 ;;
         "qemux86-64")
                 # template conf for QEMU x86-64
