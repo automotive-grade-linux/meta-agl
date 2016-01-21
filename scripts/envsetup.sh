@@ -36,6 +36,8 @@ case "$MACHINE" in
                 ;;
         "qemux86-64")
                 ;;
+        "wandboard")
+                ;;
         *)
                 # nothing to do here
                 echo "WARN: '$MACHINE' is not tested by AGL Distro"
