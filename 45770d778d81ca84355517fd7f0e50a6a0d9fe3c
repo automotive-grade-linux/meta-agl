@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a437d4f_8fff95aa",
+        "filename": "meta-agl/recipes-core/systemd/systemd_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 299
+      },
+      "writtenOn": "2016-01-30T16:29:41Z",
+      "side": 1,
+      "message": "SRC_URI +\u003d \"file://e2fsck.conf \\ ...",
+      "revId": "45770d778d81ca84355517fd7f0e50a6a0d9fe3c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a437d4f_af0259b2",
+        "filename": "meta-agl/recipes-core/systemd/systemd_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 299
+      },
+      "writtenOn": "2016-01-30T16:29:41Z",
+      "side": 1,
+      "message": "FILES_${PN} +\u003d \"${sysconfdir}/e2fsck.conf \"",
+      "revId": "45770d778d81ca84355517fd7f0e50a6a0d9fe3c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
