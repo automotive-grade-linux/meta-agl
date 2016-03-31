@@ -7,6 +7,7 @@ inherit packagegroup
 
 PACKAGES = "\
     packagegroup-ivi-common-test \
+    himeno \
     "
 
 ALLOW_EMPTY_${PN} = "1"
