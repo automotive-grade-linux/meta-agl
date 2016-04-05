@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5a2585a7_704d6e72",
+        "filename": "meta-ivi-common/recipes-test/interbench/interbench_0.31.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 107
+      },
+      "writtenOn": "2016-04-05T13:38:13Z",
+      "side": 1,
+      "message": "ok, just sent a new patch set.",
+      "parentUuid": "5a2585a7_70268ebc",
+      "range": {
+        "startLine": 5,
+        "startChar": 32,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "9f522725f3e5bc48511bf017f7cfb3736c25c109",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a2585a7_2d6d4d05",
         "filename": "meta-ivi-common/recipes-test/interbench/interbench_0.31.bb",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2016-04-04T21:58:06Z",
       "side": 1,
       "message": "?? is that needed ??",
+      "revId": "9f522725f3e5bc48511bf017f7cfb3736c25c109",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a2585a7_9030dae9",
+        "filename": "meta-ivi-common/recipes-test/interbench/interbench_0.31.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 107
+      },
+      "writtenOn": "2016-04-05T13:38:13Z",
+      "side": 1,
+      "message": "Just double-checked and the answer is yes.\n\nCC\u003dgcc is hardcoded in upstream Makefile and for cross-compilation it is required to propagate the CC variable environment from shell to make.",
+      "parentUuid": "5a2585a7_2d6d4d05",
       "revId": "9f522725f3e5bc48511bf017f7cfb3736c25c109",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
