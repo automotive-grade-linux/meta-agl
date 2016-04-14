@@ -69,6 +69,24 @@
       "revId": "f8a9dc5f5621fd90b349260fa8a620beca4e2dd5",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a2585a7_b0763605",
+        "filename": "meta-agl/recipes-connectivity/connman-ncurses/connman-ncurses_git.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-04-14T10:55:40Z",
+      "side": 1,
+      "message": "I mean w/o custom do_install. \nBut probably b/c \nnoinst_PROGRAMS \u003d connman_ncurses\nthere is no hook in the Makefile.\n\nLets go with it. +1 .\nThanks.",
+      "parentUuid": "5a2585a7_f06cbe38",
+      "revId": "f8a9dc5f5621fd90b349260fa8a620beca4e2dd5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
