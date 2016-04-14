@@ -87,6 +87,24 @@
       "revId": "f8a9dc5f5621fd90b349260fa8a620beca4e2dd5",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a2585a7_7060ce35",
+        "filename": "meta-agl/recipes-connectivity/connman-ncurses/connman-ncurses_git.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2016-04-14T12:58:17Z",
+      "side": 1,
+      "message": "Yep. I don\u0027t see why there\u0027s the noinst_PROGRAMS. Anyway, you\u0027re right: let\u0027s keep it like this and avoid a patch on upstream Makefile.am ...",
+      "parentUuid": "5a2585a7_b0763605",
+      "revId": "f8a9dc5f5621fd90b349260fa8a620beca4e2dd5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
