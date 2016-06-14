@@ -129,6 +129,10 @@ if [[ -f /lib/systemd/system/connman.service ]]; then
 	sed -i "s|connmand -n\$|connmand -n -I $iface|g" /lib/systemd/system/connman.service
 fi
 
+# also use /proc/net/pnp as the resolv.conf file
+grep -v bootserver /proc/net/pnp >/etc/resolv.conf
+sed -i 's/^domain/search/g' /etc/resolv.conf
+
 # finally, run systemd
 check_debug "Debug point 2. Exit to continue initrd script (run systemd)."
 
