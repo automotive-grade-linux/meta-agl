@@ -1,0 +1,11 @@
+[Unit]
+Description=PulseAudio sound server
+After=dbus.service
+
+[Service]
+ExecStart=/usr/bin/pulseaudio --system --disallow-exit --log-target=syslog
+ExecStop=/usr/bin/pulseaudio --kill
+Type=simple
+
+[Install]
+WantedBy=multi-user.target
