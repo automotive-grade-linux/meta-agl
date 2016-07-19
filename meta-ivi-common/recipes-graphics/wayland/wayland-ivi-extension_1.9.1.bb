@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=176cedb32f48dd58f07e0c1c717b3ea4"
 
 DEPENDS = "weston"
 
-SRC_URI = "git://git.projects.genivi.org/${PN}.git \
+SRC_URI = "https://github.com/GENIVI/${PN}.git \
           "
 SRC_URI_append_wandboard = "file://wandboard_fix_build.patch"
 
