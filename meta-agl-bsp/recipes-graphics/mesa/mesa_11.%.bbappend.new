@@ -1,0 +1,15 @@
+# The gallium-llvm is recommended as software 3D graphics renderer
+GALLIUM_LLVM = "${@bb.utils.contains("MACHINE_FEATURES", 'virtio-gpu', '', 'gallium-llvm', d)}"
+PACKAGECONFIG_append_qemux86 = " gallium ${GALLIUM_LLVM}"
+PACKAGECONFIG_append_qemux86-64 = " gallium ${GALLIUM_LLVM}"
+
+# If virtio-gpu and virglrenderer are available in QEMU, then enable the host GPU acceleration
+PACKAGECONFIG += "${@bb.utils.contains('MACHINE_FEATURES', 'virtio-gpu, 'virgl', '', d)}"
+
+PACKAGECONFIG[virgl] = ""
+
+GALLIUM_VIRGL = "${@bb.utils.contains("MACHINE_FEATURES", 'virgl', 'virgl', '', d)}"
+GALLIUMDRIVERS_append_x86 = "${@bb.utils.contains('PACKAGECONFIG', 'virgl', ',${GALLIUM_VIRGL}', '', d)}"
+GALLIUMDRIVERS_append_x86-64 = "${@bb.utils.contains('PACKAGECONFIG', 'virgl', ',${GALLIUM_VIRGL}', '', d)}"
+
+DRIDRIVERS_append_intel-corei7-64 = ",i965"
