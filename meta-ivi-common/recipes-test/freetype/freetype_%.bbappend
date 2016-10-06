@@ -8,21 +8,29 @@ SRC_URI[ft2demos.sha256sum] = "b076ac52465e912d035f111ede78b88bf3dd186f91a56a54f
 
 PACKAGES =+ "${PN}-demos"
 
+B = "${S}"
+
 do_compile_append () {
-	oe_runmake -C ${WORKDIR}/ft2demos-${PV} TOP_DIR=${WORKDIR}/${BPN}-${PV}
+
+	# [AGL][notforupstream] HOTFIX: find right location of libtool (target-tuple-libtool)
+	sed -i -e "s#/libtool#/*-libtool#g" ${WORKDIR}/ft2demos-${PV}/Makefile
+
+	oe_runmake -C ${WORKDIR}/ft2demos-${PV} TOP_DIR=${WORKDIR}/${BPN}-${PV}/
 }
 
-do_install_append_checkforkrogoth () {
+do_install_append () {
 	install -d -m 0755 ${D}/${bindir}
 	for x in ftbench ftdump ftlint ftvalid ttdebug; do 
 		install -m 0755 ${WORKDIR}/ft2demos-${PV}/bin/$x ${D}/${bindir}
 	done
 }
 
-FILES_${PN}-demos_checkforkrogoth = "\
+FILES_${PN}-demos = "\
    ${bindir}/ftbench \
    ${bindir}/ftdump \
    ${bindir}/ftlint \
    ${bindir}/ftvalid \
    ${bindir}/ttdebug \
 "
+
+RDEPENDS_freetype-demos = "bash"
