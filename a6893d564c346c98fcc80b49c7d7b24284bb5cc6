@@ -22,6 +22,30 @@
       "revId": "a6893d564c346c98fcc80b49c7d7b24284bb5cc6",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a93c517_a01cd46b",
+        "filename": "scripts/.aglsetup_genconfig.bash",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-10-19T09:31:05Z",
+      "side": 1,
+      "message": "Cool - v2 in a few ...",
+      "parentUuid": "5a93c517_9d57c326",
+      "range": {
+        "startLine": 294,
+        "startChar": 91,
+        "endLine": 294,
+        "endChar": 102
+      },
+      "revId": "a6893d564c346c98fcc80b49c7d7b24284bb5cc6",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
