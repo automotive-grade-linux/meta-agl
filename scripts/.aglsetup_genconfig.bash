@@ -123,6 +123,24 @@ function find_feature_dir() {
 	return 1
 }
 
+function process-feature-shortcuts() {
+    TOCHECK=$1
+    debug "processing feature shortcut $TOCHECK"
+    if $(echo "$FEATURES" | grep -q "$TOCHECK" 2>&1 ) ; then
+	featuredir=$(find_feature_dir $TOCHECK)
+	if test -d $featuredir; then
+	    tmpfeatures="$FEATURES $(cat $featuredir/included.inc)"
+	    tmpfeatures_uniq=$(echo $tmpfeatures | sed -e "s/$TOCHECK//g" -e 's/  / /g' | sort -u )
+	    export FEATURES=$tmpfeatures_uniq
+	    debug "Features used: $FEATURES"
+	else
+	    error "No feature directory with this name: $TOCHECK"
+	    exit 1
+	fi
+    fi
+}
+
+
 function usage() {
     cat <<EOF >&2
 Usage: . $SCRIPT [options] [feature [feature [... ]]]
@@ -275,6 +293,9 @@ verbose "Command line arguments: ${GLOBAL_ARGS[@]}"
 
 # the remaining args are the features
 FEATURES="$@"
+process-feature-shortcuts agl-all-features
+process-feature-shortcuts agl-ci-change-features
+process-feature-shortcuts agl-ci-snapshot-features
 
 # validate the machine list
 debug "validating machines list"
@@ -287,14 +308,6 @@ find_machine_dir $MACHINE >/dev/null || error "Machine '$MACHINE' not found in [
 # validate the features list
 debug "validating features list"
 validate_features
-
-if $(echo "$FEATURES" | grep -q 'agl-all-features' 2>&1 ) ; then
-    featuredir=$(find_feature_dir agl-all-features)
-    tmpfeatures="$FEATURES $(cat $featuredir/included.inc)"
-    tmpfeatures_uniq="$(echo $tmpfeatures | sed -e 's/agl-all-features//g' -e 's/  / /g' | sort -u )"
-    export FEATURES=$tmpfeatures_uniq
-    echo "Features used: $FEATURES"
-fi
 
 # validate the features
 for f in $FEATURES; do
