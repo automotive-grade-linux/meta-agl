@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7095c5_82ee8021",
+        "filename": "meta-agl-bsp/meta-fsl-arm/recipes-graphics/weston/weston/weston.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 595
+      },
+      "writtenOn": "2016-11-09T21:36:56Z",
+      "side": 1,
+      "message": "May need to change based on the resolution to https://jira.automotivelinux.org/browse/SPEC-310",
+      "revId": "4a2914526720aab2b22bb8ebd51c7e8d2c7836cc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
