@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7095c5_625ecceb",
+        "filename": "templates/machine/dra7xx-evm/50_local.conf.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-11-10T11:09:49Z",
+      "side": 1,
+      "message": "NACK, because the layer meta-ti sets this already. no need for this.\n\nfrom meta-ti/conf/layer.conf:\nBBFILE_COLLECTIONS +\u003d \"meta-ti\"",
+      "revId": "d49a0fd0c5de9073f2cf4a69d35b55b84d6dcaa5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
