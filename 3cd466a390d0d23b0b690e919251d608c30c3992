@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7095c5_62a1eca8",
+        "filename": "meta-agl-bsp/meta-renesas/recipes-graphics/wayland/weston/weston-renesas.ini",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-11-10T15:00:54Z",
+      "side": 1,
+      "message": "do we need to rotate by 90 ?\n(transform\u003d90   iirc)",
+      "revId": "3cd466a390d0d23b0b690e919251d608c30c3992",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
