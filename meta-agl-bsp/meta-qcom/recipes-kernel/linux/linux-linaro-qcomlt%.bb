@@ -1,5 +1,7 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
+LICENSE = "GPLv2"
+
 # Extra configuration options
 SRC_URI += "file://fanotify.cfg \
             file://uinput.cfg \
