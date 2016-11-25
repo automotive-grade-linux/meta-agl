@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7095c5_136ac41a",
+        "filename": "meta-agl-bsp/meta-renesas/recipes-graphics/wayland/weston/weston-renesas.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 153
+      },
+      "writtenOn": "2016-11-25T16:07:57Z",
+      "side": 1,
+      "message": "Can we also keep the comments with mode? There are very useful for Porter because the board is very picky about screen resolutions. Details are available in AGL JIRA SPEC-298: https://jira.automotivelinux.org/browse/SPEC-298\nThanks, Leon",
+      "revId": "dde4de9bd878ae4787697c8c79805653487718d0",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
