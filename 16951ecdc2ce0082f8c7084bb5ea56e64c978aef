@@ -1,0 +1,9 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: José Bollo <jobol@nonadev.net>
+Code-Review+1: Tadao Tanikawa <tanikawa.tadao@jp.panasonic.com>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Mon, 28 Nov 2016 12:07:49 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/7319
+Project: AGL/meta-agl
+Branch: refs/heads/master
