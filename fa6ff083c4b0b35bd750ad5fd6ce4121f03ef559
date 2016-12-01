@@ -1,0 +1,8 @@
+Code-Review+1: Leon Anavi <leon.anavi@konsulko.com>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Thu, 01 Dec 2016 21:52:11 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/7335
+Project: AGL/meta-agl
+Branch: refs/heads/master
