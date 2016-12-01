@@ -9,6 +9,9 @@ PACKAGECONFIG_append_pn-systemd = " \
    ${@bb.utils.contains('VIRTUAL-RUNTIME_net_manager','systemd','networkd resolved','',d)} \
 "
 
+#Remove unused service (Failed to start)
+PACKAGECONFIG_remove = "hostnamed"
+
 do_install_append() {
     # Install /etc/e2fsck.conf to avoid boot stuck by wrong clock time
     install -m 644 -p -D ${WORKDIR}/e2fsck.conf ${D}${sysconfdir}/e2fsck.conf
