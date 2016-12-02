@@ -26,6 +26,7 @@ AGL_CORE_LAYERS = " \
   ${METADIR}/meta-agl/meta-ivi-common \
   ${METADIR}/meta-agl/meta-agl \
   ${METADIR}/meta-agl/meta-agl-bsp \
+  ${METADIR}/meta-agl/meta-backport \
   "
 
 # These are the direct dependencies of the AGL CORE Layers
