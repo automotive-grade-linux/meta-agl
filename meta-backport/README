@@ -1,0 +1,6 @@
+meta-backport
+============
+
+This layer is contains recipes for backport that are needed temporarily but that should be removed when AGL upgrade to new versions of poky, meta-openembedded, ...
+
+It allows to use so features in advance when needed.
