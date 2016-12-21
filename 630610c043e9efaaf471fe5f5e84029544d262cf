@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da7095c5_b1098b97",
+        "filename": "meta-agl-bsp/meta-renesas/recipes-kernel/linux/linux-renesas_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-12-21T12:16:47Z",
+      "side": 1,
+      "message": "spaces, no tabs to have a unified format, please.",
+      "revId": "630610c043e9efaaf471fe5f5e84029544d262cf",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7095c5_51feef6c",
+        "filename": "meta-agl-bsp/meta-renesas/recipes-kernel/linux/linux/ra2x00.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2016-12-21T12:16:47Z",
+      "side": 1,
+      "message": "CONFIG_CFG80211\u003dm\nCONFIG_MAC80211\u003dm\n\nare also set in the ath9k cfg fragment.\n\n\nPlease separate these 2 lines from both files \nout into a common \u0027cfg_mac_80211.cfg\u0027 .\n\nReasoning: Change like setting these \nas built-ins should lateron be done \nin one single location.",
+      "revId": "630610c043e9efaaf471fe5f5e84029544d262cf",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
