@@ -1,0 +1,9 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review-1: Dominig ar Foll <dominig.arfoll@fridu.net>
+Code-Review+1: Stéphane Desneux <stephane.desneux@iot.bzh>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Wed, 11 Jan 2017 12:46:50 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/8109
+Project: AGL/meta-agl
+Branch: refs/heads/master
