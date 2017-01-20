@@ -21,3 +21,5 @@ IMAGE_INSTALL_append = " \
 SDKIMAGE_FEATURES="dev-pkgs"
 
 
+INHERIT += "buildhistory"
+BUILDHISTORY_COMMIT = "1"
