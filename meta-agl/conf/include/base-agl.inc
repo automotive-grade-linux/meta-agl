@@ -1,9 +1,3 @@
-# AGL global configuration options
-#---------------------------------
-
-# Set DISTRO for AGL
-DISTRO = "poky-agl"
-
 # AGL includes all kernel modules here for ease-of-use during development.
 # Comment this out to be able to select the kernel modules yourself.
 IMAGE_INSTALL_append = " kernel-modules"
@@ -16,5 +10,6 @@ MODULE_TARBALL_DEPLOY ?= "0"
 # Comment out below if want to use QtWebkit
 PACKAGECONFIG_remove_pn-qtquick1 = "webkit"
 
-
 ASSUME_PROVIDED_remove = "tar-native"
+
+include conf/include/agl_${MACHINE}.inc
