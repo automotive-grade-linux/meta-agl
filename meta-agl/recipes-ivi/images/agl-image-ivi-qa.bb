@@ -4,6 +4,8 @@ packages (e.g. commandline tools) for Quality Assurance(QA)."
 
 require agl-image-ivi.bb
 
+LICENSE = "MIT"
+
 IMAGE_INSTALL_append = " \
     packagegroup-agl-test \
     packagegroup-ivi-common-test \
