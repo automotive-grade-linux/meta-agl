@@ -18,3 +18,7 @@ PACKAGECONFIG_remove_pn-qtquick1 = "webkit"
 
 
 ASSUME_PROVIDED_remove = "tar-native"
+
+
+inherit buildhistory
+BUILDHISTORY_COMMIT = "1"
