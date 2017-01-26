@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a6a9dd7_2658e8f9",
+        "filename": "meta-agl-bsp/meta-raspberrypi/recipes-bsp/u-boot/u-boot_%.bbappend",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-01-26T10:27:06Z",
+      "side": 1,
+      "message": "should then probably be \nSRC_URI_remove_sota ?\n\nBut in that case it should better go meta-agl-extra/meta-sota/recipes-bsp/u-boot/u-boot_2016.11.bb .\n\nAgree on the fix itself, just where to apply it.\n\n\nCC: Anton",
+      "revId": "380176c09165d3c7a6c24f054de811ea36f6e4c0",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
