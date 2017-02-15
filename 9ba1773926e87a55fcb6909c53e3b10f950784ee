@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a7ca5a3_552b4ceb",
+        "filename": "meta-agl/recipes-devtools/run-agl-postinsts/run-agl-postinsts/run-agl-postinsts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-02-15T17:57:39Z",
+      "side": 1,
+      "message": "maybe change\n.old\nto\n.old.$(date +%F--%H%M.%S)",
+      "revId": "9ba1773926e87a55fcb6909c53e3b10f950784ee",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a7ca5a3_f5f4d888",
+        "filename": "meta-agl/recipes-devtools/run-agl-postinsts/run-agl-postinsts/run-agl-postinsts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-02-15T17:57:39Z",
+      "side": 1,
+      "message": "any suffix as long as it\u0027s executable ?",
+      "revId": "9ba1773926e87a55fcb6909c53e3b10f950784ee",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a7ca5a3_b5ee60b3",
+        "filename": "meta-agl/recipes-devtools/run-agl-postinsts/run-agl-postinsts/run-agl-postinsts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-02-15T17:57:39Z",
+      "side": 1,
+      "message": "so we\u0027re disabling the unit _and_ deleting the scripts, too.",
+      "revId": "9ba1773926e87a55fcb6909c53e3b10f950784ee",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a7ca5a3_7530c856",
+        "filename": "meta-agl/recipes-devtools/run-agl-postinsts/run-agl-postinsts/run-agl-postinsts.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-02-15T17:57:39Z",
+      "side": 1,
+      "message": "Ok, so it only executs if the path exists ?\nNice!",
+      "revId": "9ba1773926e87a55fcb6909c53e3b10f950784ee",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a7ca5a3_95f1e497",
+        "filename": "meta-agl/recipes-devtools/run-agl-postinsts/run-agl-postinsts_1.0.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-02-15T17:57:39Z",
+      "side": 1,
+      "message": "whitespace",
+      "revId": "9ba1773926e87a55fcb6909c53e3b10f950784ee",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
