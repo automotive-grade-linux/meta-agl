@@ -45,3 +45,11 @@ IMAGE_INSTALL_append_rcar-gen3 = " \
 	omx-user-module \
 	weston-bin \
 "
+
+# Commit united image to OSTree, not just uImage
+OSTREE_KERNEL = "Image"
+
+# OTA-enabled live image
+IMAGE_CLASSES_append_sota = " image_types_uboot sdcard_image-m3ulcb-ota"
+IMAGE_FSTYPES += "${@bb.utils.contains('DISTRO_FEATURES', 'agl-ota', 'm3ulcb-sdimg-ota  ', '', d)}"
+
