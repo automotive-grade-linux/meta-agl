@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a7ca5a3_3817a553",
+        "filename": "meta-agl/recipes-ivi/images/agl-image-ivi.inc",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-02-20T18:54:43Z",
+      "side": 0,
+      "message": "Disappeared in migration. Should be added to .bb",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "cc538eca28979e1eb966f67a6bca9d05456386a1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
