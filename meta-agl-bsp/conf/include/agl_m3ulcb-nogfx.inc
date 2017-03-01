@@ -11,3 +11,5 @@ BBMASK .= "|kernel-module-uvcs-drv|omx-user-module"
 
 # Disable optee in meta-linaro layer
 BBMASK .= "|meta-linaro/meta-optee/recipes-security/optee"
+
+BBMASK .= "|meta-renesas-rcar-gen3/meta-rcar-gen3/recipes-forward-port/"
