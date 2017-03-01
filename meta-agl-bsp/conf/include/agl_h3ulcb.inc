@@ -49,3 +49,4 @@ IMAGE_INSTALL_append_rcar-gen3 = " \
 # Disable optee in meta-linaro layer
 BBMASK .= "|meta-linaro/meta-optee/recipes-security/optee"
 
+BBMASK .= "|meta-renesas-rcar-gen3/meta-rcar-gen3/recipes-forward-port/"
