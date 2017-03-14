@@ -1,4 +1,5 @@
 SUMMARY = "Provides a set of tools for development for AGL DISTRO"
+LICENSE = "MIT"
 
 PR = "r1"
 
