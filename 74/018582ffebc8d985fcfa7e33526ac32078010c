@@ -1,0 +1,8 @@
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+1: ronan Le Martret <ronan@iot.bzh>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 21 Mar 2017 14:33:07 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/8767
+Project: AGL/meta-agl
+Branch: refs/heads/master
