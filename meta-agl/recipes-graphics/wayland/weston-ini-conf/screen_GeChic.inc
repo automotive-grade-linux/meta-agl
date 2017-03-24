@@ -1,0 +1,4 @@
+SCREEN_DELL[name]?="HDMI-A-1"
+SCREEN_DELL[transform]?="270"
+# for 1080p on GeChic 1502i:
+SCREEN_DELL[mode]="173.00 1920 2048 2248 2576 1080 1083 1088 1120 -hsync +vsync"
