@@ -5,9 +5,9 @@
 # Attempt to mount any added block devices and umount any removed devices
 
 
-MOUNT="/bin/mount"
+MOUNT="/bin/mount -o ro"
 PMOUNT="/usr/bin/pmount"
-UMOUNT="/bin/umount"
+UMOUNT="/bin/umount -f"
 for line in `grep -h -v ^# /etc/udev/mount.blacklist /etc/udev/mount.blacklist.d/*`
 do
 	if [ ` expr match "$DEVNAME" "$line" ` -gt 0 ];
