@@ -13,6 +13,7 @@ SRC_URI = "\
 "
 
 RDEPENDS_${PN} = "qtwebkit-qmlplugins"
+PROVIDES += "virtual/webruntime"
 
 do_configure() {
     :
