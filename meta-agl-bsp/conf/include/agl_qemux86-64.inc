@@ -18,6 +18,7 @@ APPEND += "console=ttyS0,115200n8"
 # All boot message will be off
 APPEND += "quiet"
 
-# Build updatable image. Only takes effect when sota.bbclass is inherited
-DISTRO_FEATURES_append = " sota"
+include conf/include/local/sota_qemux86-64.inc
 
+# Image support
+IMAGE_FSTYPES_qemux86-64 += "qcow2 vmdk"
