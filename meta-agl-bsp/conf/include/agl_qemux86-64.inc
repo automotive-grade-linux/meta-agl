@@ -23,3 +23,6 @@ DISTRO_FEATURES_append = " sota"
 
 # Image support
 AGL_EXTRA_IMAGE_FSTYPES = "vmdk.xz"
+
+# Root device
+ROOT_VM = "root=/dev/hda2"
