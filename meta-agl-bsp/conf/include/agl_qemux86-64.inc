@@ -22,3 +22,6 @@ include conf/include/local/sota_qemux86-64.inc
 
 # Image support
 IMAGE_FSTYPES_qemux86-64 += "qcow2 vmdk"
+
+# Root device
+ROOT_VM = "root=/dev/hda2"
