@@ -24,3 +24,6 @@ UBOOT_MACHINE_sota = "qemu-x86_defconfig"
 
 # Image support
 IMAGE_FSTYPES_qemux86-64 += "qcow2 vmdk"
+
+# Root device
+ROOT_VM = "root=/dev/hda2"
