@@ -15,7 +15,7 @@ ALLOW_EMPTY_${PN} = "1"
 USERADD_PACKAGES = "${PN}"
 
 USERADD_PARAM_${PN} = "\
-  -g users -d /home/agl-driver -m -K PASS_MAX_DAYS=-1 agl-driver ; \
-  -g users -d /home/agl-passenger -m -K PASS_MAX_DAYS=-1 agl-passenger \
+  -g users -G display -d /home/agl-driver -m -K PASS_MAX_DAYS=-1 agl-driver ; \
+  -g users -G display -d /home/agl-passenger -m -K PASS_MAX_DAYS=-1 agl-passenger \
 "
 
