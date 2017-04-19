@@ -1,0 +1,7 @@
+WESTONTTY ??= "1"
+WESTONUSER ??= "display"
+WESTONGROUP ??= "display"
+WESTONARGS ?= "--idle-time=4294967"
+WESTONLAUNCHARGS ??= "--tty /dev/tty${WESTONTTY} --user ${WESTONUSER}"
+XDG_RUNTIME_DIR ??= "/run/platform/${WESTONUSER}"
+WESTONSTART ??= "/usr/bin/weston --idle-time=4294967 --tty=${WESTONTTY} --log=${XDG_RUNTIME_DIR}/weston.log"
