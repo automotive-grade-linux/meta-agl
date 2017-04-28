@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_873c5695",
+        "filename": "meta-agl/files/group",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-04-28T12:48:41Z",
+      "side": 1,
+      "message": "weston-launch is not used",
+      "parentUuid": "1a76adc5_47739eb1",
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_47aabed5",
         "filename": "meta-agl/recipes-graphics/wayland/weston-init/weston.service.add",
         "patchSetId": 7
@@ -157,6 +175,30 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_2741c20b",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/files/agl-user-session@.service",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-04-28T12:48:41Z",
+      "side": 1,
+      "message": "yes currently it\u0027s a placeholder to maintain the session. Ideally, this should be a process listening to some events and that should stop whenever an event for end-of-user-session occurs (shutdown, engine shutdown, doors closed ...)",
+      "parentUuid": "1a76adc5_e740aa37",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_a74ab253",
         "filename": "meta-app-framework/recipes-config/agl-login-manager/files/user-config.path",
         "patchSetId": 7
@@ -168,6 +210,30 @@
       "writtenOn": "2017-04-28T08:04:28Z",
       "side": 1,
       "message": "no, use instead  %t (see man systemd.unit)",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_47463e25",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/files/user-config.path",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-04-28T12:48:41Z",
+      "side": 1,
+      "message": "False. Using @DISPLAY_XDG_RUNTIME_DIR@ is correct.\nThis time, this is the XDG_RUNTIME_DIR of the \u0027display\u0027 user, so /run/platform/display and not /run/user/$UID",
+      "parentUuid": "1a76adc5_a74ab253",
       "range": {
         "startLine": 5,
         "startChar": 11,
@@ -203,6 +269,30 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_e74aea26",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/files/user-config.service",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-04-28T12:48:41Z",
+      "side": 1,
+      "message": "same comment as before. Using @DISPLAY_XDG_RUNTIME_DIR@ is mandatory.\n\nWhat could be also possible is to use an environment variable DISPLAY_XDG_RUNTIME_DIR at runtime instead of sed\u0027ing in postinstall (env vars are evaluated in ExecStart). For that, the variable could be defined once for all in a shared environment file.",
+      "parentUuid": "1a76adc5_073e06b9",
+      "range": {
+        "startLine": 5,
+        "startChar": 22,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_c747ae4a",
         "filename": "meta-app-framework/recipes-config/agl-users/agl-users_0.1.bb",
         "patchSetId": 7
@@ -214,6 +304,30 @@
       "writtenOn": "2017-04-28T08:04:28Z",
       "side": 1,
       "message": "There is a confusion with \"real\" users and system users.\n\nI would prefer to add an extra recipe like \"agl-system-users\" or find an existing recipe like \"agl/files/...\"\n\nAlso, the name of \"weston-launch\" isn\u0027t appropriate (at the end at least) for 2 reasons: 1. weston is an example but can be changed while the functionnality is needed, and, 2. launch is an action verb not representing a user role",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_0748462c",
+        "filename": "meta-app-framework/recipes-config/agl-users/agl-users_0.1.bb",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-04-28T12:48:41Z",
+      "side": 1,
+      "message": "Agreed. BTW, why \u0027weston-launch\u0027 is needed ?",
+      "parentUuid": "1a76adc5_c747ae4a",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -265,6 +379,29 @@
         "startChar": 11,
         "endLine": 5,
         "endChar": 23
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_a754f2ca",
+        "filename": "meta-app-framework/recipes-graphics/agl-desktop-config/files/user-weston-term.service",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-04-28T12:48:41Z",
+      "side": 1,
+      "message": "\u0027user-weston-term\u0027 is not appropriate (as the description).\nWe want to launch something like \u0027user-homescreen\u0027 or \u0027user-dekstop\u0027 or \u0027user-app-launcher\u0027. Currently, it\u0027s implmented by weston-terminal, but it\u0027s very temporary.\nThe same applies to the agl-user-session, implemented with sleep. \n\n\u003d\u003e use the proper \u0027generic\u0027 names for services, even if current implementation is fake. It\u0027s easier on the long-term.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 36
       },
       "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
