@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_a78f1275",
+        "filename": "meta-agl/files/group",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "line 51:weston-launch::986:",
+      "parentUuid": "1a76adc5_47739eb1",
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_47aabed5",
         "filename": "meta-agl/recipes-graphics/wayland/weston-init/weston.service.add",
         "patchSetId": 7
@@ -48,6 +66,30 @@
       "writtenOn": "2017-04-28T08:04:28Z",
       "side": 1,
       "message": "%t",
+      "range": {
+        "startLine": 1,
+        "startChar": 29,
+        "endLine": 1,
+        "endChar": 46
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_c78c8e82",
+        "filename": "meta-agl/recipes-graphics/wayland/weston-init/weston.service.add",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "no, because, for us, the user is display (no user session) and XDG_RUNTIME_DIR is set to /run/platform/display.\nThis is why we do not use %t.",
+      "parentUuid": "1a76adc5_47aabed5",
       "range": {
         "startLine": 1,
         "startChar": 29,
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_67e9fa19",
+        "filename": "meta-agl/recipes-ivi/images/agl-image-ivi.bb",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "agl-image-ivi use weston with shell as desktop-shell.so.\nso we need to activate agl-desktop-config to start some  weston-terminal at the start up of agl-image-ivi.",
+      "parentUuid": "1a76adc5_07acc6ec",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_a7b8722b",
         "filename": "meta-agl/recipes-ivi/packagegroups/packagegroup-agl-image-ivi.bb",
         "patchSetId": 7
@@ -94,6 +160,30 @@
       "writtenOn": "2017-04-28T08:04:28Z",
       "side": 1,
       "message": "is there a missing package group?\n\nafter check, yes probably: something like \n\npackagegroup-agl-home\nor\npackagegroup-agl-main\nor\npackagegroup-agl-greeting\nor\npackagegroup-agl-welcome\nor\npackagegroup-agl-start",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 5
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_87ee9621",
+        "filename": "meta-agl/recipes-ivi/packagegroups/packagegroup-agl-image-ivi.bb",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "I can create a new package, but only for one package?\nagl-login-manager",
+      "parentUuid": "1a76adc5_a7b8722b",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -129,6 +219,30 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_27f3020c",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/agl-login-manager_0.1.bb",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "1a76adc5_475cfe25",
+      "range": {
+        "startLine": 15,
+        "startChar": 19,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_27578204",
         "filename": "meta-app-framework/recipes-config/agl-login-manager/agl-login-manager_0.1.bb",
         "patchSetId": 7
@@ -140,6 +254,30 @@
       "writtenOn": "2017-04-28T08:04:28Z",
       "side": 1,
       "message": "don\u0027t use nor ${libdir}/systemd/user neither ${systemd_unitdir}/system\n\nsee \"POKY\"/meta/conf/bitbake.conf and use\n\n    systemd_user_unitdir\nand\n    systemd_system_unitdir",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_47f87ee5",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/agl-login-manager_0.1.bb",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "1a76adc5_27578204",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -186,6 +324,30 @@
       "writtenOn": "2017-04-28T12:48:41Z",
       "side": 1,
       "message": "yes currently it\u0027s a placeholder to maintain the session. Ideally, this should be a process listening to some events and that should stop whenever an event for end-of-user-session occurs (shutdown, engine shutdown, doors closed ...)",
+      "parentUuid": "1a76adc5_e740aa37",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_e7dc2a77",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/files/agl-user-session@.service",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "we need a process up to keep agl-user-session@.service up.\nsleep infinity is neutral but if you have an other idea, you\u0027re welcome.",
       "parentUuid": "1a76adc5_e740aa37",
       "range": {
         "startLine": 15,
@@ -246,6 +408,30 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_07da8678",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/files/user-config.path",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "no @DISPLAY_XDG_RUNTIME_DIR@ is the XDG_RUNTIME_DIR of the user display not the user XDG_RUNTIME_DIR",
+      "parentUuid": "1a76adc5_a74ab253",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_073e06b9",
         "filename": "meta-app-framework/recipes-config/agl-login-manager/files/user-config.service",
         "patchSetId": 7
@@ -280,6 +466,30 @@
       "writtenOn": "2017-04-28T12:48:41Z",
       "side": 1,
       "message": "same comment as before. Using @DISPLAY_XDG_RUNTIME_DIR@ is mandatory.\n\nWhat could be also possible is to use an environment variable DISPLAY_XDG_RUNTIME_DIR at runtime instead of sed\u0027ing in postinstall (env vars are evaluated in ExecStart). For that, the variable could be defined once for all in a shared environment file.",
+      "parentUuid": "1a76adc5_073e06b9",
+      "range": {
+        "startLine": 5,
+        "startChar": 22,
+        "endLine": 5,
+        "endChar": 47
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_a7e63243",
+        "filename": "meta-app-framework/recipes-config/agl-login-manager/files/user-config.service",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "no @DISPLAY_XDG_RUNTIME_DIR@ is the XDG_RUNTIME_DIR of the user display not the user XDG_RUNTIME_DIR",
       "parentUuid": "1a76adc5_073e06b9",
       "range": {
         "startLine": 5,
@@ -340,6 +550,30 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_c7e32e32",
+        "filename": "meta-app-framework/recipes-config/agl-users/agl-users_0.1.bb",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "\"weston-launch\" comes from the upstream\npoky/meta/recipes-graphics/wayland/weston_1.11.0.bb\n\nif we want to add weston-launch to the group of user display, we need to add it first (we don\u0027t want to add dependency on weston)",
+      "parentUuid": "1a76adc5_c747ae4a",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_67749a9c",
         "filename": "meta-app-framework/recipes-graphics/agl-desktop-config/agl-desktop-config_0.1.bb",
         "patchSetId": 7
@@ -363,6 +597,30 @@
     },
     {
       "key": {
+        "uuid": "1a76adc5_67d01a54",
+        "filename": "meta-app-framework/recipes-graphics/agl-desktop-config/agl-desktop-config_0.1.bb",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "1a76adc5_67749a9c",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 62
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a76adc5_8779b695",
         "filename": "meta-app-framework/recipes-graphics/agl-desktop-config/files/user-weston-term.path",
         "patchSetId": 7
@@ -374,6 +632,30 @@
       "writtenOn": "2017-04-28T08:04:28Z",
       "side": 1,
       "message": "%t",
+      "range": {
+        "startLine": 5,
+        "startChar": 11,
+        "endLine": 5,
+        "endChar": 23
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_87d53645",
+        "filename": "meta-app-framework/recipes-graphics/agl-desktop-config/files/user-weston-term.path",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "1a76adc5_8779b695",
       "range": {
         "startLine": 5,
         "startChar": 11,
@@ -420,6 +702,30 @@
       "writtenOn": "2017-04-28T08:04:28Z",
       "side": 1,
       "message": "I\u0027m not sure that it is needed here",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "ee8da6ae6cb5026106221e5cd7e50cceb5acb842",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a76adc5_27ca22a2",
+        "filename": "meta-app-framework/recipes-graphics/agl-desktop-config/files/user-weston-term.service",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-04-28T13:30:05Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "1a76adc5_276ea2ca",
       "range": {
         "startLine": 7,
         "startChar": 0,
