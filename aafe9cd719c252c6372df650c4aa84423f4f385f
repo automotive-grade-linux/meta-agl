@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dad5f5cf_713c7894",
+        "filename": "meta-agl-distro/conf/distro/include/x86_64-tune.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 717
+      },
+      "writtenOn": "2017-05-04T20:15:58Z",
+      "side": 1,
+      "message": "Thanks, that makes sense. I was reading the comment as pertaining to the entire file instead of a single line, which was confusing me.\n\nPerhaps a way to clarify would be a small change in wording (or something to this effect):\n\n# We should not need any tuning includes as the BSP should include the right set already. This include line is just for reference.\n\nAt least for me, I think that would make it clearer about the comment pertaining only to the single line and not to the entire file.",
+      "parentUuid": "dad5f5cf_31cfd0b2",
+      "revId": "aafe9cd719c252c6372df650c4aa84423f4f385f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dad5f5cf_91e6bc43",
         "filename": "meta-agl-distro/conf/distro/poky-agl.conf",
         "patchSetId": 2
