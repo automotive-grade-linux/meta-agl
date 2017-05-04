@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dad5f5cf_31cfd0b2",
+        "filename": "meta-agl-distro/conf/distro/include/x86_64-tune.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-05-04T20:08:19Z",
+      "side": 1,
+      "message": "Meant is the commented-out include below that comment (include conf/machine/include/tune-corei7.inc). This would normally be included for this DEFAULTTUNE to be available at all. \n\nInstead here, the include is actually in the respective BSP for the board as we cannot include this twice (will produce a double-inclusion warning).\n\nNo, we set these variable by intention. BSP\u0027s should only recommend a tuning with ?\u003d so it can be overridden as we do it here for the AGL distro. See the presentation/jira mentioned in the commit message for the reasons why.",
+      "parentUuid": "dad5f5cf_b1e3c032",
+      "revId": "aafe9cd719c252c6372df650c4aa84423f4f385f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dad5f5cf_91e6bc43",
         "filename": "meta-agl-distro/conf/distro/poky-agl.conf",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-05-04T19:46:30Z",
       "side": 1,
       "message": "Unrelated, but I\u0027m guessing this line can now be removed.",
+      "revId": "aafe9cd719c252c6372df650c4aa84423f4f385f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad5f5cf_d1c3e488",
+        "filename": "meta-agl-distro/conf/distro/poky-agl.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-05-04T20:08:19Z",
+      "side": 1,
+      "message": "You\u0027re right. This line is a bugfix for an unrelated issue.\nI will remove this.",
+      "parentUuid": "dad5f5cf_91e6bc43",
       "revId": "aafe9cd719c252c6372df650c4aa84423f4f385f",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
