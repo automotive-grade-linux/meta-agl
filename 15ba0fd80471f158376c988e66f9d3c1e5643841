@@ -16,6 +16,24 @@
       "revId": "15ba0fd80471f158376c988e66f9d3c1e5643841",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad5f5cf_17263c69",
+        "filename": "meta-agl-bsp/meta-rcar-gen3/scripts/setup_mm_packages.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-05-18T07:26:13Z",
+      "side": 1,
+      "message": "Using something like this may help to detect the terminal:\n(extracted from https://github.com/iotbzh/agl-manifest/blob/master/prepare_meta#L85\n\n---------------------------\n\nstdout_in_terminal\u003d0\n[[ -t 1 ]] \u0026\u0026 stdout_in_terminal\u003d1\nfunction color {\n\t[[ $stdout_in_terminal \u003d\u003d 0 ]] \u0026\u0026 return\n\tfor k in $*; do\n\t\tcase $k in\n\t\t\tbold) tput bold 2\u003e/dev/null;;\n\t\t\tnone) tput sgr0 2\u003e/dev/null;;\n\t\t\t*) tput setaf $k 2\u003e/dev/null;;\n\t\tesac\n\tdone\n}\ncolor_green\u003d$(color bold 2)\ncolor_yellow\u003d$(color bold 3)\ncolor_red\u003d$(color bold 1)\ncolor_none\u003d$(color none)\n\nfunction error() {\n\techo \"${color_red}$@${color_none}\" \u003e\u00262\n}\n\nfunction warning() {\n\techo \"${color_yellow}$@${color_none}\" \u003e\u00262\n}\n\nfunction info() {\n\techo \"${color_green}$@${color_none}\" \u003e\u00262\n}\n\nfunction log() {\n\techo \"$@\" \u003e\u00262\n}\n\n---------------------------\n\nThen simply call:\n\ninfo \"something to say\"\nerror \"some error\" \n...",
+      "parentUuid": "dad5f5cf_f7f5b8cb",
+      "revId": "15ba0fd80471f158376c988e66f9d3c1e5643841",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
