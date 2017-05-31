@@ -1,0 +1,8 @@
+[Unit]
+Description=devmon media monitoring
+
+[Service]
+ExecStart=/usr/sbin/devmon
+
+[Install]
+WantedBy=default.target
