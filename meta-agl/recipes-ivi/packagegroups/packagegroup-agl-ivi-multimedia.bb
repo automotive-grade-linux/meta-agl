@@ -14,4 +14,5 @@ RDEPENDS_${PN} += "\
     gstreamer1.0-plugins-base-meta \
     gstreamer1.0-plugins-good-meta \
     lightmediascanner-meta \
+    devmon \
     "
