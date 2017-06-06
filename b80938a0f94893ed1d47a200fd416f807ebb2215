@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dad5f5cf_cb5ec912",
+        "filename": "meta-agl/recipes-support/devmon/devmon_1.1.0.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 109
+      },
+      "writtenOn": "2017-06-06T11:11:50Z",
+      "side": 1,
+      "message": "consider using \"install -d\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "b80938a0f94893ed1d47a200fd416f807ebb2215",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad5f5cf_6b9b1dca",
+        "filename": "meta-agl/recipes-support/devmon/devmon_1.1.0.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 109
+      },
+      "writtenOn": "2017-06-06T11:11:50Z",
+      "side": 1,
+      "message": "${sysconfdir} but remember https://jira.automotivelinux.org/browse/SPEC-505",
+      "range": {
+        "startLine": 23,
+        "startChar": 55,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "b80938a0f94893ed1d47a200fd416f807ebb2215",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
