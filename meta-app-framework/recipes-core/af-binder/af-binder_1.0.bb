@@ -15,7 +15,7 @@ SRC_URI = "${SRC_URI_git} \
            ${SRC_URI_files} \
           "
 
-SRCREV = "8abd9262e343aec71e07388bdf829d4f76d6529e"
+SRCREV = "142f890314a2279a383a70251e1579f277c408e3"
 S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig
