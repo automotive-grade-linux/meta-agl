@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dad5f5cf_bab8702b",
+        "filename": "meta-agl-bsp/conf/include/agl_raspberrypi2.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 153
+      },
+      "writtenOn": "2017-06-19T20:02:25Z",
+      "side": 1,
+      "message": "I prefer to keep it for the same as the reason explained in the rpi3 config file.\n\nThanks, Leon",
+      "parentUuid": "dad5f5cf_9aa00cf6",
+      "revId": "52ba7df8cba22cebcb8a115883e1e1b8bfc301fe",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dad5f5cf_3aa56004",
         "filename": "meta-agl-bsp/conf/include/agl_raspberrypi3.inc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-18T14:52:35Z",
       "side": 1,
       "message": "default value in meta-raspberry is \"Image\". So why don\u0027t you remove this line?",
+      "revId": "52ba7df8cba22cebcb8a115883e1e1b8bfc301fe",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dad5f5cf_1aac1ced",
+        "filename": "meta-agl-bsp/conf/include/agl_raspberrypi3.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 153
+      },
+      "writtenOn": "2017-06-19T20:02:25Z",
+      "side": 1,
+      "message": "I prefer to keep it. AGL-repo follows meta-raspberrypi therefore at certain point if someone changes the value in meta-raspberrypi this will result in the same problem in AGL.",
+      "parentUuid": "dad5f5cf_3aa56004",
       "revId": "52ba7df8cba22cebcb8a115883e1e1b8bfc301fe",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
