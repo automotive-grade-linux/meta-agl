@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "dad5f5cf_3add6043",
+        "filename": "meta-agl-bsp/conf/include/agl_raspberrypi2.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-20T09:40:16Z",
+      "side": 1,
+      "message": "Depends how closely we follow upstream. Leaving KERNEL_IMAGETYPE out ensure whatever default is in upstream is preferred. OTOH a change to KERNEL_IMAGETYPE will for sure break CI as we reference this value in quite a few places. So having it hardcoded ensures we can migrate in a controlled manner.\nThus +1 for defining it.",
+      "parentUuid": "dad5f5cf_bab8702b",
+      "revId": "52ba7df8cba22cebcb8a115883e1e1b8bfc301fe",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dad5f5cf_3aa56004",
         "filename": "meta-agl-bsp/conf/include/agl_raspberrypi3.inc",
         "patchSetId": 2
