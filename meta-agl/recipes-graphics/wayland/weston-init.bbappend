@@ -41,6 +41,26 @@ EOF
 SUBSYSTEM=="input", MODE="0660", GROUP="input", SECLABEL{smack}="^"
 EOF
 
+    # user 'display' must also be able to access /dev/media*
+    cat >${D}${sysconfdir}/udev/rules.d/zz-media.rules <<'EOF'
+SUBSYSTEM=="media", MODE="0660", GROUP="display", SECLABEL{smack}="*"
+EOF
+
+    # user 'display' must also be able to access /dev/v4l-subvideo*
+    cat >${D}${sysconfdir}/udev/rules.d/zz-subvideo.rules <<'EOF'
+SUBSYSTEM=="video4linux", MODE="0660", GROUP="display", SECLABEL{smack}="*"
+EOF
+
+    # user 'display' must also be able to access /dev/uvcs
+    cat >${D}${sysconfdir}/udev/rules.d/zz-uvcs.rules <<'EOF'
+KERNEL=="uvcs", SUBSYSTEM=="misc", MODE="0660", GROUP="display", SECLABEL{smack}="*"
+EOF
+
+    # user 'display' must also be able to access /dev/rgnmm
+    cat >${D}${sysconfdir}/udev/rules.d/zz-rgnmm.rules <<'EOF'
+KERNEL=="rgnmm", SUBSYSTEM=="misc", MODE="0660", GROUP="display", SECLABEL{smack}="*"
+EOF
+
     install -d ${D}${sysconfdir}/tmpfiles.d
     install -Dm755 ${WORKDIR}/weston_tmpfiles.conf ${D}/${libdir}/tmpfiles.d/weston.conf
 
