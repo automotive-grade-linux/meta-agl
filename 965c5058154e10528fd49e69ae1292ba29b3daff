@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9adffdf1_924a3a54",
+        "filename": "meta-agl-bsp/conf/include/agl_imx6-common.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "This file: -2 !",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_f23dc6bc",
+        "filename": "meta-agl-bsp/conf/include/agl_imx6-common.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "NACK - big veto",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_b2473e4b",
+        "filename": "meta-agl-bsp/conf/include/agl_imx6-common.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "The only relevant statements to start with is:\n\nIMAGE_INSTALL_append \u003d \" \\\n    packagegroup-fsl-tools-gpu \\\n    packagegroup-fsl-gstreamer1.0 \\\n    packagegroup-imx-tools-audio \\\n    ${@bb.utils.contains(\u0027DISTRO_FEATURES\u0027, \u0027wayland\u0027, \\\n                         \u0027weston weston-init \\\n                          weston-examples \u0027, \u0027\u0027, d)} \\\n\"\n\nIMAGE_INSTALL_append \u003d \" \\\n    packagegroup-fsl-gstreamer1.0-full \\\n\"\n\nSECURITY_CFLAGS_pn-devil \u003d \"${SECURITY_NO_PIE_CFLAGS}\"\n\n\n\nEverything else is not needed or should not be used here.",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_5274d29b",
+        "filename": "meta-agl-bsp/conf/include/agl_imx6qsabreauto.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "Do not specify TUNE_ARCH .\nIt is a default in our config.",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_7279d692",
+        "filename": "meta-agl-bsp/conf/include/agl_imx6qsabreauto.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "Remove this line.\n# require agl_imx6-common.inc",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_126e4aca",
+        "filename": "meta-agl-bsp/meta-freescale-layer/recipes-graphics/wayland/weston-ini-conf.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "Good !",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_32734eb3",
+        "filename": "meta-agl-bsp/meta-freescale-layer/recipes-kernel/linux/files/cgroup.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "+1",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_d26762e9",
+        "filename": "meta-agl-bsp/meta-freescale-layer/recipes-kernel/linux/files/namespace.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "Good!",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_f264e6e6",
+        "filename": "meta-agl-bsp/meta-freescale-layer/recipes-kernel/linux/linux-fslc-imx_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "Good!",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_9261dad5",
+        "filename": "meta-agl-bsp/meta-freescale-layer/recipes-kernel/linux/linux-fslc-imx_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "Check e.g. the vayu (dra7xx-evm) what .cfg\u0027s are needed. We might just be able to copy most of it.",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_b25e5e11",
+        "filename": "meta-agl/recipes-graphics/wayland/weston-init.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-06-28T09:29:53Z",
+      "side": 1,
+      "message": "Excellent!",
+      "revId": "965c5058154e10528fd49e69ae1292ba29b3daff",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
