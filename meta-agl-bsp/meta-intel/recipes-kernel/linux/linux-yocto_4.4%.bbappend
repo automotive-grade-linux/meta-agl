@@ -1,13 +1,5 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
-# adding most supported USB Bluetooth, Wifiand Ehternet devices
-SRC_URI_append = " file://usb-devices.cfg"
- 
-# adding support for other graphic cards to work on more PC HW
-KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/usb-devices.cfg"
-SRC_URI_append = " file://extra-graphic-devices.cfg"
-KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/extra-graphic-devices.cfg"
-
 # Configurations for Joule
 LINUX_VERSION_INTEL_COMMON_forcevariable = "${@bb.utils.contains('INTEL_MACHINE_SUBTYPE', 'broxton-m', '4.4.36', '4.4.26', d)}"
 KBRANCH_corei7-64-intel-common_forcevariable = "${@bb.utils.contains('INTEL_MACHINE_SUBTYPE', 'broxton-m', 'standard/intel/bxt-rebase;rebaseable=1', 'standard/intel/base', d)}"
