@@ -37,31 +37,30 @@ POST_INSTALL_SCRIPT ?= "${POST_INSTALL_LEVEL}-${PN}.sh"
 EXTRA_WGT_POSTINSTALL ?= ""
 
 do_aglwgt_deploy() {
-    install -d ${D}/usr/AGL/apps
-    install -m 0644 ${B}/package/*.wgt ${D}/usr/AGL/apps/
+    [ "${AGLWGT_INSTALL_${PN}}" = "0" ] && install -d ${D}/usr/AGL/apps/manualinstall \
+    && install -m 0644 ${B}/package/*.wgt ${D}/usr/AGL/apps/manualinstall
+    [ "${AGLWGT_INSTALL_${PN}}" != "0" ] && install -d ${D}/usr/AGL/apps/autoinstall \
+    && install -m 0644 ${B}/package/*.wgt ${D}/usr/AGL/apps/autoinstall
     APP_FILES=""
-    for file in ${D}/usr/AGL/apps/*.wgt;do
+    for file in ${D}/usr/AGL/apps/autoinstall/*.wgt;do
         APP_FILES="${APP_FILES} $(basename $file)";
     done
     install -d ${D}/${sysconfdir}/agl-postinsts
     cat > ${D}/${sysconfdir}/agl-postinsts/${POST_INSTALL_SCRIPT} <<EOF
 #!/bin/sh -e
-INSTALL_RESULT=0
 for file in ${APP_FILES}; do
-    /usr/bin/afm-install install /usr/AGL/apps/\$file
-    if [ $? -ne 0 ]; then
-        echo "Application \$file failed to install"
-        INSTALL_RESULT=1
-    fi
+    /usr/bin/afm-install install /usr/AGL/apps/autoinstall/\$file
 done
 sync
 ${EXTRA_WGT_POSTINSTALL}
-exit $INSTALL_RESULT
 EOF
     chmod a+x ${D}/${sysconfdir}/agl-postinsts/${POST_INSTALL_SCRIPT}
 }
 
-FILES_${PN} += "/usr/AGL/apps/*.wgt ${sysconfdir}/agl-postinsts/${POST_INSTALL_SCRIPT}"
+FILES_${PN} += "/usr/AGL/apps/autoinstall/*.wgt \
+	/usr/AGL/apps/manualinstall/*.wgt \
+	${sysconfdir}/agl-postinsts/${POST_INSTALL_SCRIPT} \
+	"
 
 addtask aglwgt_deploy  before do_package after do_install
 addtask aglwgt_package before do_aglwgt_deploy after do_compile
