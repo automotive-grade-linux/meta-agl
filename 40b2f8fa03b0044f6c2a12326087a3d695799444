@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9adffdf1_c302360b",
+        "filename": "meta-agl/recipes-graphics/wayland/weston-init.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-07-07T17:46:23Z",
+      "side": 1,
+      "message": "Hmm, not sure I read/understand this right (could also just be -Etemperature or -Epebkac):\n\n- reading https://coreos.com/os/docs/latest/using-systemd-and-udev-rules.html  I get the impression that this \u0027triggers\u0027 weston.service. \n- So what if drm is hit and triggers weston.service but tty is not yet setup ?  Just trying to understand the dependencies.",
+      "revId": "40b2f8fa03b0044f6c2a12326087a3d695799444",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
