@@ -17,13 +17,14 @@ DEPENDS_append = " af-binder"
 
 do_aglwgt_package()  {
         cd ${B}
-        make package || ( \
-          bbwarn "Your makefile must support the 'make package' target" ; \
+        make package || \
+	${S}/conf.d/autobuild/agl/autobuild package BUILD_DIR=${B} DEST=${B}/package || \
+	( bbwarn "Your makefile must support the 'make package' target" ; \
           bbwarn "and generate a .wgt file using wgtpack in the"; \
           bbwarn "subfolder ./package/ !" ; \
           bbwarn "Fix your package as it will not work within the SDK" ; \
           bbwarn "See: https://wiki.automotivelinux.org/troubleshooting/app-recipes" \
-                        )
+        )
 }
 
 python () {
