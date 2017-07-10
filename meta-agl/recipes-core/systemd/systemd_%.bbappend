@@ -20,3 +20,4 @@ do_install_append() {
 }
 
 FILES_${PN} += "${sysconfdir}/e2fsck.conf "
+PACKAGECONFIG_remove = "timesyncd"
