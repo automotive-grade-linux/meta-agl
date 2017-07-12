@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9adffdf1_09105d4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-07-12T16:33:57Z",
+      "side": 1,
+      "message": "Can we tie it to a jira issue ? Please add \"Bug-AGL\" tag. \nTnx.",
+      "revId": "96e469f944e525198af828c3e0f72720e821f9ea",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
