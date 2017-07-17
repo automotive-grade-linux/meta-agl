@@ -33,6 +33,24 @@
       "revId": "f6190099599d463b28b60aa22a20652ed5e1d3af",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9adffdf1_84875461",
+        "filename": "meta-agl-bsp/conf/include/agl_qemux86-64.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 617
+      },
+      "writtenOn": "2017-07-17T20:11:47Z",
+      "side": 1,
+      "message": "What do you mean by \"prefer to not enforce it\". I don\u0027t understand this comment.",
+      "parentUuid": "9adffdf1_9e5481cb",
+      "revId": "f6190099599d463b28b60aa22a20652ed5e1d3af",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
