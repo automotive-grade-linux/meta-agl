@@ -1,0 +1,10 @@
+Code-Review+1: Martin Kelly <mkelly@xevo.com>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 18 Jul 2017 14:10:26 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/10223
+Project: AGL/meta-agl
+Branch: refs/heads/dab
