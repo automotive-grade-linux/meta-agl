@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ac10518_4db679de",
+        "filename": "meta-agl-bsp/meta-raspberrypi/recipes-kernel/linux/linux-raspberrypi/0002-faytech-fix-rpi.patch",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-08-02T13:41:08Z",
+      "side": 0,
+      "message": "This patch needs to be checked if it is upstream. if not we need to keep it.",
+      "revId": "ff41f296b133efc00cebe90d37123379af90f7f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac10518_0db071dc",
+        "filename": "meta-agl-bsp/meta-raspberrypi/recipes-kernel/linux/linux-raspberrypi_%.bbappend",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-08-02T13:41:08Z",
+      "side": 0,
+      "message": "We need to keep this.",
+      "revId": "ff41f296b133efc00cebe90d37123379af90f7f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac10518_6dbb35c5",
+        "filename": "meta-agl-bsp/meta-raspberrypi/recipes-kernel/linux/linux-raspberrypi_%.bbappend",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-08-02T13:41:08Z",
+      "side": 0,
+      "message": "Depending on the kernel version, these files are not needed anymore.",
+      "revId": "ff41f296b133efc00cebe90d37123379af90f7f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac10518_2db52dcd",
+        "filename": "meta-agl/recipes-core/packagegroups/nativesdk-packagegroup-sdk-host.bbappend",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-08-02T13:41:08Z",
+      "side": 0,
+      "message": "why is this removed ? is it already included ?",
+      "revId": "ff41f296b133efc00cebe90d37123379af90f7f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac10518_cdc9095c",
+        "filename": "meta-agl/recipes-graphics/wayland/weston_%.bbappend",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-08-02T13:41:08Z",
+      "side": 0,
+      "message": "is this patch upstream ?",
+      "revId": "ff41f296b133efc00cebe90d37123379af90f7f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac10518_edc64549",
+        "filename": "meta-app-framework/recipes-core/af-main/af-main_1.0.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-08-02T13:41:08Z",
+      "side": 0,
+      "message": "@Jose: is this change fine ?",
+      "revId": "ff41f296b133efc00cebe90d37123379af90f7f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ac10518_8dc30138",
+        "filename": "meta-ivi-common/recipes-core/packagegroups/packagegroup-ivi-common-core-multimedia.bb",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-08-02T13:41:08Z",
+      "side": 0,
+      "message": "why is alsa-lib removed ? pkg no longer there ?",
+      "revId": "ff41f296b133efc00cebe90d37123379af90f7f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
