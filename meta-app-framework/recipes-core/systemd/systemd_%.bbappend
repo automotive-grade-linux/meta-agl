@@ -16,5 +16,8 @@
 do_install_prepend() {
 	mv ${WORKDIR}/udev-smack-default.rules ${WORKDIR}/55-smack-default.rules || true
 	mv ${WORKDIR}/touchscreen.rules ${WORKDIR}/55-touchscreen.rules || true
+	# FIXME: this is for verifying the issue ... proper fix required
+	sed -i -e 's#GROUP="dialout"#GROUP="tty"#g' ${WORKDIR}/55-touchscreen.rules || true
+	cat ${WORKDIR}/55-touchscreen.rules
 }
 
