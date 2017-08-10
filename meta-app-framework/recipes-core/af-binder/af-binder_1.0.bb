@@ -15,7 +15,7 @@ SRC_URI = "${SRC_URI_git} \
            ${SRC_URI_files} \
           "
 
-SRCREV = "b2a1f5f40ec0663d57a18f97e04d1ce4901af468"
+SRCREV = "38dab18424804033b160a2bacc1afc68325359e4"
 PV = "dab+git${SRCPV}"
 
 S = "${WORKDIR}/git"
