@@ -15,14 +15,14 @@ SRC_URI = "${SRC_URI_git} \
            ${SRC_URI_files} \
           "
 
-SRCREV = "8406a51db98b563a4562f26de8338efc0478aff2"
+SRCREV = "f57f26b6f498a6209e72547d6cddc7a41f7987b2"
 PV = "master+git${SRCPV}"
 
 S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig
 
-EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=1"
+EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=1 -DINCLUDE_MONITORING=ON"
 CFLAGS_append_agl-devel = " -DAGL_DEVEL"
 
 pkg_postinst_${PN}() {
@@ -35,6 +35,8 @@ pkg_postinst_${PN}() {
 PACKAGES += "${PN}-tools ${PN}-meta"
 
 FILES_${PN} += "${datadir}"
+
+FILES_${PN}_append_agl-devel = " ${libdir}/afb/monitoring"
 
 ALLOW_EMPTY_${PN}-meta = "1"
 
