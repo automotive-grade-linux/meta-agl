@@ -13,3 +13,6 @@ OSTREE_BOOTLOADER ?= "u-boot"
 AGL_DEFAULT_IMAGE_FSTYPES := "wic hddimg"
 INITRD_LIVE = "${DEPLOY_DIR_IMAGE}/${INITRD_IMAGE_LIVE}-${MACHINE}.ext4.gz"
 NOISO = "1"
+
+# automagically find partition regardless of way it is attached (sda2, vda2 and so on)
+ROOT_VM = "root=PARTUUID=${DISK_SIGNATURE}-02"
