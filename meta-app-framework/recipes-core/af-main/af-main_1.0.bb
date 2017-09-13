@@ -84,6 +84,8 @@ do_install_append_porter() {
 }
 
 pkg_postinst_${PN}() {
+    # Fail on error.
+    set -e
     if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
         for SYS in "system" "user";do
            for DEST in "sockets.target.wants" "default.target.wants" ".";do
@@ -98,6 +100,8 @@ pkg_postinst_${PN}() {
 }
 
 pkg_postinst_${PN}_smack() {
+    # Fail on error.
+    set -e
     if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
         for SYS in "system" "user";do
            for DEST in "sockets.target.wants" "default.target.wants" ".";do
