@@ -25,7 +25,9 @@ inherit cmake pkgconfig
 EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=ON -DINCLUDE_MONITORING=ON"
 
 pkg_postinst_${PN}() {
-	mkdir -p "$D${libdir}/afb"
+    # Fail on error.
+    set -e
+    mkdir -p "$D${libdir}/afb"
 }
 
 #############################################
