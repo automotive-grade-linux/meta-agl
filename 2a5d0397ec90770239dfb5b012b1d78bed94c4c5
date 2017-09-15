@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ac10518_992b3e82",
+        "filename": "meta-agl-bsp/meta-rcar-gen3/recipes-graphics/virtual-gles-user-module/virtual-gles-user-module.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-09-15T17:06:29Z",
+      "side": 1,
+      "message": "we might need the ALLOW_EMPTY_${PN} \u003d \"1\" flag ?",
+      "revId": "2a5d0397ec90770239dfb5b012b1d78bed94c4c5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
