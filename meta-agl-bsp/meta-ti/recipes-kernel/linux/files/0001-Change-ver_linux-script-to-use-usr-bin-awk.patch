@@ -1,0 +1,34 @@
+From 7b8b600df175baa778a4025d5002bfb3ba9aa04c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Jan-Simon=20M=C3=B6ller?= <jsmoeller@linuxfoundation.org>
+Date: Sun, 8 Oct 2017 08:39:46 +0200
+Subject: [PATCH] Change ver_linux script to use /usr/bin/awk
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The ver_linux script in the linux kernel still hardcodes
+#!/bin/awk . This fails the installation check as awk is in
+/usr/bin. Fix it by changing the script.
+
+References:
+https://lists.yoctoproject.org/pipermail/meta-intel/2017-January/004519.html
+https://patchwork.openembedded.org/patch/136699/
+http://git.yoctoproject.org/cgit/cgit.cgi/yocto-kernel-cache/commit/?h=yocto-4.9&id=d0e0a36eec57f5dfa02045776c69092c145f5000
+Signed-off-by: Jan-Simon Möller <jsmoeller@linuxfoundation.org>
+---
+ scripts/ver_linux | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/ver_linux b/scripts/ver_linux
+index 430b201..b51de8a 100755
+--- a/scripts/ver_linux
++++ b/scripts/ver_linux
+@@ -1,4 +1,4 @@
+-#!/bin/awk -f
++#!/usr/bin/awk -f
+ # Before running this script please ensure that your PATH is
+ # typical as you use for compilation/installation. I use
+ # /bin /sbin /usr/bin /usr/sbin /usr/local/bin, but it may
+-- 
+2.1.4
+
