@@ -41,6 +41,6 @@ PREFERRED_PROVIDER_u-boot-mxsboot-native = "u-boot-imx"
 
 # force generate sdcard image also
 
-AGL_DEFAULT_IMAGE_FSTYPES := "sdcard.xz"
+AGL_DEFAULT_IMAGE_FSTYPES = "sdcard.xz"
 AGL_DEFAULT_INITRAMFS_FSTYPES := ""
 
