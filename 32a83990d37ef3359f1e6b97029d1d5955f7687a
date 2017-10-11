@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1acb0d3e_ab54a921",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 299
+      },
+      "writtenOn": "2017-10-11T02:28:38Z",
+      "side": 1,
+      "message": "please remove upper 2 lines.",
+      "revId": "32a83990d37ef3359f1e6b97029d1d5955f7687a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
