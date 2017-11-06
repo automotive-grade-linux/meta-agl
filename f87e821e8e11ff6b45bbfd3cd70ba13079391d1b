@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabed58f_7ded118b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-06T20:59:39Z",
+      "side": 1,
+      "message": "Please fix also your author \n(git commit --amend --reset-author)",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 42
+      },
+      "revId": "f87e821e8e11ff6b45bbfd3cd70ba13079391d1b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_ddfbdd45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-06T20:59:39Z",
+      "side": 1,
+      "message": "-double\n+duplicate",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "f87e821e8e11ff6b45bbfd3cd70ba13079391d1b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_1d02d53e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-06T20:59:39Z",
+      "side": 1,
+      "message": "why ? what does it fix ?",
+      "revId": "f87e821e8e11ff6b45bbfd3cd70ba13079391d1b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_3dff9936",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-11-06T20:59:39Z",
+      "side": 1,
+      "message": "If there is a jira, mention it (Bug-AGL: SPEC-XYZ)",
+      "revId": "f87e821e8e11ff6b45bbfd3cd70ba13079391d1b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
