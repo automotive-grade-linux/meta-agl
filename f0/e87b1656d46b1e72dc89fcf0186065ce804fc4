@@ -1,0 +1,9 @@
+Code-Review+1: ronan Le Martret <ronan.lemartret@iot.bzh>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 07 Nov 2017 10:56:49 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/11729
+Project: AGL/meta-agl
+Branch: refs/heads/master
