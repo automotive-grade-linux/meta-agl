@@ -1,0 +1,8 @@
+[Socket]
+SmackLabel=*
+ListenStream=%t/apis/ws/ahl-4a
+FileDescriptorName=ahl-4a
+Service=afm-service-agl-service-audio-4a@1.0.service
+
+[Install]
+WantedBy=sockets.target

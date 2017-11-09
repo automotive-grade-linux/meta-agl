@@ -1,0 +1,32 @@
+[Unit]
+Description=AGL High Level Interface for Audio
+Wants=sockets.target
+
+[Service]
+SuccessExitStatus=0 SIGKILL
+
+WorkingDirectory=-%h/app-data/agl-service-audio-4a
+ExecStartPre=/bin/mkdir -p %h/app-data/agl-service-audio-4a
+Environment=PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/libexec/agl/agl-service-audio-4a
+
+Environment=LD_LIBRARY_PATH=$ORIGIN/lib
+SyslogIdentifier=afbd-agl-service-audio-4a
+StandardInput=null
+StandardOutput=journal
+StandardError=journal
+
+ExecStart=/usr/bin/afb-daemon \
+	--name afbd-agl-service-audio-4a \
+	--rootdir=/usr/libexec/agl/agl-service-audio-4a \
+	--workdir=%h/app-data/agl-service-audio-4a \
+	--port=10000 \
+	--token=HELLO \
+	--verbose \
+        --ldpath=/usr/libexec/agl/afb-aaaa/lib/:/usr/libexec/agl/4a-alsa-core/lib/ \
+	--monitoring \
+		--roothttp=. \
+			--binding=/usr/libexec/agl/agl-service-audio-4a/lib/afb-audiohighlevel.so \
+			--ws-server=sd:ahl-4a \
+	
+[Install]
+WantedBy=default.target
