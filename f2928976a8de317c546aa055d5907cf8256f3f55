@@ -128,6 +128,30 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_0b204b48",
+        "filename": "meta-app-framework/recipes-multimedia/4a-alsa-core/4a-alsa-core_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_ab525f11",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_0bafebe4",
         "filename": "meta-app-framework/recipes-multimedia/4a-alsa-core/4a-alsa-core_git.bb",
         "patchSetId": 9
@@ -214,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_8b2c3b4c",
+        "filename": "meta-app-framework/recipes-multimedia/4a-alsa-core/4a-alsa-core_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "htdocs is not html documentation,  it\u0027s ui for test in html.",
+      "parentUuid": "dabed58f_2b3e6fb9",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_cb4a3355",
         "filename": "meta-app-framework/recipes-multimedia/4a-alsa-core/4a-alsa-core_git.bb",
         "patchSetId": 9
@@ -248,6 +296,30 @@
       "writtenOn": "2017-11-09T12:18:45Z",
       "side": 1,
       "message": "Wrong SRC_URI",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 87
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_cb19d323",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_8b743b9d",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -323,6 +395,30 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_2b1d0f10",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_eb47f749",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_6b7307b2",
         "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
         "patchSetId": 9
@@ -334,6 +430,30 @@
       "writtenOn": "2017-11-09T12:18:45Z",
       "side": 1,
       "message": "As these are the defaults, cmake should handle this already fine. So why do we need it?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_2bf66fd8",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "I\u0027m going to use path: ${libexecdir}/agl for the bending system library",
+      "parentUuid": "dabed58f_6b7307b2",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -369,6 +489,30 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_eb1617f1",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "We must ask to Fulup for this part",
+      "parentUuid": "dabed58f_2bac2fed",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_2b650fe1",
         "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
         "patchSetId": 9
@@ -392,6 +536,30 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_cb0233b4",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "htdocs is not html documentation,  it\u0027s ui for test in html.",
+      "parentUuid": "dabed58f_2b650fe1",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_ebb5b731",
         "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
         "patchSetId": 9
@@ -403,6 +571,24 @@
       "writtenOn": "2017-11-09T12:16:17Z",
       "side": 1,
       "message": "Trailing whitespace.",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_ebfff7a8",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_ebb5b731",
       "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
@@ -466,6 +652,24 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_ab31ffa3",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/files/asound.conf.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_8b82fb50",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_8b9bdbc8",
         "filename": "meta-app-framework/recipes-multimedia/4a-hal-unicens/4a-hal-unicens_git.bb",
         "patchSetId": 9
@@ -477,6 +681,30 @@
       "writtenOn": "2017-11-09T12:18:45Z",
       "side": 1,
       "message": "Please use the new variables for the git branch:\nbranch\u003d${AGL_BRANCH}\"\n\nAlso (at your option) \n\n- either use \n  SRCREV  \u003d \"${AGL_DEFAULT_REVISION}\"\n-- If we\u0027re not on a release, it will default to ${AUTOREV}\n-- If we cut a release, it uses the tagged revision (HEAD of \n  the repo at time of tagging) e.g. tag \u0027eel_4.99.3\u0027 \n- or use a fixed revision\n  SRCREV \u003d \"1783975839457a8....\"\n\n\nJust plain ${AUTOREV} is not an option for reproducability reasons.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_6b2b0731",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-unicens/4a-hal-unicens_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_8b9bdbc8",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -529,6 +757,24 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_8bd3db37",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-unicens/4a-hal-unicens_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "htdocs is not html documentation,  it\u0027s ui for test in html.",
+      "parentUuid": "dabed58f_6b81c749",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_ab87bf60",
         "filename": "meta-app-framework/recipes-multimedia/4a-hal-unicens/4a-hal-unicens_git.bb",
         "patchSetId": 9
@@ -563,6 +809,24 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_4b26436a",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-unicens/4a-hal-unicens_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_ab87bf60",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_4ba5e302",
         "filename": "meta-app-framework/recipes-multimedia/agl-service-audio-4a/agl-service-audio-4a_git.bb",
         "patchSetId": 9
@@ -574,6 +838,30 @@
       "writtenOn": "2017-11-09T12:18:45Z",
       "side": 1,
       "message": "Please use the new variables for the git branch:\nbranch\u003d${AGL_BRANCH}\"\n\nAlso (at your option) \n\n- either use \n  SRCREV  \u003d \"${AGL_DEFAULT_REVISION}\"\n-- If we\u0027re not on a release, it will default to ${AUTOREV}\n-- If we cut a release, it uses the tagged revision (HEAD of \n  the repo at time of tagging) e.g. tag \u0027eel_4.99.3\u0027 \n- or use a fixed revision\n  SRCREV \u003d \"1783975839457a8....\"\n\n\nJust plain ${AUTOREV} is not an option for reproducability reasons.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_abd81f54",
+        "filename": "meta-app-framework/recipes-multimedia/agl-service-audio-4a/agl-service-audio-4a_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-09T13:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabed58f_4ba5e302",
       "range": {
         "startLine": 9,
         "startChar": 0,
