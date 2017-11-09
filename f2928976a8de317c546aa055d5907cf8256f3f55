@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabed58f_4b7c0373",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2017-11-09T12:16:17Z",
+      "side": 1,
+      "message": "OK, now we\u0027re going backwards on this? ;)",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_6baa27d6",
+        "filename": "meta-app-framework/recipes-multimedia/4a-alsa-core/4a-alsa-core_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2017-11-09T12:16:17Z",
+      "side": 1,
+      "message": "Here and elsewhere, why does this source not include a license?  This is counter to the whole point of LIC_FILES_CHKSUM, to ensure that a package does not change the license without us becoming aware of it.",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_0bafebe4",
+        "filename": "meta-app-framework/recipes-multimedia/4a-alsa-core/4a-alsa-core_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2017-11-09T12:16:17Z",
+      "side": 1,
+      "message": "Here and elsewhere, this should just be DEPENDS \u003d \"foo bar baz\".  This is not a bbappend, this is the recipe itself.",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_cbb8f32c",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2017-11-09T12:16:17Z",
+      "side": 1,
+      "message": "This should jsut be:\nSRC_URI \u003d \"gitsm://... \\\n           file://asound.conf.template\"",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_ebb5b731",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2017-11-09T12:16:17Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_8b82fb50",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/files/asound.conf.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2017-11-09T12:16:17Z",
+      "side": 1,
+      "message": "Here and elsewhere in the file, trailing whitespace.",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_ab87bf60",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-unicens/4a-hal-unicens_git.bb",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2017-11-09T12:16:17Z",
+      "side": 1,
+      "message": "Trailing whitespace",
+      "revId": "f2928976a8de317c546aa055d5907cf8256f3f55",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
