@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_cb80f38d",
+        "filename": "meta-app-framework/classes/afb-system-cmake.bbclass",
+        "patchSetId": 15
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-10T07:52:47Z",
+      "side": 1,
+      "message": "From https://www.gnu.org/prep/standards/html_node/Directory-Variables.html\n\"The directory for installing executable programs to be run by other programs rather than by users.\"\n\nThis Libraries are resource for application widget.\nThis Libraries are \"binding system\" Unlike the \"binding application\".\n\"binding system\" are only used by widget.\n\"binding system\" are packaging into rpm files.\n\n\"binding system\" be separate from the system.",
+      "parentUuid": "dabed58f_6b11c7ab",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 66
+      },
+      "revId": "802ce4c87c07690213a588761dc7133a046f403c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_0b260b17",
         "filename": "meta-app-framework/classes/afb-system.bbclass",
         "patchSetId": 15
@@ -82,6 +106,24 @@
       "writtenOn": "2017-11-09T20:46:24Z",
       "side": 1,
       "message": "As this file is for the M3 only:\nCOMPATIBLE_MACHINE \u003d \"m3ulcb\"\nPACKAGE_ARCH \u003d \"${MACHINE_ARCH}\"\n\nAnd then it is no longer 4a-hal-reference but \u0027only\u0027 4a-hal-m3ulcb.",
+      "revId": "802ce4c87c07690213a588761dc7133a046f403c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_eb7db7b2",
+        "filename": "meta-app-framework/recipes-multimedia/4a-hal-reference/4a-hal-reference_git.bb",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-10T07:52:47Z",
+      "side": 1,
+      "message": "For now we have only one HAL here (M3) (HDA-intel and USB-Device are not activate yet).\nBut we should add all the reference HAL here.",
+      "parentUuid": "dabed58f_6b88e7e7",
       "revId": "802ce4c87c07690213a588761dc7133a046f403c",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
