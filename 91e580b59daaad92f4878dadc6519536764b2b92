@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_0bf84b7b",
+        "filename": "meta-app-framework/classes/afb-system-cmake.bbclass",
+        "patchSetId": 13
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2017-11-10T07:52:47Z",
+      "side": 1,
+      "message": "We don\u0027t use prefix /usr to install the lib and the resources for the binding system lib.\n\n\n\nbut prefix /usr/libexec/agl .\n\nhttps://www.gnu.org/prep/standards/html_node/Directory-Variables.html\nlibexecdir:\nThe directory for installing executable programs to be run by other programs rather than by users.",
+      "parentUuid": "dabed58f_eb729748",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 66
+      },
+      "revId": "91e580b59daaad92f4878dadc6519536764b2b92",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_8b8f5b23",
         "filename": "meta-app-framework/classes/afb-system.bbclass",
         "patchSetId": 13
