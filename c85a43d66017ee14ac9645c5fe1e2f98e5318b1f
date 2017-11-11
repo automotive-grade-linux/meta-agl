@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dabed58f_2cc1a580",
+        "filename": "meta-app-framework/classes/afb-system-cmake.bbclass",
+        "patchSetId": 27
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-11-11T16:45:47Z",
+      "side": 1,
+      "message": "dependency on alsa shouldn\u0027t be here: it\u0027s not something related to the class, but to a specific package.",
+      "revId": "c85a43d66017ee14ac9645c5fe1e2f98e5318b1f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
