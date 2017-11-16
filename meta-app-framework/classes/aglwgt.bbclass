@@ -13,7 +13,7 @@
 DEPENDS_append = " af-main-native"
 
 # for bindings  af-binder is required.
-DEPENDS_append = " af-binder"
+DEPENDS_append = " af-binder af-binder-native"
 
 do_aglwgt_package()  {
         cd ${B}
