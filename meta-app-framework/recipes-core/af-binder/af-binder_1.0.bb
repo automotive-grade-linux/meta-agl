@@ -31,7 +31,7 @@ pkg_postinst_${PN}() {
 #############################################
 # setup package
 #############################################
-PACKAGES += "${PN}-tools ${PN}-meta"
+PACKAGES =+ "${PN}-tools ${PN}-meta"
 
 FILES_${PN} += "${datadir}"
 
@@ -41,6 +41,9 @@ ALLOW_EMPTY_${PN}-meta = "1"
 
 FILES_${PN}-tools = "\
 	${bindir}/afb-client-demo \
+"
+
+FILES_${PN}-dev += "\
 	${bindir}/afb-genskel \
 "
 
