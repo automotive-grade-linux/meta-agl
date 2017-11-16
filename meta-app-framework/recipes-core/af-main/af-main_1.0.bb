@@ -79,6 +79,7 @@ do_install_append_class-target() {
     fi
     install -m 0755 ${WORKDIR}/afm-install ${D}${bindir}
     echo "QT_WAYLAND_SHELL_INTEGRATION=ivi-shell" > ${D}${afm_confdir}/unit.env.d/qt-for-ivi-shell
+    echo "QT_QUICK_CONTROLS_STYLE=AGL" > ${D}${afm_confdir}/unit.env.d/qtquickcontrols2-style
 }
 
 do_install_append_porter() {
