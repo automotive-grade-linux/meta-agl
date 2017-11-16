@@ -7,7 +7,8 @@ HOMEPAGE = "https://gerrit.automotivelinux.org/gerrit/#/admin/projects/src/app-f
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE-2.0.txt;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-DEPENDS = "file json-c libmicrohttpd systemd util-linux openssl cynara"
+DEPENDS = "file json-c libmicrohttpd systemd util-linux openssl cynara af-binder-native"
+DEPENDS_class-native = "json-c"
 
 SRC_URI_git = "git://gerrit.automotivelinux.org/gerrit/src/app-framework-binder;protocol=https;branch=${AGL_BRANCH}"
 SRC_URI_files = ""
@@ -15,7 +16,7 @@ SRC_URI = "${SRC_URI_git} \
            ${SRC_URI_files} \
           "
 
-SRCREV = "3a3ee2aa68333fce13fb2611b0165def47573c5d"
+SRCREV = "8cbdf0a5cb4d9abf0684344a28746a21dfc36ac3"
 PV = "master+git${SRCPV}"
 
 S = "${WORKDIR}/git"
@@ -23,6 +24,7 @@ S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
 EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=ON -DINCLUDE_MONITORING=ON"
+EXTRA_OECMAKE_append_class-native = " -DALLOW_NO_BINDER=ON"
 
 pkg_postinst_${PN}() {
 	mkdir -p "$D${libdir}/afb"
@@ -31,7 +33,7 @@ pkg_postinst_${PN}() {
 #############################################
 # setup package
 #############################################
-PACKAGES += "${PN}-tools ${PN}-meta"
+PACKAGES =+ "${PN}-tools ${PN}-devtools ${PN}-meta"
 
 FILES_${PN} += "${datadir}"
 
@@ -41,7 +43,12 @@ ALLOW_EMPTY_${PN}-meta = "1"
 
 FILES_${PN}-tools = "\
 	${bindir}/afb-client-demo \
+"
+
+FILES_${PN}-devtools += "\
 	${bindir}/afb-genskel \
+	${bindir}/afb-exprefs \
+	${bindir}/afb-json2c \
 "
 
 RDEPENDS_${PN}-dev += "libafbwsc-dev"
@@ -88,3 +95,4 @@ FILES_libafbwsc-dbg = "\
 RDEPENDS_libafbwsc-dbg += "${PN}-dbg libafbwsc-dev"
 
 
+BBCLASSEXTEND = "native nativesdk"
