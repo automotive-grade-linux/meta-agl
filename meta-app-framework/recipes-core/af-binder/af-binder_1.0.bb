@@ -30,8 +30,9 @@ pkg_postinst_${PN}() {
 
 #############################################
 # setup package
-#############################################
-PACKAGES += "${PN}-tools ${PN}-meta"
+########################################################
+# Note: if we glob from ${bindir} we need to do it first
+PACKAGES =+ "${PN}-tools ${PN}-meta"
 
 FILES_${PN} += "${datadir}"
 
@@ -87,4 +88,4 @@ FILES_libafbwsc-dbg = "\
 "
 RDEPENDS_libafbwsc-dbg += "${PN}-dbg libafbwsc-dev"
 
-
+BBCLASSEXTEND += "native nativesdk"
