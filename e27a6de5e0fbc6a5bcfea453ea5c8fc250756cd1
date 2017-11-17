@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_99033073",
+        "filename": "meta-netboot/README.renesas-gen3",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-11-17T21:21:42Z",
+      "side": 1,
+      "message": "the board name is only in this uboot config file. It\u0027s not related to the build, but to the current hardware config: either you\u0027re on m3, h3, m3+kf, h3+kf and maybe soon v3, v3+kf (ADAS boards). I\u0027m not sure if that can be detected automatically...",
+      "parentUuid": "dabed58f_809e5a55",
+      "revId": "e27a6de5e0fbc6a5bcfea453ea5c8fc250756cd1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_20a3ee9f",
         "filename": "meta-netboot/README.renesas-gen3",
         "patchSetId": 1
@@ -108,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "dabed58f_39f8047c",
+        "filename": "meta-netboot/README.renesas-gen3",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-11-17T21:21:42Z",
+      "side": 1,
+      "message": "This is only used to select the right DTB file, following the convention imposed by the BSP (see below where \u0027socnum\u0027 is used). It may be easier to have a different naming for various DTBs: we could name only the board \u0027m3ulcb\u0027, \u0027m3kf\u0027,\u0027h3ulcb\u0027,\u0027h3kf\u0027, ... and the DTB could be \u0027Image-${board}.dtb\u0027 (SoC number is not really needed). So we\u0027d get rid of the SoC number which is never used elsewhere.",
+      "parentUuid": "dabed58f_20a3ee9f",
+      "revId": "e27a6de5e0fbc6a5bcfea453ea5c8fc250756cd1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dabed58f_40a06290",
         "filename": "meta-netboot/README.renesas-gen3",
         "patchSetId": 1
@@ -119,6 +155,24 @@
       "writtenOn": "2017-11-07T18:03:38Z",
       "side": 1,
       "message": "Not a blocker since we aren\u0027t replacing the on-flash U-Boot, but really the option to generate a random MAC should be used instead.",
+      "revId": "e27a6de5e0fbc6a5bcfea453ea5c8fc250756cd1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_79fe7c6d",
+        "filename": "meta-netboot/README.renesas-gen3",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-11-17T21:21:42Z",
+      "side": 1,
+      "message": "Do you mean that the MAC address should be generated at setenv time ?\nIf you want to inject uboot config as LAVA can do, you may want to push the same known MAC address every time.\nIt depends on the use case.",
+      "parentUuid": "dabed58f_40a06290",
       "revId": "e27a6de5e0fbc6a5bcfea453ea5c8fc250756cd1",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
@@ -153,6 +207,42 @@
       "writtenOn": "2017-11-07T18:28:15Z",
       "side": 1,
       "message": "We cannot do much of the above unless we say that the first step is to re-flash the board with a U-Boot we provide instead of the shipped one.  The default environment (even upstream currently, sadly) is extremely minimal and does not make use of most of the available best practices that would make our lives easier here.  I\u0027m not advocating re-flashing due to not having any idea how easy / hard recovering a bricked board here would be, given that U-Boot is on SPI flash vs SD card.\n\nI would like to suggest a post-Eel task of at least having people copy/paste and saveenv a more common set of functions/variable names instead of what we\u0027re doing currently.",
+      "parentUuid": "dabed58f_a0b6feda",
+      "revId": "e27a6de5e0fbc6a5bcfea453ea5c8fc250756cd1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_59f5b881",
+        "filename": "meta-netboot/README.renesas-gen3",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-11-17T21:21:42Z",
+      "side": 1,
+      "message": "Did you try to reflash the uboot automatically on m3ulcb ? I think it\u0027s not possible because you have to adjust jumpers *manually*... I didn\u0027t see a way to set them programaticaly.\n\nSo uboot can\u0027t be changed easily (but is it really needed for everyday work ?). A good solution would be to have it on SDcard... But only uboot because we\u0027d like to boot from net for QA. And then, how to boot from another SDcard which would contain the image ?\n\nIdea: does uboot is able to download another uboot and load it ? (a bit like kexec, but for uboot :))\n\nSo let uboot update apart for now (assume the uboot version is decently recent).\n\nI have a script that roughly uses a template config file like the one in the README above, where the top variables are passed as parameters. Then the script pushes the config to the board using the serial device, with a \u0027env default -f\u0027 at the beginning. \n\nResult: from the docker build container, I can easily boot a board and change its uboot config on-the-fly with ready made templates (ex: m3ulcb on SD, m3ulcb on net, kingfisher on SD 1 or on SD 2 or on SSD or on the net etc.)\n\nSo the config is chosen and generated at each boot (it\u0027s not saved to flash). This is not far from what LAVA does AFAIK.\n\nNote that the default config in uboot (the one you get after \u0027env default -f\u0027) is not suited at all for AGL: it\u0027s just a NFS boot on a fixed adress and that won\u0027t work due to SMACK. So AGL should provide a default config for the reference boards based on uboot: this is exactly the purpose of this README file. This (imperfect) default uboot config can be copied easily to any m3ulcb board and let anyone boot easily from SD card or network, which is enough for now.\n\nBTW, the firmware files (*.srec in deploy/images/m3ulcb/) which are produced by the BSP should be published somewhere as a reference for a given version of AGL. This would allow any developer to grab a default firmware config, known to work. Currently, there\u0027s nothing unless you rebuild your own image.\n\nOther usages may require adjustments and are out of scope for this review.",
+      "parentUuid": "dabed58f_80b5face",
+      "revId": "e27a6de5e0fbc6a5bcfea453ea5c8fc250756cd1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dabed58f_f9f10c96",
+        "filename": "meta-netboot/README.renesas-gen3",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2017-11-17T21:21:42Z",
+      "side": 1,
+      "message": "Yes, we could rename the readme uEnv.txt :)",
       "parentUuid": "dabed58f_a0b6feda",
       "revId": "e27a6de5e0fbc6a5bcfea453ea5c8fc250756cd1",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
