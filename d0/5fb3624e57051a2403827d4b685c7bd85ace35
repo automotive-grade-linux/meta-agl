@@ -1,0 +1,8 @@
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Wed, 22 Nov 2017 19:32:20 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/12017
+Project: AGL/meta-agl
+Branch: refs/heads/master
