@@ -73,6 +73,10 @@ do_install_append_class-target() {
         ln -s ../afm-user-session@.service ${D}${systemd_user_unitdir}/default.target.wants/afm-user-session@0.service
     fi
     echo "QT_WAYLAND_SHELL_INTEGRATION=ivi-shell" > ${D}${afm_confdir}/unit.env.d/qt-for-ivi-shell
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'agl-hmi-framework', 'true', 'false', d)}; then
+       echo "#If you want to output debug log about hmi-framework, please uncomment
+       echo "#USE_HMI_DEBUG=5" >> ${D}${afm_confdir}/unit.env.d/hmi-debug
+    fi
 }
 
 do_install_append_porter() {
