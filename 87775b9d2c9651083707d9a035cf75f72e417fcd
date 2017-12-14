@@ -68,6 +68,30 @@
       "revId": "87775b9d2c9651083707d9a035cf75f72e417fcd",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ab8dda7_5c31390a",
+        "filename": "meta-app-framework/recipes-core/af-main/af-main_1.0.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2017-12-14T05:15:47Z",
+      "side": 1,
+      "message": "This line could be instead:\nif ${@bb.utils.contains(\u0027DISTRO_FEATURES\u0027, \u0027agl-devel\u0027, \u0027true\u0027, \u0027false\u0027, d); then\n  echo \"USE_HMI_DEBUG\u003d5\" \u003e\u003e ${D}${afm_conf_dir}/unit.env.d/hmi-debug\nfi\n# note that USE_HMI_DEBUG is not commented-out.\n\nBecause no user will see your echo. It is written into the build logs and not on the screen. Nobody will know.\nDISTRO_FEATURES is a user-visible switch. We can use it to switch this on.",
+      "parentUuid": "9ab8dda7_1c9f4105",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 73
+      },
+      "revId": "87775b9d2c9651083707d9a035cf75f72e417fcd",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
