@@ -7,7 +7,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384361b4de20420"
 
 SRC_URI = "\
-	file://web-runtime;md5sum=6114c0bdd20290912a423fa01beb50f0 \
+	file://web-runtime;md5sum=d50de13315b1ec9caf45fff3c6c53bb0 \
 	file://web-runtime.qml;md5sum=5d6a379e9b7e5654319e5ba638824a58 \
 	file://web-runtime-webkit.qml;md5sum=4daf9df39078634c27a7923d37e82e3d \
 "
