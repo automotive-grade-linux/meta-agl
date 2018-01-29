@@ -1,7 +1,9 @@
 #!/bin/bash
 
-ZIP_1="R-Car_Gen3_Series_Evaluation_Software_Package_for_Linux-weston2-20170904.zip"
-ZIP_2="R-Car_Gen3_Series_Evaluation_Software_Package_of_Linux_Drivers-weston2-20170904.zip"
+GFX_ZIP_1="R-Car_Gen3_Series_Evaluation_Software_Package_for_Linux-weston2-20170904.zip"
+GFX_ZIP_2="R-Car_Gen3_Series_Evaluation_Software_Package_of_Linux_Drivers-weston2-20170904.zip"
+OPENCL_VERSION="Yocto223_OCL_20171129"
+OPENCL_ZIP="${OPENCL_VERSION}.zip"
 
 COPY_SCRIPT="$METADIR/meta-renesas-rcar-gen3/meta-rcar-gen3/docs/sample/copyscript/copy_evaproprietary_softwares.sh"
 
@@ -39,23 +41,28 @@ function log() {
 }
 
 function copy_mm_packages() {
-    if [ -f $DOWNLOAD_DIR/$ZIP_1 -a -f $DOWNLOAD_DIR/$ZIP_2 ]; then
-        mkdir -p $EXTRACT_DIR
-        cp --update $DOWNLOAD_DIR/$ZIP_1 $EXTRACT_DIR
-        cp --update $DOWNLOAD_DIR/$ZIP_2 $EXTRACT_DIR
-    else
-        error "ERROR: FILES \""+$DOWNLOAD_DIR/$ZIP_1+"\" NOT EXTRACTING CORRECTLY"
-        error "ERROR: FILES \""+$DOWNLOAD_DIR/$ZIP_2+"\" NOT EXTRACTING CORRECTLY"
-        log   "The graphics and multimedia acceleration packages for "
-        log   "the R-Car Gen3 board BSP can be downloaded from:"
-        log   "<https://www.renesas.com/en-us/solutions/automotive/rcar-demoboard-2.html>"
-        log
-        error  "These 2 files from there should be stored in your"
-        error  "'$DOWNLOAD_DIR' directory."
-        error  "  $ZIP_1"
-        error  "  $ZIP_2"
-        return 1
+    ZIPS="$GFX_ZIP_1 $GFX_ZIP_2"
+    if [ $MACHINE = h3ulcb -o $MACHINE = h3-salvator-x ]; then
+        ZIPS="$ZIPS $OPENCL_ZIP"
     fi
+    for zip in $ZIPS; do
+        FULL_PATH="$DOWNLOAD_DIR/$zip"
+        if [ ! -f $FULL_PATH ]; then
+            error "ERROR: FILE \""$FULL_PATH"\" DOES NOT EXIST"
+            log   "The graphics and multimedia acceleration packages for "
+            log   "the R-Car Gen3 board BSP can be downloaded from:"
+            log   " <https://www.renesas.com/en-us/solutions/automotive/rcar-demoboard-2.html>"
+            log   " <https://www.renesas.com/en-us/solutions/automotive/rcar-opencl.html>"
+            log
+            error  "These files from there should be stored in your"
+            error  "'$DOWNLOAD_DIR' directory:"
+            error  "  $ZIPS"
+            return 1
+        fi
+
+        mkdir -p $EXTRACT_DIR
+        cp --update $FULL_PATH $EXTRACT_DIR
+    done
 
     if [ -f $COPY_SCRIPT ]; then
         cd $METADIR/meta-renesas-rcar-gen3/
