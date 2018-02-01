@@ -13,8 +13,11 @@ PREFERRED_PROVIDER_virtual/libgles2 = "virtual-gles-user-module"
 PREFERRED_PROVIDER_virtual/egl = "virtual-gles-user-module"
 PREFERRED_PROVIDER_virtual/libgl = ""
 PREFERRED_PROVIDER_virtual/mesa = "mesa"
+PREFERRED_PROVIDER_virtual/opencl = "gles-user-module"
+PREFERRED_PROVIDER_virtual/opencl-headers = "gles-user-module"
 PREFERRED_PROVIDER_libgbm = "libgbm"
 PREFERRED_RPROVIDER_libgbm-dev = "libgbm"
+PREFERRED_RPROVIDER_libopencl = "cl-gles-user-module"
 
 # Mask the gstreamer recipe for MMP
 BBMASK = "meta-renesas/meta-rcar-gen3/recipes-multimedia/gstreamer"
