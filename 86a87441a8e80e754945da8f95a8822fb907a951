@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aaae553_6bbf95d1",
+        "filename": "meta-agl/recipes-core/packagegroups/packagegroup-core-boot-agl.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 299
+      },
+      "writtenOn": "2018-02-14T14:38:18Z",
+      "side": 1,
+      "message": "why did\u0027t you add tzdata in RRECOMMENDS instead of RDEPENDS?",
+      "revId": "86a87441a8e80e754945da8f95a8822fb907a951",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
