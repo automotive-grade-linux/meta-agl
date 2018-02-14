@@ -16,3 +16,5 @@ PACKAGECONFIG_append_pn-shadow-native = " attr"
 
 # set the home directory for root
 ROOT_HOME = "/home/0"
+
+IMAGE_FSTYPES_remove = "cpio.gz"
