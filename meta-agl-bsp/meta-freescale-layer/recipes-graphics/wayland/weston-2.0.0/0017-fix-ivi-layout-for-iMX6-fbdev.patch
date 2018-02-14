@@ -1,0 +1,38 @@
+--- a/ivi-shell/ivi-layout.c	2018-02-14 15:45:48.924741429 +0200
++++ b/ivi-shell/ivi-layout.c	2018-02-14 14:11:05.502847264 +0200
+@@ -932,20 +932,6 @@
+ }
+ 
+ static void
+-send_surface_prop(struct ivi_layout_surface *ivisurf)
+-{
+-	wl_signal_emit(&ivisurf->property_changed, ivisurf);
+-	ivisurf->pending.prop.event_mask = 0;
+-}
+-
+-static void
+-send_layer_prop(struct ivi_layout_layer *ivilayer)
+-{
+-	wl_signal_emit(&ivilayer->property_changed, ivilayer);
+-	ivilayer->pending.prop.event_mask = 0;
+-}
+-
+-static void
+ send_prop(struct ivi_layout *layout)
+ {
+ 	struct ivi_layout_layer   *ivilayer = NULL;
+@@ -953,12 +939,12 @@
+ 
+ 	wl_list_for_each_reverse(ivilayer, &layout->layer_list, link) {
+ 		if (ivilayer->prop.event_mask)
+-			send_layer_prop(ivilayer);
++			wl_signal_emit(&ivilayer->property_changed, ivilayer);
+ 	}
+ 
+ 	wl_list_for_each_reverse(ivisurf, &layout->surface_list, link) {
+ 		if (ivisurf->prop.event_mask)
+-			send_surface_prop(ivisurf);
++			wl_signal_emit(&ivisurf->property_changed, ivisurf);
+ 	}
+ }
+ 
