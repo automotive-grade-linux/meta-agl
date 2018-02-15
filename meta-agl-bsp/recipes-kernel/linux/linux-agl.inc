@@ -30,6 +30,8 @@ SRC_URI_append = "\
             file://drm.cfg \
             file://btusb.cfg \
             file://usbaudio.cfg \
+            file://can-filter.cfg \
+            file://open-sentry.cfg \
             "
 KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/can-bus.cfg"
 # Enable support for usb video class for usb camera devices
@@ -45,6 +47,10 @@ KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/drm.cfg"
 KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/btusb.cfg"
 # Enable USB audio devices
 KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/usbaudio.cfg"
+# Enable CAN messages filter
+KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/can-filter.cfg"
+# Enable NETFILTER recent module
+KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/open-sentry.cfg"
 
 # Enable required features for the agl-netboot feature
 SRC_URI_append_netboot = " file://nbd.cfg \

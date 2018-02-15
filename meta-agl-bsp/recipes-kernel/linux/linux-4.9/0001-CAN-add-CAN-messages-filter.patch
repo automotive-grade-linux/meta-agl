@@ -1,0 +1,1108 @@
+diff --git a/net/can/Kconfig b/net/can/Kconfig
+index 9f37a11..73088a2 100644
+--- a/net/can/Kconfig
++++ b/net/can/Kconfig
+@@ -18,6 +18,13 @@ menuconfig CAN
+ 
+ if CAN
+ 
++config CAN_FILTER
++	bool "CAN bus subsystem message filter"
++	default n
++	---help---
++	  This feature allows to filter and drop RX/TX CAN messages.
++	  The module can be configured and logged via generic netlink.
++
+ config CAN_RAW
+ 	tristate "Raw CAN Protocol (raw access with CAN-ID filtering)"
+ 	default y
+diff --git a/net/can/Makefile b/net/can/Makefile
+index 1093675..4ad3ad0 100644
+--- a/net/can/Makefile
++++ b/net/can/Makefile
+@@ -5,6 +5,7 @@
+ obj-$(CONFIG_CAN)	+= can.o
+ can-y			:= af_can.o
+ can-$(CONFIG_PROC_FS)	+= proc.o
++can-$(CONFIG_CAN_FILTER)+= can_drv_filter.o
+ 
+ obj-$(CONFIG_CAN_RAW)	+= can-raw.o
+ can-raw-y		:= raw.o
+diff --git a/net/can/af_can.c b/net/can/af_can.c
+index e137159..45595c0 100644
+--- a/net/can/af_can.c
++++ b/net/can/af_can.c
+@@ -63,6 +63,9 @@
+ #include <net/sock.h>
+ 
+ #include "af_can.h"
++#ifdef CONFIG_CAN_FILTER
++#include "can_drv_filter.h"
++#endif
+ 
+ MODULE_DESCRIPTION("Controller Area Network PF_CAN core");
+ MODULE_LICENSE("Dual BSD/GPL");
+@@ -275,6 +278,12 @@ int can_send(struct sk_buff *skb, int loop)
+ 		return EDQUOT;
+ 	}
+ 
++#ifdef CONFIG_CAN_FILTER
++	err = filter_can_packets(skb, CAN_DRV_FILTER_DIR_TX);
++	if (err)
++		goto inval_skb;
++#endif
++
+ 	skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 
+ 	skb_reset_mac_header(skb);
+@@ -743,7 +752,10 @@ static int can_rcv(struct sk_buff *skb, struct net_device *dev,
+ 		      "dev type %d, len %d, datalen %d\n",
+ 		      dev->type, skb->len, cfd->len))
+ 		goto drop;
+-
++#ifdef CONFIG_CAN_FILTER
++	if (filter_can_packets(skb, CAN_DRV_FILTER_DIR_RX))
++		goto drop;
++#endif
+ 	can_receive(skb, dev);
+ 	return NET_RX_SUCCESS;
+ 
+@@ -767,6 +779,10 @@ static int canfd_rcv(struct sk_buff *skb, struct net_device *dev,
+ 		      "dev type %d, len %d, datalen %d\n",
+ 		      dev->type, skb->len, cfd->len))
+ 		goto drop;
++#ifdef CONFIG_CAN_FILTER
++	if (filter_can_packets(skb, CAN_DRV_FILTER_DIR_RX))
++		goto drop;
++#endif
+ 
+ 	can_receive(skb, dev);
+ 	return NET_RX_SUCCESS;
+@@ -948,6 +964,10 @@ static __init int can_init(void)
+ 	dev_add_pack(&can_packet);
+ 	dev_add_pack(&canfd_packet);
+ 
++#ifdef CONFIG_CAN_FILTER
++	can_drv_filter_init();
++#endif
++
+ 	return 0;
+ }
+ 
+@@ -962,6 +982,10 @@ static __exit void can_exit(void)
+ 		can_remove_proc();
+ 	}
+ 
++#ifdef CONFIG_CAN_FILTER
++	can_drv_filter_exit();
++#endif
++
+ 	/* protocol unregister */
+ 	dev_remove_pack(&canfd_packet);
+ 	dev_remove_pack(&can_packet);
+diff --git a/net/can/can_drv_filter.c b/net/can/can_drv_filter.c
+new file mode 100644
+index 0000000..8640f93
+--- /dev/null
++++ b/net/can/can_drv_filter.c
+@@ -0,0 +1,869 @@
++#include <linux/module.h>
++#include <linux/kernel.h>
++#include <linux/netdevice.h>
++#include <linux/kthread.h>
++#include <linux/spinlock.h>
++#include <net/genetlink.h>
++#include "can_drv_filter.h"
++
++/* logger stuff */
++static int read_ptr;
++static int write_ptr;
++static can_event_t can_event_array[EVENT_ARRAY_SIZE];
++static u8 enabled;
++
++static DEFINE_MUTEX(can_filter_mutex);
++
++/* SFF/EFF filter arrays*/
++static can_drv_filter_t *sff_filter_array[CAN_SFF_MASK + 1];
++static can_drv_filter_t *eff_filter_array[CAN_SFF_MASK + 1];
++static can_drv_filter_t default_filter;
++
++DEFINE_SPINLOCK(can_filter_table_lock);
++
++static struct task_struct *can_logger_task;
++
++static struct nla_policy
++	can_drv_filter_gnl_policy[CAN_DRV_FILTER_ATTR_MAX + 1] = {
++		[CAN_DRV_FILTER_ATTR_DEV] = {
++				.type = NLA_STRING,
++				.len = CAN_DRV_STR_SIZE
++				},
++		[CAN_DRV_FILTER_ATTR_MSG_ID] = { .type = NLA_U32 },
++		[CAN_DRV_FILTER_ATTR_DIR] = { .type = NLA_U8 },
++		[CAN_DRV_FILTER_ATTR_LOG] = { .type = NLA_U8 },
++		[CAN_DRV_FILTER_ATTR_LOG_STRING] = {
++				.type = NLA_STRING,
++				.len = CAN_DRV_STR_SIZE,
++				},
++		[CAN_DRV_FILTER_ATTR_PROG] = {
++				.type = NLA_STRING,
++				.len = CAN_DRV_STR_SIZE,
++				},
++		[CAN_DRV_FILTER_ATTR_USER] = {
++				.type = NLA_STRING,
++				.len = CAN_DRV_STR_SIZE,
++				},
++		[CAN_DRV_FILTER_ATTR_ACTION] = { .type = NLA_U8 },
++		[CAN_DRV_FILTER_ATTR_EVENT] = { .type = NLA_STRING },
++		[CAN_DRV_FILTER_ATTR_DEFAULT] = { .type = NLA_U8 },
++};
++
++static const struct genl_multicast_group can_drv_filter_event_mcgrps[] = {
++	{ .name = CAN_DRV_FILTER_MCAST_GROUP_NAME, },
++};
++
++static struct genl_family can_drv_filter_gnl_family = {
++	.id = GENL_ID_GENERATE,
++	.hdrsize = 0,
++	.name = CAN_DRV_FILTER_NAME,
++	.version = CAN_DRV_FILTER_VERSION_NR,
++	.maxattr = CAN_DRV_FILTER_ATTR_MAX,
++	.mcgrps = can_drv_filter_event_mcgrps,
++	.n_mcgrps = ARRAY_SIZE(can_drv_filter_event_mcgrps),
++};
++
++/* copied from af_can.c but mapped to 11 bits (not 10)*/
++#define CAN_FILTER_EFF_RCV_HASH_BITS 11
++
++static unsigned int can_filter_effhash(canid_t can_id)
++{
++	unsigned int hash;
++
++	hash = can_id;
++	hash ^= can_id >> CAN_FILTER_EFF_RCV_HASH_BITS;
++	hash ^= can_id >> (2 * CAN_FILTER_EFF_RCV_HASH_BITS);
++
++	return hash & ((1 << CAN_FILTER_EFF_RCV_HASH_BITS) - 1);
++}
++
++static void can_drv_filter_print(can_drv_filter_t *tmp_filter)
++{
++	if (tmp_filter == &default_filter)
++		pr_debug("default filter\n");
++	else
++		pr_debug("msg 0x%X\n", tmp_filter->msg_id);
++	pr_debug("\tdev: %s\n", tmp_filter->dev_name);
++	pr_debug("\tdir: 0x%X\n", tmp_filter->dir);
++	pr_debug("\tuser: %s\n", tmp_filter->user);
++	pr_debug("\tprog: %s\n", tmp_filter->prog);
++	pr_debug(
++		"\tlog level: %d log string: [%s]\n",
++		tmp_filter->log, tmp_filter->log_string);
++	pr_debug("\taction: %s\n", tmp_filter->act ? "drop" : "allow");
++	pr_debug("\trate: %d\n\n", tmp_filter->rate);
++}
++
++static u8 can_drv_filter_check_if_default(struct genl_info *info)
++{
++	u8 is_default = 0;
++
++	if (info->attrs[CAN_DRV_FILTER_ATTR_DEFAULT])
++		is_default =
++			nla_get_u8(info->attrs[CAN_DRV_FILTER_ATTR_DEFAULT]);
++
++	return is_default;
++}
++
++static int can_drv_init_filter(
++	can_drv_filter_t *filter,
++	struct genl_info *info)
++{
++	int ret = 0;
++
++	if (info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID]) {
++		u32 msg_id =
++			nla_get_u32(info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID]);
++
++		if (msg_id > CAN_EFF_MASK) {
++			pr_err("invalid msg_id\n");
++			ret = -EINVAL;
++			goto out;
++		}
++		filter->msg_id = msg_id;
++	}
++
++	/* get direction */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_DIR]) {
++		u8 dir = nla_get_u8(info->attrs[CAN_DRV_FILTER_ATTR_DIR]);
++
++		if (dir > CAN_DRV_FILTER_DIR_MAX) {
++			pr_err("invalid direction\n");
++			ret = -EINVAL;
++			goto out;
++		}
++		filter->dir = dir;
++	}
++
++	/* get dev_name */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_DEV])
++		nla_strlcpy(
++			filter->dev_name,
++			info->attrs[CAN_DRV_FILTER_ATTR_DEV],
++			CAN_DRV_STR_SIZE);
++
++	/* get log level */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_LOG]) {
++		u8 log = nla_get_u8(info->attrs[CAN_DRV_FILTER_ATTR_LOG]);
++
++		if (log > CAN_DRV_FILTER_LOG_MAX) {
++			pr_err("invalid log level\n");
++			ret = -EINVAL;
++			goto out;
++		}
++		filter->log = log;
++	}
++
++	/* get log string */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_LOG_STRING])
++		nla_strlcpy(
++			filter->log_string,
++			info->attrs[CAN_DRV_FILTER_ATTR_LOG_STRING],
++			CAN_DRV_STR_SIZE);
++
++	/* get user */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_USER])
++		nla_strlcpy(
++			filter->user, info->attrs[CAN_DRV_FILTER_ATTR_USER],
++			CAN_DRV_STR_SIZE);
++
++	/* get prog */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_PROG])
++		nla_strlcpy(
++			filter->prog, info->attrs[CAN_DRV_FILTER_ATTR_PROG],
++			CAN_DRV_STR_SIZE);
++
++	/* get action */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_ACTION]) {
++		u8 act = nla_get_u8(info->attrs[CAN_DRV_FILTER_ATTR_ACTION]);
++
++		if (act > CAN_DRV_FILTER_ACT_MAX) {
++			pr_err("invalid action\n");
++			ret = -EINVAL;
++			goto out;
++		}
++		filter->act = act;
++	}
++
++	/* get rate */
++	if (info->attrs[CAN_DRV_FILTER_ATTR_RATE]) {
++		u32 rate = nla_get_u32(info->attrs[CAN_DRV_FILTER_ATTR_RATE]);
++
++		if (rate > 1000) {
++			pr_err("invalid rate (>1000)\n");
++			ret = -EINVAL;
++			filter->rate = 0;
++			goto out;
++		}
++		filter->rate = rate;
++	}
++
++out:
++	return ret;
++}
++
++static can_drv_filter_t *can_drv_filter_search(u32 msg_id)
++{
++	can_drv_filter_t *match = NULL;
++
++	if (msg_id <= CAN_SFF_MASK) {
++		/* this is SSF filtering */
++		match = sff_filter_array[msg_id];
++	} else {
++		/* this is EFF filtering */
++		can_drv_filter_t *next;
++		unsigned int eff_index;
++
++		eff_index = can_filter_effhash(msg_id);
++		next = eff_filter_array[eff_index];
++
++		while (next) {
++			if (next->msg_id == msg_id) {
++				match = next;
++				goto out;
++			}
++			next = next->next;
++		}
++	}
++
++out:
++	return match;
++}
++
++int can_drv_filter_handle_default(struct genl_info *info, int op)
++{
++	int ret = 0;
++	unsigned long flags;
++
++	mutex_lock(&can_filter_mutex);
++
++retry:
++	spin_lock_irqsave(&can_filter_table_lock, flags);
++	if (default_filter.in_use) {
++		spin_unlock_irqrestore(&can_filter_table_lock, flags);
++		if (schedule_timeout_interruptible(msecs_to_jiffies(1)) > 0)
++			return -ERESTARTSYS;
++		goto retry;
++	}
++
++	switch (op) {
++	case OP_ADD_FILTER:
++	case OP_MOD_FILTER:
++		/* init the filter */
++		ret = can_drv_init_filter(&default_filter, info);
++		if (ret) {
++			pr_err("default add/mod: can_drv_init_filter failed\n");
++			memset(&default_filter, 0, sizeof(can_drv_filter_t));
++		}
++		break;
++	case OP_DEL_FILTER:
++		/* disable default filter by setting direction to 0 */
++		memset(&default_filter, 0, sizeof(can_drv_filter_t));
++		default_filter.dir = CAN_DRV_FILTER_DIR_NONE;
++		break;
++	default:
++		pr_err("no such op %d\n", op);
++		ret = -EINVAL;
++	}
++
++	spin_unlock_irqrestore(&can_filter_table_lock, flags);
++
++	can_drv_filter_print(&default_filter);
++
++	mutex_unlock(&can_filter_mutex);
++
++	return ret;
++}
++
++int can_drv_filter_del(struct sk_buff *skb, struct genl_info *info)
++{
++	int ret = 0;
++	u32 msg_id;
++	can_drv_filter_t *del_filter = NULL;
++	unsigned long flags;
++
++	if (can_drv_filter_check_if_default(info)) {
++		pr_debug("deleting default filter:\n");
++		return can_drv_filter_handle_default(info, OP_DEL_FILTER);
++	}
++	mutex_lock(&can_filter_mutex);
++
++	if (!info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID]) {
++		pr_err("del: missing msg_id\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	msg_id = nla_get_u32(info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID]);
++	if (msg_id > CAN_EFF_MASK) {
++		pr_err("del: invalid msg_id\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++retry:
++	spin_lock_irqsave(&can_filter_table_lock, flags);
++
++	del_filter = can_drv_filter_search(msg_id);
++	if (!del_filter) {
++		pr_err("del: No filter with this msg_id (0x%x)\n", msg_id);
++		ret = -ENOENT;
++		goto out_unlock;
++	}
++
++	if (del_filter->in_use) {
++		spin_unlock_irqrestore(&can_filter_table_lock, flags);
++		if (schedule_timeout_interruptible(msecs_to_jiffies(1)) > 0)
++			return -ERESTARTSYS;
++		goto retry;
++	}
++
++	/* set the table */
++	if (msg_id <= CAN_SFF_MASK) {
++		/* this is SSF filtering */
++		sff_filter_array[msg_id] = NULL;
++	} else {
++		/* this is EFF filtering */
++		if (!del_filter->prev) {
++			/* this is the head of the list,*/
++			/* lets get the index in the array */
++			unsigned int eff_index = can_filter_effhash(msg_id);
++
++			eff_filter_array[eff_index] = del_filter->next;
++			if (del_filter->next)
++				eff_filter_array[eff_index]->next->prev = NULL;
++		} else {
++			can_drv_filter_t *next = del_filter->next;
++			can_drv_filter_t *prev = del_filter->prev;
++
++			prev->next = next;
++			if (next)
++				next->prev = prev;
++		}
++	}
++
++out_unlock:
++	spin_unlock_irqrestore(&can_filter_table_lock, flags);
++
++	pr_debug("deleted filter:\n");
++	can_drv_filter_print(del_filter);
++
++	kfree(del_filter);
++
++out:
++	mutex_unlock(&can_filter_mutex);
++
++	return ret;
++}
++
++int can_drv_filter_add(struct sk_buff *skb, struct genl_info *info)
++{
++	int ret = 0;
++	u32 msg_id;
++	can_drv_filter_t *new_filter = NULL;
++
++	if (can_drv_filter_check_if_default(info)) {
++		if (!info->attrs[CAN_DRV_FILTER_ATTR_ACTION]) {
++			pr_err("add:  missing action\n");
++			ret = -EINVAL;
++			goto out;
++		}
++		pr_debug("creating default filter:\n");
++		return can_drv_filter_handle_default(info, OP_ADD_FILTER);
++	}
++
++	mutex_lock(&can_filter_mutex);
++
++	if (
++		!info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID] ||
++		!info->attrs[CAN_DRV_FILTER_ATTR_ACTION]) {
++		pr_err("add:  missing msg_id or action\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	msg_id = nla_get_u32(info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID]);
++	if (msg_id > CAN_EFF_MASK) {
++		pr_err("add: invalid msg_id\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	if (can_drv_filter_search(msg_id)) {
++		pr_err("add: filter msg_id (0x%x) already exists\n", msg_id);
++		ret = -EEXIST;
++		goto out;
++	}
++
++	new_filter = kmalloc(sizeof(can_drv_filter_t), GFP_KERNEL);
++	if (!new_filter) {
++		ret  = -ENOMEM;
++		goto out;
++	}
++
++	memset(new_filter, 0, sizeof(can_drv_filter_t));
++
++	/* init the filter */
++	ret = can_drv_init_filter(new_filter, info);
++	if (ret) {
++		pr_err("add: can_drv_init_filter failed\n");
++		goto out;
++	}
++
++	if (msg_id <= CAN_SFF_MASK) {
++		/* this is SSF filtering */
++		sff_filter_array[msg_id] = new_filter;
++	} else {
++		/* this is EFF filtering */
++		can_drv_filter_t *last;
++		unsigned int eff_index;
++
++		eff_index = can_filter_effhash(msg_id);
++
++		if (!eff_filter_array[eff_index]) {
++			eff_filter_array[eff_index] = new_filter;
++		} else {
++			last = eff_filter_array[eff_index];
++
++			while (last->next)
++				last = last->next;
++
++			new_filter->prev = last;
++			last->next = new_filter;
++		}
++	}
++
++	pr_debug("added filter:\n");
++	can_drv_filter_print(new_filter);
++
++out:
++	if (ret && new_filter)
++		kfree(new_filter);
++
++	mutex_unlock(&can_filter_mutex);
++
++	return ret;
++}
++
++int can_drv_filter_mod(struct sk_buff *skb, struct genl_info *info)
++{
++	int ret = 0;
++	u32 msg_id;
++	can_drv_filter_t *mod_filter_ptr, *new_filter_ptr;
++	unsigned long flags;
++
++	if (can_drv_filter_check_if_default(info)) {
++		pr_debug("modifing default filter:\n");
++		return can_drv_filter_handle_default(info, OP_MOD_FILTER);
++	}
++	mutex_lock(&can_filter_mutex);
++
++	if (!info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID]) {
++		pr_err("mod: no msg_id\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	if (
++		!info->attrs[CAN_DRV_FILTER_ATTR_DEV]  &&
++		!info->attrs[CAN_DRV_FILTER_ATTR_DIR]  &&
++		!info->attrs[CAN_DRV_FILTER_ATTR_LOG]  &&
++		!info->attrs[CAN_DRV_FILTER_ATTR_ACTION] &&
++		!info->attrs[CAN_DRV_FILTER_ATTR_PROG] &&
++		!info->attrs[CAN_DRV_FILTER_ATTR_USER] &&
++		!info->attrs[CAN_DRV_FILTER_ATTR_RATE] &&
++		!info->attrs[CAN_DRV_FILTER_ATTR_LOG_STRING]) {
++		pr_err("mod: invalid can filter info\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	msg_id = nla_get_u32(info->attrs[CAN_DRV_FILTER_ATTR_MSG_ID]);
++	if (msg_id > CAN_EFF_MASK) {
++		pr_err("mod: invalid msg_id\n");
++		ret = -EINVAL;
++		goto out;
++	}
++
++	new_filter_ptr = kmalloc(sizeof(can_drv_filter_t), GFP_KERNEL);
++	if (!new_filter_ptr) {
++		ret  = -ENOMEM;
++		goto out;
++	}
++
++retry:
++	spin_lock_irqsave(&can_filter_table_lock, flags);
++
++	mod_filter_ptr = can_drv_filter_search(msg_id);
++	if (!mod_filter_ptr) {
++		pr_err("mod: No filter with this msg_id (0x%x)\n", msg_id);
++		ret = -ENOENT;
++		goto out_unlock;
++	}
++
++	if (mod_filter_ptr->in_use) {
++		spin_unlock_irqrestore(&can_filter_table_lock, flags);
++		if (schedule_timeout_interruptible(msecs_to_jiffies(1)) > 0)
++			return -ERESTARTSYS;
++		goto retry;
++	}
++
++	memcpy(new_filter_ptr, mod_filter_ptr, sizeof(can_drv_filter_t));
++
++	/* modify the filter */
++	ret = can_drv_init_filter(new_filter_ptr, info);
++	if (ret)
++		goto out_unlock;
++
++	if (msg_id <= CAN_SFF_MASK) {
++		/* this is SSF filtering */
++		sff_filter_array[msg_id] = new_filter_ptr;
++	} else {
++		/* this is EFF filtering */
++		if (!new_filter_ptr->prev) {
++			/* this is the head of the list,*/
++			/* lets get the index in the array */
++			unsigned int eff_index = can_filter_effhash(msg_id);
++			/* set the list head to point to the new filter */
++			eff_filter_array[eff_index] = new_filter_ptr;
++		} else {
++			/* update the pointers */
++			new_filter_ptr->prev->next = new_filter_ptr;
++			if (new_filter_ptr->next)
++				new_filter_ptr->next->prev = new_filter_ptr;
++		}
++	}
++
++out_unlock:
++	spin_unlock_irqrestore(&can_filter_table_lock, flags);
++
++out:
++	if (!ret) {
++		pr_err("modified filter:\n");
++		can_drv_filter_print(new_filter_ptr);
++		kfree(mod_filter_ptr);
++	}
++
++	mutex_unlock(&can_filter_mutex);
++
++	return ret;
++}
++
++int can_drv_filter_enable(struct sk_buff *skb, struct genl_info *info)
++{
++	int cmd = info->genlhdr->cmd;
++
++	mutex_lock(&can_filter_mutex);
++
++	if (cmd == CAN_DRV_FILTER_CMD_ENABLE)
++		enabled = 1;
++	else if (cmd == CAN_DRV_FILTER_CMD_DISABLE)
++		enabled = 0;
++
++	pr_debug("can filter is %s\n", enabled ? "enabled" : "disabled");
++
++	mutex_unlock(&can_filter_mutex);
++
++	return 0;
++}
++
++static const struct genl_ops can_drv_filter_ops[] = {
++	{
++		.cmd = CAN_DRV_FILTER_CMD_ADD,
++		.doit = can_drv_filter_add,
++		.policy = can_drv_filter_gnl_policy,
++		.flags = GENL_ADMIN_PERM,
++	},
++	{
++		.cmd = CAN_DRV_FILTER_CMD_DEL,
++		.doit = can_drv_filter_del,
++		.policy = can_drv_filter_gnl_policy,
++		.flags = GENL_ADMIN_PERM,
++	},
++	{
++		.cmd = CAN_DRV_FILTER_CMD_MOD,
++		.doit = can_drv_filter_mod,
++		.policy = can_drv_filter_gnl_policy,
++		.flags = GENL_ADMIN_PERM,
++	},
++	{
++		.cmd = CAN_DRV_FILTER_CMD_ENABLE,
++		.doit = can_drv_filter_enable,
++		.flags = GENL_ADMIN_PERM,
++	},
++	{
++		.cmd = CAN_DRV_FILTER_CMD_DISABLE,
++		.doit = can_drv_filter_enable,
++		.flags = GENL_ADMIN_PERM,
++	},
++};
++
++char *months[12] = {
++	"Jan",
++	"Fab",
++	"Mar",
++	"Apr",
++	"May",
++	"Jun",
++	"Jul",
++	"Aug",
++	"Sep",
++	"Oct",
++	"Nov",
++	"Dec",
++};
++
++static int can_event_to_string(char *buffer, int size)
++{
++	can_drv_filter_t *filter;
++	unsigned long flags;
++	int ret = 0;
++	u8 dir = can_event_array[read_ptr].dir;
++	struct tm logtime;
++
++	spin_lock_irqsave(&can_filter_table_lock, flags);
++
++	filter = can_drv_filter_search(can_event_array[read_ptr].msg);
++	if (!filter) {
++		/* we got here by default ???*/
++		if (dir & default_filter.dir)
++			filter = &default_filter;
++	}
++
++	if (filter)
++		filter->in_use = 1;
++
++	spin_unlock_irqrestore(&can_filter_table_lock, flags);
++
++	if (filter) {
++		time_to_tm(
++			can_event_array[read_ptr].logtime.tv_sec,
++			0, &logtime);
++		ret = snprintf(
++			buffer, size,
++			"%s %d %.2d:%.2d:%.2d:%.6ld %s dir=%s dev=%s msg=0x%X act=%s\n",
++			months[logtime.tm_mon], logtime.tm_mday,
++			logtime.tm_hour, logtime.tm_min, logtime.tm_sec,
++			can_event_array[read_ptr].logtime.tv_usec,
++			filter->log_string,
++			dir == CAN_DRV_FILTER_DIR_TX ? "TX" : "RX",
++			can_event_array[read_ptr].dev_name,
++			can_event_array[read_ptr].msg,
++			can_event_array[read_ptr].act ? "drop" : "log");
++
++		filter->in_use = 0;
++	}
++
++	return ret;
++}
++
++static char log_events_buffer[EVENT_LOG_MAX_SIZE];
++
++static int can_logger_func(void *data)
++{
++	struct sk_buff *msg;
++	void *hdr;
++	int offset = 0;
++
++	while (!kthread_should_stop()) {
++		/* if buffer empty, sleep till wakeup */
++		if ((read_ptr == write_ptr) && !can_event_array[read_ptr].dir) {
++			schedule_timeout_interruptible(msecs_to_jiffies(10));
++			continue;
++		}
++
++		/* create new mcast message */
++		msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
++		if (!msg)
++			continue;
++
++		hdr = genlmsg_put(
++			msg, 0, 0, &can_drv_filter_gnl_family, 0,
++			CAN_DRV_FILTER_ATTR_EVENT);
++		if (!hdr) {
++			nlmsg_free(msg);
++			continue;
++		}
++
++		/* accumulate logs as much as we can to one msg */
++		while (
++				(read_ptr != write_ptr) ||
++				can_event_array[read_ptr].dir) {
++			offset += can_event_to_string(
++				&log_events_buffer[offset],
++				(EVENT_LOG_MAX_SIZE - offset));
++
++			/* mark as empty */
++			can_event_array[read_ptr].dir = 0;
++			read_ptr = (read_ptr + 1) & (EVENT_ARRAY_SIZE_MASK);
++
++			/* check if we can fit one more event */
++			if ((EVENT_LOG_MAX_SIZE - offset) < EVENT_LOG_STR_SIZE)
++				/* nope .. lets break */
++				break;
++		}
++
++		if (offset > 0) {
++			nla_put_string(
++				msg, CAN_DRV_FILTER_ATTR_EVENT,
++				log_events_buffer);
++		}
++
++		offset = 0;
++		genlmsg_end(msg, hdr);
++		genlmsg_multicast(
++			&can_drv_filter_gnl_family, msg,
++			0, 0, GFP_KERNEL);
++	}
++
++	return 0;
++}
++
++int can_drv_filter_init(void)
++{
++	int rc;
++
++	enabled = 0;
++
++	memset(sff_filter_array, 0, sizeof(sff_filter_array));
++	memset(eff_filter_array, 0, sizeof(eff_filter_array));
++	memset(&default_filter, 0, sizeof(can_drv_filter_t));
++
++	pr_info("Registering CAN driver filter\n");
++
++	rc = genl_register_family_with_ops_groups(
++			&can_drv_filter_gnl_family,
++			can_drv_filter_ops,
++			can_drv_filter_event_mcgrps);
++	if (rc != 0)
++		pr_err("Register family failed: %d\n", rc);
++
++	can_logger_task = kthread_run(&can_logger_func, NULL, "can-logger");
++
++	return rc;
++}
++
++void can_drv_filter_exit(void)
++{
++	can_drv_filter_t *ptr, *next;
++	int i;
++
++	enabled = false;
++
++	kthread_stop(can_logger_task);
++
++	genl_unregister_family(&can_drv_filter_gnl_family);
++
++	for (i = 0; i < (CAN_SFF_MASK + 1); i++) {
++		ptr = sff_filter_array[i];
++		kfree(ptr);
++	}
++
++	for (i = 0; i < (CAN_SFF_MASK + 1); i++) {
++		if (eff_filter_array[i]) {
++			ptr = eff_filter_array[i];
++			while (ptr) {
++				next = ptr->next;
++				kfree(ptr);
++				ptr = next;
++			}
++		}
++	}
++
++	pr_info("CAN driver filter unregistered\n");
++}
++
++/* we use this var to see if the logger_task need to be wakeup */
++/* by comparing the current read counter to the one we saved during */
++/* the last even logging */
++static int last_read;
++
++static void can_drv_filter_log_event(
++	canid_t msg, char *dev_name, int dir, u8 act,
++	unsigned long logtime)
++{
++	/* check if buffer full or empty */
++	if ((read_ptr == write_ptr) && can_event_array[write_ptr].dir) {
++		/* the buffer is full */
++		pr_err("can filter logger buffer is full\n");
++		goto out;
++	}
++
++	can_event_array[write_ptr].dir = dir;
++	can_event_array[write_ptr].act = act;
++	memcpy(can_event_array[write_ptr].dev_name, dev_name, CAN_DRV_STR_SIZE);
++	can_event_array[write_ptr].msg = msg;
++	do_gettimeofday(&can_event_array[write_ptr].logtime);
++
++	write_ptr = (write_ptr + 1) & (EVENT_ARRAY_SIZE_MASK);
++
++out:
++	/* if read counter didn't changed lets wakeup the logger task */
++	if (read_ptr == last_read)
++		wake_up_process(can_logger_task);
++
++	/* save the current read counter as the last we know of */
++	last_read = read_ptr;
++}
++
++int filter_can_packets(struct sk_buff *skb, u8 direction)
++{
++	struct canfd_frame *cfd = (struct canfd_frame *)skb->data;
++	struct net_device *dev = skb->dev;
++	can_drv_filter_t *filter = NULL;
++	int ret = 0;
++	canid_t msg_id = cfd->can_id & CAN_EFF_MASK;
++	unsigned long curtime = jiffies_to_msecs(jiffies);
++	u8 act = CAN_DRV_FILTER_ACT_ALLOW;
++	unsigned long flags;
++
++	if (!enabled)
++		return ret;
++
++	spin_lock_irqsave(&can_filter_table_lock, flags);
++
++	filter = can_drv_filter_search(msg_id);
++	if (filter) {
++		if (filter->dir & direction) {
++			if (
++				(filter->dev_name[0] == 0) ||
++				(strncmp(dev->name, filter->dev_name,
++					CAN_DRV_STR_SIZE) == 0)) {
++				filter->in_use = 1;
++			} else {
++				filter = NULL;
++			}
++		} else {
++			filter = NULL;
++		}
++	} else if (direction & default_filter.dir) {
++		filter = &default_filter;
++		filter->in_use = 1;
++	}
++
++	spin_unlock_irqrestore(&can_filter_table_lock, flags);
++
++	if (filter) {
++		if (filter->rate > 0) {
++			if (filter->rate > (curtime - filter->timestamp)) {
++				ret = -EPERM;
++				act = CAN_DRV_FILTER_ACT_DROP;
++			} else {
++				filter->timestamp = curtime;
++			}
++		} else if (filter->act == CAN_DRV_FILTER_ACT_DROP) {
++			ret = -EPERM;
++			act = CAN_DRV_FILTER_ACT_DROP;
++		}
++
++		if (filter->log > CAN_DRV_FILTER_LOG_NONE)
++			can_drv_filter_log_event(
++				msg_id, dev->name, direction, act, curtime);
++
++		filter->in_use = 0;
++	}
++
++	return ret;
++}
++
++MODULE_LICENSE("GPL");
+diff --git a/net/can/can_drv_filter.h b/net/can/can_drv_filter.h
+new file mode 100644
+index 0000000..8965ffb
+--- /dev/null
++++ b/net/can/can_drv_filter.h
+@@ -0,0 +1,54 @@
++#ifndef CAN_DRV_FILTER_H
++#define CAN_DRV_FILTER_H
++
++#include <linux/types.h>
++#include "can_drv_filter_common.h"
++#include <linux/can.h>
++
++/* keep this as power of 2 as we need the mask to calculate buffer idxs */
++#define EVENT_ARRAY_SIZE		0x200
++#define EVENT_ARRAY_SIZE_MASK	(EVENT_ARRAY_SIZE - 1)
++#define EVENT_LOG_STR_SIZE		0x100
++#define EVENT_LOG_MAX_SIZE		0x800
++
++enum {
++	OP_ADD_FILTER,
++	OP_DEL_FILTER,
++	OP_MOD_FILTER,
++};
++
++typedef struct can_drv_filter {
++	/* can filter params */
++	canid_t msg_id;
++	u8 log;
++	u8 dir;
++	u8 act;
++	u32 rate;
++	char dev_name[CAN_DRV_STR_SIZE];
++	char log_string[CAN_DRV_STR_SIZE];
++	char user[CAN_DRV_STR_SIZE];
++	char prog[CAN_DRV_STR_SIZE];
++
++	/* stats */
++	unsigned long timestamp;
++
++	/* sync helper */
++	u8 in_use;
++
++	struct can_drv_filter *next;
++	struct can_drv_filter *prev;
++} can_drv_filter_t;
++
++int can_drv_filter_init(void);
++void can_drv_filter_exit(void);
++int filter_can_packets(struct sk_buff *skb, u8 direction);
++
++typedef struct {
++	u8 dir;
++	u8 act;
++	canid_t msg;
++	char dev_name[CAN_DRV_STR_SIZE];
++	struct timeval logtime;
++} can_event_t;
++
++#endif /* CAN_DRV_FILTER_H */
+diff --git a/net/can/can_drv_filter_common.h b/net/can/can_drv_filter_common.h
+new file mode 100644
+index 0000000..7611030
+--- /dev/null
++++ b/net/can/can_drv_filter_common.h
+@@ -0,0 +1,65 @@
++#ifndef CAN_DRV_FILTER_COMMON_H
++#define CAN_DRV_FILTER_COMMON_H
++
++#define CAN_DRV_STR_SIZE			0x80
++#define CAN_DRV_FILTER_NAME			"can_drv_filter"
++#define CAN_DRV_FILTER_MCAST_GROUP_NAME "can_drv_mc_grp"
++#define CAN_DRV_FILTER_VERSION_NR	1
++
++#define CAN_DRV_FILTER_DIR_NONE		0x00
++#define CAN_DRV_FILTER_DIR_TX		0x01
++#define CAN_DRV_FILTER_DIR_RX		0x02
++#define CAN_DRV_FILTER_DIR_BOTH		(CAN_DRV_FILTER_DIR_TX | \
++							CAN_DRV_FILTER_DIR_RX)
++#define CAN_DRV_FILTER_DIR_MAX		CAN_DRV_FILTER_DIR_BOTH
++
++enum {
++	CAN_DRV_FILTER_ACT_ALLOW,
++	CAN_DRV_FILTER_ACT_DROP,
++	__CAN_DRV_FILTER_ACT_MAX,
++};
++
++#define CAN_DRV_FILTER_ACT_MAX	(__CAN_DRV_FILTER_ACT_MAX - 1)
++
++enum {
++	CAN_DRV_FILTER_LOG_NONE,
++	CAN_DRV_FILTER_LOG_CRITICAL,
++	CAN_DRV_FILTER_LOG_ERROR,
++	CAN_DRV_FILTER_LOG_WARN,
++	CAN_DRV_FILTER_LOG_INFO,
++	CAN_DRV_FILTER_LOG_DEBUG,
++	__CAN_DRV_FILTER_LOG_MAX,
++};
++
++#define CAN_DRV_FILTER_LOG_MAX	(__CAN_DRV_FILTER_LOG_MAX - 1)
++
++enum {
++	CAN_DRV_FILTER_ATTR_DEV,
++	CAN_DRV_FILTER_ATTR_MSG_ID,
++	CAN_DRV_FILTER_ATTR_DIR,
++	CAN_DRV_FILTER_ATTR_LOG,
++	CAN_DRV_FILTER_ATTR_LOG_STRING,
++	CAN_DRV_FILTER_ATTR_PROG,
++	CAN_DRV_FILTER_ATTR_USER,
++	CAN_DRV_FILTER_ATTR_ACTION,
++	CAN_DRV_FILTER_ATTR_RATE,
++	CAN_DRV_FILTER_ATTR_EVENT,
++	CAN_DRV_FILTER_ATTR_DEFAULT,
++	__CAN_DRV_FILTER_ATTR_MAX,
++};
++
++#define CAN_DRV_FILTER_ATTR_MAX	(__CAN_DRV_FILTER_ATTR_MAX - 1)
++
++enum {
++	CAN_DRV_FILTER_CMD_UNSPEC,
++	CAN_DRV_FILTER_CMD_ADD,
++	CAN_DRV_FILTER_CMD_DEL,
++	CAN_DRV_FILTER_CMD_MOD,
++	CAN_DRV_FILTER_CMD_ENABLE,
++	CAN_DRV_FILTER_CMD_DISABLE,
++	__CAN_DRV_FILTER_CMD_MAX,
++};
++
++#define CAN_DRV_FILTER_CMD_MAX (__CAN_DRV_FILTER_CMD_MAX - 1)
++
++#endif /* CAN_DRV_FILTER_COMMON_H */
