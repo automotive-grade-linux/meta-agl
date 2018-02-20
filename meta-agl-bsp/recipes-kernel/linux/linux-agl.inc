@@ -1,3 +1,5 @@
+include linux-agl-${@'.'.join(d.getVar('PV').split('.')[0:2])}.inc
+
 FILESEXTRAPATHS_prepend := "${THISDIR}/linux:"
 
 DEPENDS += "kern-tools-native"
