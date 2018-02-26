@@ -4,8 +4,9 @@
 # available:
 #
 #APPEND += "uvesafb.mode_option=1024x768-32"
-APPEND += "uvesafb.mode_option=1280x1024-32"
+#APPEND += "uvesafb.mode_option=1280x1024-32"
 #APPEND += "uvesafb.mode_option=1600x1200-32"
+APPEND += "uvesafb.mode_option=1900x1080-32"
 #
 # To avoid corrupt boot screen by systemd message, you can use serial
 # console separated from VGA console or disable all boot messages by
