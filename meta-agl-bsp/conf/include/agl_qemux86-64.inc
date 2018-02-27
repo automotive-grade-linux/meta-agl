@@ -30,3 +30,5 @@ ROOT_VM = "root=PARTUUID=${DISK_SIGNATURE}-02"
 
 # Force the virtio video device as 'vmware' doesn't always work
 QB_OPT_APPEND_append = " -vga virtio"
+
+WKS_FILE = "systemd-qemux86-bootdisk.wks"
