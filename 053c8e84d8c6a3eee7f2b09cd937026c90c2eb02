@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5aaae553_5904f37d",
+        "filename": "meta-agl-bsp/conf/include/agl_dragonboard-820c.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2018-02-28T16:08:51Z",
+      "side": 1,
+      "message": "But this isn\u0027t commented out on 410c, why here?  It\u0027s a generic looking tool (which, aside, we should see if we need to re-sync, it\u0027s a few commits behind upstream 96boards-tools git).",
+      "revId": "053c8e84d8c6a3eee7f2b09cd937026c90c2eb02",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aaae553_7909af94",
+        "filename": "templates/machine/dragonboard-820c/50_local.conf.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2018-02-28T16:08:51Z",
+      "side": 1,
+      "message": "Maybe make a common 96boards inc file?",
+      "revId": "053c8e84d8c6a3eee7f2b09cd937026c90c2eb02",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
