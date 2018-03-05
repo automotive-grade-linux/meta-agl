@@ -22,6 +22,30 @@
       "revId": "36f0eaa0e5702160355ae22ab968345150bafdb2",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aaae553_39a49756",
+        "filename": "scripts/mkefi-agl.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-03-05T12:58:25Z",
+      "side": 1,
+      "message": "Here is an example how to use udevadm:\n\ncheck_cardreader() {\n    local CARDREADER\u003d$1\n    debug 1 \"check_cardreader: CARDREADER\u003d$CARDREADER\"\n\n    if [[ -n $CARDREADER ]] ; then\n        verbose \"check_cardreader: CARDREADER\u003d$CARDREADER\"\n        local DEV CRFOUND\n        for DEV in $(cd /dev; echo mmcblk? sd?); do\n            [ -e \"/dev/$DEV\" ] || continue\n            local META\u003d\u0027ID_DRIVE_MEDIA_FLASH_SD\u003d1|ID_USB_DRIVER\u003dusb-storage|ID_VENDOR\u003dGeneric\u0027\n            if udevadm info --query\u003dall --name \"$DEV\" | egrep -q $META ; then\n                CRFOUND\u003d\"Potential card Reader was found: /dev/$DEV (however might be USB thumbdrive)\"\n            elif find_devices \"$SDDEV\" CRFOUND; then\n                CRFOUND\u003d\"Built-in Card Reader was found: $CRFOUND\"\n            fi\n        done\n        if [[ -n $SIMULATE_FAILURE || -z $CRFOUND ]] ; then\n            warn \"Card Reader wasn\u0027t found, and you require one for this activity (Maybe it isn\u0027t plugged in?)\"\n            notice \"A cardreader will be provided in class, so if one isn\u0027t found before class, that\u0027s okay.\"\n            WARNINGS\u003dy\n        else\n            pass \"$CRFOUND\"\n        fi\n    fi\n}",
+      "parentUuid": "5aaae553_d953036b",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 124
+      },
+      "revId": "36f0eaa0e5702160355ae22ab968345150bafdb2",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
