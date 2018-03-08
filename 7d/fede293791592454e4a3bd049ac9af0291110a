@@ -1,0 +1,8 @@
+Code-Review+1: Thomas Rini <trini@konsulko.com>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Thu, 08 Mar 2018 14:00:52 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/13587
+Project: AGL/meta-agl
+Branch: refs/heads/master
