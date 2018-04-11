@@ -1,0 +1,708 @@
+From b93057e8f4f05b33c5eb2c6f06dae3228dbb409e Mon Sep 17 00:00:00 2001
+From: Wataru Mizuno <wmizuno@jp.adit-jv.com>
+Date: Tue, 10 Apr 2018 19:36:02 +0900
+Subject: [PATCH 1/2] transmitter: did code clean -Remove unused variables and
+ functions -Replace container_of to wl_container_of
+
+Signed-off-by: Wataru Mizuno <wmizuno@jp.adit-jv.com>
+---
+ transmitter/input.c           |  45 ++++--------
+ transmitter/output.c          |  37 ++++------
+ transmitter/plugin.c          | 156 +++++++++++++++---------------------------
+ transmitter/plugin.h          |   3 +-
+ transmitter/transmitter_api.h |   3 +-
+ 5 files changed, 87 insertions(+), 157 deletions(-)
+
+diff --git a/transmitter/input.c b/transmitter/input.c
+index eeb7452..6797b6e 100644
+--- a/transmitter/input.c
++++ b/transmitter/input.c
+@@ -1,6 +1,5 @@
+ /*
+- * Copyright (C) 2016 DENSO CORPORATION
+- * Copyright (C) 2017 Advanced Driver Information Technology GmbH, Advanced Driver Information Technology Corporation, Robert Bosch GmbH, Robert Bosch Car Multimedia GmbH, DENSO Corporation
++ * Copyright (C) 2017 Advanced Driver Information Technology Joint Venture GmbH
+  *
+  * Permission is hereby granted, free of charge, to any person obtaining
+  * a copy of this software and associated documentation files (the
+@@ -24,8 +23,6 @@
+  * SOFTWARE.
+  */
+ 
+-#include "config.h"
+-
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <string.h>
+@@ -34,7 +31,6 @@
+ #include <math.h>
+ 
+ #include "compositor.h"
+-#include "helpers.h"
+ 
+ #include "plugin.h"
+ #include "transmitter_api.h"
+@@ -810,8 +806,7 @@ pointer_handle_enter(struct wthp_pointer *wthp_pointer,
+ 	struct weston_transmitter_seat *seat;
+ 	struct weston_transmitter_surface *txs;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	wl_list_for_each(txs, &remote->surface_list, link)
+ 	{
+@@ -836,8 +831,7 @@ pointer_handle_leave(struct wthp_pointer *wthp_pointer,
+ 	struct weston_transmitter_seat *seat;
+ 	struct weston_transmitter_surface *txs;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	wl_list_for_each(txs, &remote->surface_list, link)
+ 	{
+@@ -859,8 +853,7 @@ pointer_handle_motion(struct wthp_pointer *wthp_pointer,
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_pointer_motion(seat, time,
+ 					surface_x,
+@@ -880,8 +873,7 @@ pointer_handle_button(struct wthp_pointer *wthp_pointer,
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_pointer_button(seat, serial,
+ 					time, button,
+@@ -899,8 +891,7 @@ pointer_handle_axis(struct wthp_pointer *wthp_pointer,
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_pointer_axis(seat, time,
+ 				      axis, value);
+@@ -974,8 +965,7 @@ keyboard_handle_enter(struct wthp_keyboard *wthp_keyboard,
+ 	wl_key->alloc = keys->alloc;
+ 	wl_key->data = keys->data;
+ 	
+-	seat = container_of(seat_list->next,
+-	struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	wl_list_for_each(txs, &remote->surface_list, link)
+ 	{
+@@ -999,8 +989,7 @@ keyboard_handle_leave(struct wthp_keyboard *wthp_keyboard,
+ 	struct weston_transmitter_seat *seat;
+ 	struct weston_transmitter_surface *txs;
+ 
+-	seat = container_of(seat_list->next,
+-	struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	wl_list_for_each(txs, &remote->surface_list, link)
+ 	{
+@@ -1023,8 +1012,7 @@ keyboard_handle_key(struct wthp_keyboard *wthp_keyboard,
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-	struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_keyboard_key(seat, serial, time, key, state);
+ }
+@@ -1073,8 +1061,7 @@ touch_handle_down (struct wthp_touch * wthp_touch,
+ 	struct weston_transmitter_seat *seat;
+ 	struct weston_transmitter_surface *txs;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	wl_list_for_each(txs, &remote->surface_list, link)
+ 	{
+@@ -1097,8 +1084,7 @@ touch_handle_up (struct wthp_touch * wthp_touch,
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_touch_up(seat, serial, time, id);
+ }
+@@ -1116,8 +1102,7 @@ touch_handle_motion (struct wthp_touch * wthp_touch,
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_touch_motion(seat, time, id, x, y);
+ }
+@@ -1132,8 +1117,7 @@ touch_handle_frame (struct wthp_touch * wthp_touch)
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_touch_frame(seat);
+ }
+@@ -1147,8 +1131,7 @@ touch_handle_cancel (struct wthp_touch * wthp_touch)
+ 	struct wl_list *seat_list = &remote->seat_list;
+ 	struct weston_transmitter_seat *seat;
+ 
+-	seat = container_of(seat_list->next,
+-			    struct weston_transmitter_seat, link);
++	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	transmitter_seat_touch_cancel(seat);
+ }
+diff --git a/transmitter/output.c b/transmitter/output.c
+index 19a3273..003056f 100644
+--- a/transmitter/output.c
++++ b/transmitter/output.c
+@@ -1,6 +1,5 @@
+ /*
+- * Copyright (C) 2016 DENSO CORPORATION
+- * Copyright (C) 2017 Advanced Driver Information Technology GmbH, Advanced Driver Information Technology Corporation, Robert Bosch GmbH, Robert Bosch Car Multimedia GmbH, DENSO Corporation
++ * Copyright (C) 2017 Advanced Driver Information Technology Joint Venture GmbH
+  *
+  * Permission is hereby granted, free of charge, to any person obtaining
+  * a copy of this software and associated documentation files (the
+@@ -24,14 +23,11 @@
+  * SOFTWARE.
+  */
+ 
+-#include "config.h"
+-
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <string.h>
+ 
+ #include "compositor.h"
+-#include "helpers.h"
+ 
+ #include "plugin.h"
+ #include "transmitter_api.h"
+@@ -63,12 +59,6 @@
+  * exclusive with weston_compositor_add_output().
+  */
+ 
+-static inline struct weston_transmitter_output *
+-to_transmitter_output(struct weston_output *base)
+-{
+-	return container_of(base, struct weston_transmitter_output, base);
+-}
+-
+ static char *
+ make_model(struct weston_transmitter_remote *remote, int name)
+ {
+@@ -115,7 +105,7 @@ free_mode_list(struct wl_list *mode_list)
+ 	struct weston_mode *mode;
+ 
+ 	while (!wl_list_empty(mode_list)) {
+-		mode = container_of(mode_list->next, struct weston_mode, link);
++		mode = wl_container_of(mode_list->next, mode, link);
+ 
+ 		wl_list_remove(&mode->link);
+ 		free(mode);
+@@ -139,7 +129,7 @@ transmitter_output_destroy(struct weston_transmitter_output *output)
+ static void
+ transmitter_output_destroy_(struct weston_output *base)
+ {
+-	struct weston_transmitter_output *output = to_transmitter_output(base);
++	struct weston_transmitter_output *output = wl_container_of(base, output, base);
+ 
+ 	transmitter_output_destroy(output);
+ }
+@@ -149,7 +139,7 @@ static void
+ transmitter_start_repaint_loop(struct weston_output *base)
+ {
+ 	struct timespec ts;
+-	struct weston_transmitter_output *output = to_transmitter_output(base);
++	struct weston_transmitter_output *output = wl_container_of(base, output, base);
+ 
+ 	weston_compositor_read_presentation_clock(output->base.compositor, &ts);
+ 	weston_output_finish_frame(&output->base, &ts, 0);
+@@ -159,8 +149,8 @@ static int
+ transmitter_check_output(struct weston_transmitter_surface *txs,
+ 			 struct weston_compositor *compositor)
+ {
+-	struct weston_output *def_output = container_of(compositor->output_list.next,
+-							struct weston_output, link);
++	struct weston_output *def_output = wl_container_of(compositor->output_list.next,
++							def_output, link);
+ 	struct weston_view *view;
+ 
+ 	wl_list_for_each_reverse(view, &compositor->view_list, link) {
+@@ -177,7 +167,7 @@ static int
+ transmitter_output_repaint(struct weston_output *base,
+ 			   pixman_region32_t *damage)
+ {
+-	struct weston_transmitter_output* output = to_transmitter_output(base);
++	struct weston_transmitter_output* output = wl_container_of(base, output, base);
+ 	struct weston_transmitter_remote* remote = output->remote;
+ 	struct weston_transmitter* txr = remote->transmitter;
+ 	struct weston_transmitter_api* transmitter_api = 
+@@ -201,6 +191,9 @@ transmitter_output_repaint(struct weston_output *base,
+ 	if (wl_list_empty(&compositor->view_list))
+ 		goto out;
+ 
++	if (remote->status == WESTON_TRANSMITTER_CONNECTION_DISCONNECTED)
++		goto out;
++
+ 	wl_list_for_each_reverse(view, &compositor->view_list, link) {
+ 		bool found_surface = false;
+ 		if (view->output == &output->base) {
+@@ -237,9 +230,8 @@ out:
+ static void
+ transmitter_output_enable(struct weston_output *base)
+ {
+-	struct weston_transmitter_output *output = to_transmitter_output(base);
++	struct weston_transmitter_output *output = wl_container_of(base, output, base);
+ 
+-	output->base.output_type = OUTPUT_WALTHAM;
+ 	output->base.assign_planes = NULL;
+ 	output->base.set_backlight = NULL;
+ 	output->base.set_dpms = NULL;
+@@ -252,8 +244,7 @@ transmitter_output_frame_handler(struct wl_listener *listener, void *data)
+ 	struct weston_transmitter_output *output;
+ 	int ret;
+ 
+-	output = container_of(listener, struct weston_transmitter_output,
+-			      frame_listener);
++	output = wl_container_of(listener, output, frame_listener);
+ 	output->from_frame_signal = true;
+ 
+ 	ret = transmitter_output_repaint(&output->base, NULL);
+@@ -324,8 +315,8 @@ transmitter_remote_create_output(struct weston_transmitter_remote *remote,
+ 	weston_output_enable(&output->base);
+ 
+ 	output->frame_listener.notify = transmitter_output_frame_handler;
+-	def_output = container_of(txr->compositor->output_list.next,
+-				  struct weston_output, link);
++	def_output = wl_container_of(txr->compositor->output_list.next,
++				  def_output, link);
+ 	wl_signal_add(&def_output->frame_signal, &output->frame_listener);
+ 	output->from_frame_signal = false;
+ 
+diff --git a/transmitter/plugin.c b/transmitter/plugin.c
+index 1ebd1ef..1f00f33 100644
+--- a/transmitter/plugin.c
++++ b/transmitter/plugin.c
+@@ -1,6 +1,5 @@
+ /*
+- * Copyright (C) 2016 DENSO CORPORATION
+- * Copyright (C) 2017 Advanced Driver Information Technology GmbH, Advanced Driver Information Technology Corporation, Robert Bosch GmbH, Robert Bosch Car Multimedia GmbH, DENSO Corporation
++ * Copyright (C) 2017 Advanced Driver Information Technology Joint Venture GmbH
+  *
+  * Permission is hereby granted, free of charge, to any person obtaining
+  * a copy of this software and associated documentation files (the
+@@ -24,16 +23,12 @@
+  * SOFTWARE.
+  */
+ 
+-#include "config.h"
+-
+ #include <stdlib.h>
+ #include <assert.h>
+ #include <string.h>
+ #include <linux/input.h>
+ 
+ #include "compositor.h"
+-#include "helpers.h"
+-#include "timespec-util.h"
+ 
+ #include "compositor/weston.h"
+ #include "plugin.h"
+@@ -113,10 +108,13 @@ transmitter_surface_gather_state(struct weston_transmitter_surface *txs)
+ {
+ 	struct weston_transmitter_remote *remote = txs->remote;
+ 	struct waltham_display *dpy = remote->display;
++	int ret;
+ 
+ 	if(!dpy->running) {
+ 		if(remote->status != WESTON_TRANSMITTER_CONNECTION_DISCONNECTED) {
+ 			remote->status = WESTON_TRANSMITTER_CONNECTION_DISCONNECTED;
++			wth_connection_destroy(remote->display->connection);
++			wl_event_source_remove(remote->source);
+ 			wl_event_source_timer_update(remote->retry_timer, 1);
+ 		}
+ 	}
+@@ -127,43 +125,32 @@ transmitter_surface_gather_state(struct weston_transmitter_surface *txs)
+ 		/* waltham */
+ 		struct weston_surface *surf = txs->surface;
+ 		struct weston_compositor *comp = surf->compositor;
+-		int32_t width = 100;
+-		int32_t height = 100;
+-		int32_t stride;
+-		int ret = 0;
+-		void *pixels;
+-
+-//		stride = surf->width * (PIXMAN_FORMAT_BPP(comp->read_format) / 8);
++		int32_t stride, data_sz, width, height;
++		void *data;
++		
++		width = 1;
++		height = 1;
+ 		stride = width * (PIXMAN_FORMAT_BPP(comp->read_format) / 8);
+-//		weston_log("width  %d\n", surf->width);
+-//		weston_log("height %d\n", surf->height);
+-//		weston_log("stride %d\n", stride);
+-		pixels = malloc(stride * height);
+ 		
+-		ret = weston_surface_copy_content(surf, pixels,
+-						  (stride * height), 0, 0,
+-						  width, height);
+-		if(ret < 0)
+-			fprintf(stderr, "failed to get surface content\n");
+-
++		data = malloc(stride * height);
++		data_sz = stride * height;
++		
+ 		/* fake sending buffer */
+ 		txs->wthp_buf = wthp_blob_factory_create_buffer(remote->display->blob_factory,
+-								(stride * height),
+-								pixels,
+-								width,
+-								height,
++								data_sz,
++								data,
++								surf->width,
++								surf->height,
+ 								stride,
+ 								PIXMAN_FORMAT_BPP(comp->read_format));
+ 		
+ 		wthp_buffer_set_listener(txs->wthp_buf, &buffer_listener, txs);
+ 		
+ 		wthp_surface_attach(txs->wthp_surf, txs->wthp_buf, txs->attach_dx, txs->attach_dy);
+-		//wthp_surface_damage(txs->wthp_surf, txs->attach_dx, txs->attach_dy, surf->width, surf->height);
+-		wthp_surface_damage(txs->wthp_surf, txs->attach_dx, txs->attach_dy, width, height);
++		wthp_surface_damage(txs->wthp_surf, txs->attach_dx, txs->attach_dy, surf->width, surf->height);
+ 		wthp_surface_commit(txs->wthp_surf);
+-
+-		wth_connection_flush(remote->display->connection);
+ 		
++		wth_connection_flush(remote->display->connection);
+ 		txs->attach_dx = 0;
+ 		txs->attach_dy = 0;
+ 	}
+@@ -216,8 +203,7 @@ static void
+ transmitter_surface_destroyed(struct wl_listener *listener, void *data)
+ {
+ 	struct weston_transmitter_surface *txs =
+-		container_of(listener, struct weston_transmitter_surface,
+-			     surface_destroy_listener);
++		wl_container_of(listener, txs, surface_destroy_listener);
+ 
+ 	assert(data == txs->surface);
+ 
+@@ -229,8 +215,7 @@ sync_output_destroy_handler(struct wl_listener *listener, void *data)
+ {
+ 	struct weston_transmitter_surface *txs;
+ 
+-	txs = container_of(listener, struct weston_transmitter_surface,
+-			   sync_output_destroy_listener);
++	txs = wl_container_of(listener, txs, sync_output_destroy_listener);
+ 
+ 	wl_list_remove(&txs->sync_output_destroy_listener.link);
+ 	wl_list_init(&txs->sync_output_destroy_listener.link);
+@@ -364,7 +349,7 @@ registry_handle_global(struct wthp_registry *registry,
+ 		       uint32_t version)
+ {
+ 	struct waltham_display *dpy = wth_object_get_user_data((struct wth_object *)registry);
+-	
++
+ 	if (strcmp(interface, "wthp_compositor") == 0) {
+ 		assert(!dpy->compositor); 
+ 		dpy->compositor = (struct wthp_compositor *)wthp_registry_bind(registry, name, interface, 1);
+@@ -388,8 +373,7 @@ static void
+ conn_ready_notify(struct wl_listener *l, void *data)
+ {
+ 	struct weston_transmitter_remote *remote =
+-	  container_of(l, struct weston_transmitter_remote, 
+-		       establish_listener);
++	  wl_container_of(l, remote, establish_listener);
+ 	struct weston_transmitter_output_info info = {
+ 		WL_OUTPUT_SUBPIXEL_NONE,
+ 		WL_OUTPUT_TRANSFORM_NORMAL,
+@@ -441,7 +425,7 @@ static const struct wthp_registry_listener registry_listener = {
+ static void
+ connection_handle_data(struct watch *w, uint32_t events)
+ {
+-	struct waltham_display *dpy = container_of(w, struct waltham_display, conn_watch);
++	struct waltham_display *dpy = wl_container_of(w, dpy, conn_watch);
+ 	struct weston_transmitter_remote *remote = dpy->remote;
+ 	int ret;
+ 
+@@ -454,7 +438,7 @@ connection_handle_data(struct watch *w, uint32_t events)
+ 	if (events & EPOLLERR) {
+ 		weston_log("Connection errored out.\n");
+ 		dpy->running = false;
+-
++		remote->status = WESTON_TRANSMITTER_CONNECTION_INITIALIZING;
+ 		return;
+ 	}
+ 
+@@ -468,10 +452,12 @@ connection_handle_data(struct watch *w, uint32_t events)
+ 	if (events & EPOLLIN) {
+ 		/* Do not ignore EPROTO */
+ 		ret = wth_connection_read(dpy->connection);
++
+ 		if (ret < 0) {
+ 			weston_log("Connection read error %s:%s\n", remote->addr, remote->port);
+ 			perror("Connection read error\n");
+ 			dpy->running = false;
++			remote->status = WESTON_TRANSMITTER_CONNECTION_INITIALIZING;
+ 			perror("EPOLL_CTL_DEL\n");
+ 
+ 			return;
+@@ -479,8 +465,9 @@ connection_handle_data(struct watch *w, uint32_t events)
+ 	}
+ 
+ 	if (events & EPOLLHUP) {
+-		fprintf(stderr, "Connection hung up.\n");
++		weston_log("Connection hung up.\n");
+ 		dpy->running = false;
++		remote->status = WESTON_TRANSMITTER_CONNECTION_INITIALIZING;
+ 
+ 		return;
+ 	}
+@@ -491,8 +478,6 @@ waltham_mainloop(int fd, uint32_t mask, void *data)
+ {
+ 	struct weston_transmitter_remote *remote = data;
+ 	struct watch *w;
+-	int count;
+-	int i;
+ 	int ret;
+ 	int running_display;
+ 	running_display = 0;
+@@ -503,17 +488,18 @@ waltham_mainloop(int fd, uint32_t mask, void *data)
+ 		goto not_running;
+ 	
+ 	if (!dpy->connection)
+-		goto not_running;
+-	
++		dpy->running = false;
++
+ 	if (!dpy->running)
+ 		goto not_running;
+ 	
+ 	running_display++;
+ 	/* Dispatch queued events. */
+-	
+ 	ret = wth_connection_dispatch(dpy->connection);
+-	if (ret < 0)
++	if (ret < 0) {
+ 		dpy->running = false;
++		remote->status = WESTON_TRANSMITTER_CONNECTION_INITIALIZING;
++	}
+ 	if (!dpy->running)
+ 		goto not_running;
+ 
+@@ -532,29 +518,11 @@ waltham_mainloop(int fd, uint32_t mask, void *data)
+ 		 */
+ 		w->cb(w, mask);
+ 	}
+-	wl_event_source_remove(remote->source);
+-	remote->source = wl_event_loop_add_fd(remote->transmitter->loop,
+-					      remote->display->conn_watch.fd,
+-					      WL_EVENT_READABLE, 
+-					      waltham_mainloop, remote);
+ 
+ not_running:
+ 	;
+ }
+ 
+-/* A one-off asynchronous open-coded roundtrip handler. */
+-static void
+-bling_done(struct wthp_callback *cb, uint32_t arg)
+-{
+-	fprintf(stderr, "...sync done.\n");
+-
+-	wthp_callback_free(cb);
+-}
+-
+-static const struct wthp_callback_listener bling_listener = {
+-	bling_done
+-};
+-
+ static int
+ waltham_client_init(struct waltham_display *dpy)
+ {
+@@ -575,6 +543,10 @@ waltham_client_init(struct waltham_display *dpy)
+ 	dpy->conn_watch.display = dpy;
+ 	dpy->conn_watch.cb = connection_handle_data;
+ 	dpy->conn_watch.fd = wth_connection_get_fd(dpy->connection);
++	dpy->remote->source = wl_event_loop_add_fd(dpy->remote->transmitter->loop,
++						   dpy->conn_watch.fd,
++						   WL_EVENT_READABLE,
++						   waltham_mainloop, dpy->remote);
+ 
+ 	dpy->display = wth_connection_get_display(dpy->connection);
+ 	/* wth_display_set_listener() is already done by waltham, as
+@@ -589,19 +561,17 @@ waltham_client_init(struct waltham_display *dpy)
+ 
+ 	/* Roundtrip ensures all globals' ads have been received. */
+ 	if (wth_connection_roundtrip(dpy->connection) < 0) {
+-		fprintf(stderr, "Roundtrip failed.\n");
++		weston_log("Roundtrip failed.\n");
+ 		return -1;
+ 	}
+ 
+ 	if (!dpy->compositor) {
+-		fprintf(stderr, "Did not find wthp_compositor, quitting.\n");
++		weston_log("Did not find wthp_compositor, quitting.\n");
+ 		return -1;
+ 	}
+ 
+ 	/* A one-off asynchronous roundtrip, just for fun. */
+-	fprintf(stderr, "sending wth_display.sync...\n");
+-	dpy->bling = wth_display_sync(dpy->display);
+-	wthp_callback_set_listener(dpy->bling, &bling_listener, dpy);
++	weston_log("sending wth_display.sync...\n");
+ 
+ 	dpy->running = true;
+ 
+@@ -644,8 +614,8 @@ disconnect_surface(struct weston_transmitter_remote *remote)
+ 	wl_list_for_each(txs, &remote->surface_list, link)
+ 	{
+ 		free(txs->wthp_ivi_surface);
+-		free(txs->wthp_surf);
+ 		txs->wthp_ivi_surface = NULL;
++		free(txs->wthp_surf);
+ 		txs->wthp_surf = NULL;
+ 	}
+ }
+@@ -754,8 +724,7 @@ transmitter_compositor_destroyed(struct wl_listener *listener, void *data)
+ 	struct weston_transmitter_remote *remote;
+ 	struct weston_transmitter_surface *txs;
+ 	struct weston_transmitter *txr =
+-		container_of(listener, struct weston_transmitter,
+-			     compositor_destroy_listener);
++		wl_container_of(listener, txr, compositor_destroy_listener);
+ 
+ 	assert(data == txr->compositor);
+ 
+@@ -787,8 +756,7 @@ transmitter_get(struct weston_compositor *compositor)
+ 	if (!listener)
+ 		return NULL;
+ 
+-	txr = container_of(listener, struct weston_transmitter,
+-			   compositor_destroy_listener);
++	txr = wl_container_of(listener, txr, compositor_destroy_listener);
+ 	assert(compositor == txr->compositor);
+ 
+ 	return txr;
+@@ -868,9 +836,18 @@ transmitter_create_remote(struct weston_transmitter *txr,
+ 	return 0;
+ }
+ 
++struct wet_compositor {
++	struct weston_config *config;
++	struct wet_output_config *parsed_options;
++	struct wl_listener pending_output_listener;
++	bool drm_use_current_mode;
++};
++
+ static void
+ transmitter_get_server_config(struct weston_transmitter *txr)
+ {
++	struct wet_compositor *compositor =
++		(struct wet_compositor *)weston_compositor_get_user_data(txr->compositor);
+ 	struct weston_config *config = wet_get_config(txr->compositor);
+ 	struct weston_config_section *section;
+ 	const char *name = NULL;
+@@ -913,27 +890,6 @@ transmitter_get_server_config(struct weston_transmitter *txr)
+ 	}
+ }
+ 
+-static void
+-transmitter_post_init(void *data)
+-{
+-	struct weston_transmitter *txr = data;
+-	struct weston_transmitter_remote *remote;
+-	
+-	if (!txr) {
+-		weston_log("Transmitter disabled\n");
+-	} else {
+-		transmitter_get_server_config(txr);
+-		transmitter_connect_to_remote(txr);
+-
+-		wl_list_for_each(remote, &txr->remote_list, link) {
+-			remote->source = wl_event_loop_add_fd(txr->loop,
+-							   remote->display->conn_watch.fd,
+-							   WL_EVENT_READABLE, 
+-							   waltham_mainloop, remote);
+-		}
+-	}
+-}
+-
+ WL_EXPORT int
+ wet_module_init(struct weston_compositor *compositor, int *argc, char *argv[])
+ {
+@@ -941,9 +897,10 @@ wet_module_init(struct weston_compositor *compositor, int *argc, char *argv[])
+ 	int ret;
+ 
+ 	txr = zalloc(sizeof *txr);
+-	if (!txr)
++	if (!txr){
++		weston_log("Transmitter disabled\n");
+ 		return -1;
+-
++	}
+ 	wl_list_init(&txr->remote_list);
+ 
+ 	txr->compositor = compositor;
+@@ -973,7 +930,8 @@ wet_module_init(struct weston_compositor *compositor, int *argc, char *argv[])
+ 	weston_log("Transmitter initialized.\n");
+ 
+ 	txr->loop = wl_display_get_event_loop(compositor->wl_display);
+-	wl_event_loop_add_idle(txr->loop, transmitter_post_init, txr);
++	transmitter_get_server_config(txr);
++	transmitter_connect_to_remote(txr);
+ 
+ 	return 0;
+ 
+diff --git a/transmitter/plugin.h b/transmitter/plugin.h
+index 48f49b8..116c1f6 100644
+--- a/transmitter/plugin.h
++++ b/transmitter/plugin.h
+@@ -1,6 +1,5 @@
+ /*
+- * Copyright (C) 2016 DENSO CORPORATION
+- * Copyright (C) 2017 Advanced Driver Information Technology GmbH, Advanced Driver Information Technology Corporation, Robert Bosch GmbH, Robert Bosch Car Multimedia GmbH, DENSO Corporation
++ * Copyright (C) 2017 Advanced Driver Information Technology Joint Venture GmbH
+  *
+  * Permission is hereby granted, free of charge, to any person obtaining
+  * a copy of this software and associated documentation files (the
+diff --git a/transmitter/transmitter_api.h b/transmitter/transmitter_api.h
+index b28f946..4a660a0 100644
+--- a/transmitter/transmitter_api.h
++++ b/transmitter/transmitter_api.h
+@@ -1,6 +1,5 @@
+ /*
+- * Copyright (C) 2016 DENSO CORPORATION
+- * Copyright (C) 2017 Advanced Driver Information Technology GmbH, Advanced Driver Information Technology Corporation, Robert Bosch GmbH, Robert Bosch Car Multimedia GmbH, DENSO Corporation
++ * Copyright (C) 2017 Advanced Driver Information Technology Joint Venture GmbH
+  *
+  * Permission is hereby granted, free of charge, to any person obtaining
+  * a copy of this software and associated documentation files (the
+-- 
+2.7.4
+
