@@ -1,0 +1,2154 @@
+From aa3ea1af1dfa0e0ef5b452d8a5c53cd3eb508f52 Mon Sep 17 00:00:00 2001
+From: Pekka Paalanen <pekka.paalanen@collabora.co.uk>
+Date: Wed, 2 Mar 2016 16:57:45 +0200
+Subject: [PATCH 1/3] transmitter: add an incomplete plugin (output and
+ pointer)
+
+Enabled with ./configure --enable-surface-remoting
+
+Draft the public API for binding and unbinding a surface for remoting,
+and another for ivi-shell specifics.
+
+Add the plumbing needed to relay a configure event from the network to
+the shell, to be forwarded to the application.
+
+Implement support for (fake) connection object tracking.
+
+Create a weston_output for a (fake) remote output. Force the
+sync-to-output on remoted surfaces. Use timers to fake wl_surface.enter
+and frame callback events. Also Presentation feedback is poorly faked.
+
+Hooking to weston_surface happens in two ways: surface_configure in
+Transmitter plugin API is used to relay the dx,dy from
+wl_surface.attach, and weston_surface::apply_state_signal relays state
+updates.
+
+Create a fake seat with pointer:
+
+- Add an internal pointer API that will be called by the networking code
+  for incoming input events. The API should match 1:1 to the events.
+  These functions will reimplement the parts of src/input.c to send out
+  the events to Wayland clients.
+
+- Implement pointer enter/leave of the internal pointer API. Code is
+  mimicked from weston_pointer_set_focus(), but without all the logic
+  needed to determine the right actions.
+
+- Implement pointer frame of the internal pointer API.
+
+- Add a fake pointer input generator. It only make the pointer enter the
+  surface remoted the most recently, and moves the pointer in a circle.
+
+All ways of getting pointer focus should be covered. Serial tracking is
+the same as in Weston core. Seat maintains the pointer focus surface.
+Focus_client is managed while Weston core never sees any focus.
+Transmitter surface gained a destroy signal.
+
+Surface destruction relies on forwarding the destroy to the remote,
+which will then reply with appropriate pointer.leave events. This is not
+implemented by the input faking code.
+
+Transmitter is expected to open all inputs available on the remote and
+multiplex those to local clients as clients subscribe.
+
+Notes about the design and guidelines for finishing the implementation
+are included, and all the mockup code is annotated as "fake" so it is
+easy to spot and replace with a proper network implementation.
+
+There are listener-based APIs for getting both remote connection status
+changes, and per-surface stream status changes.
+
+Signed-off-by: Pekka Paalanen <pekka.paalanen@collabora.co.uk>
+---
+ Makefile.am                   |  19 ++
+ configure.ac                  |   9 +
+ transmitter/README            |  53 ++++
+ transmitter/input.c           | 597 +++++++++++++++++++++++++++++++++++++++
+ transmitter/output.c          | 234 ++++++++++++++++
+ transmitter/plugin.c          | 638 ++++++++++++++++++++++++++++++++++++++++++
+ transmitter/plugin.h          | 207 ++++++++++++++
+ transmitter/transmitter_api.h | 253 +++++++++++++++++
+ 8 files changed, 2010 insertions(+)
+ create mode 100644 transmitter/README
+ create mode 100644 transmitter/input.c
+ create mode 100644 transmitter/output.c
+ create mode 100644 transmitter/plugin.c
+ create mode 100644 transmitter/plugin.h
+ create mode 100644 transmitter/transmitter_api.h
+
+diff --git a/Makefile.am b/Makefile.am
+index cdf82ab..6cca875 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -502,6 +502,25 @@ cms_colord_la_SOURCES =				\
+ endif
+ endif
+ 
++if ENABLE_SURFACE_REMOTING
++module_LTLIBRARIES += transmitter.la
++transmitter_la_LDFLAGS = -module -avoid-version
++transmitter_la_CFLAGS =				\
++	$(COMPOSITOR_CFLAGS)			\
++	$(AM_CFLAGS)
++transmitter_la_LIBADD = $(COMPOSITOR_LIBS)
++transmitter_la_SOURCES =			\
++	transmitter/plugin.c			\
++	transmitter/plugin.h			\
++	transmitter/output.c			\
++	transmitter/input.c			\
++	transmitter/transmitter_api.h		\
++	shared/helpers.h			\
++	shared/timespec-util.h			\
++	shared/zalloc.h				\
++	src/compositor.h
++endif
++
+ noinst_PROGRAMS += spring-tool
+ spring_tool_CFLAGS = $(AM_CFLAGS) $(COMPOSITOR_CFLAGS)
+ spring_tool_LDADD = $(COMPOSITOR_LIBS) -lm
+diff --git a/configure.ac b/configure.ac
+index d0dee1b..06cda73 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -562,6 +562,14 @@ AS_IF([test "x$have_systemd_login_209" = "xyes"],
+       [AC_DEFINE([HAVE_SYSTEMD_LOGIN_209], [1], [Have systemd-login >= 209])])
+ 
+ 
++# surface remoting
++AC_ARG_ENABLE(surface-remoting,
++              AS_HELP_STRING([--enable-surface-remoting],
++                             [support for surface remoting over network]),,
++	      enable_surface_remoting=no)
++AM_CONDITIONAL(ENABLE_SURFACE_REMOTING, test "x$enable_surface_remoting" = "xyes")
++
++
+ # Note that other features might want libxml2, or this feature might use
+ # alternative xml libraries at some point. Therefore the feature and
+ # pre-requisite concepts are split.
+@@ -750,4 +758,5 @@ AC_MSG_RESULT([
+ 	libunwind Support		${have_libunwind}
+ 	VA H.264 encoding Support	${have_libva}
+ 	GStreamer H.264 enc. Support	${enable_gst_recorder}
++	Surface remoting support	${enable_surface_remoting}
+ ])
+diff --git a/transmitter/README b/transmitter/README
+new file mode 100644
+index 0000000..a7977ba
+--- /dev/null
++++ b/transmitter/README
+@@ -0,0 +1,53 @@
++Testing Transmitter with ivi-shell
++
++The current implementation of Transmitter is a stub which interfaces to
++other Weston parts appropriately, but all networking is just a mockup.
++
++
++Configure Weston with --enable-surface-remoting to build the Transmitter
++plugin.
++
++In weston.ini, add 'transmitter.so' to the 'modules' key under '[core]', and
++make sure the 'shell' is 'ivi-shell.so'. Follow the ivi-shell example
++weston.ini for everything else.
++
++When you start weston, the log should contain something like this:
++
++[13:13:54.799] Loading module '/home/pq/local/lib/weston/ivi-shell.so'
++[13:13:54.799] launching '/home/pq/local/libexec/weston-keyboard'
++[13:13:54.799] Loading module '/home/pq/local/lib/weston/hmi-controller.so'
++[13:13:54.799] Loading module '/home/pq/local/lib/weston/transmitter.so'
++[13:13:54.799] Registered plugin API 'transmitter_v1' of size 48
++[13:13:54.799] Registered plugin API 'transmitter_ivi_v1' of size 16
++[13:13:54.799] Transmitter initialized.
++[13:13:54.799] ivi-layout: Transmitter enabled.
++[13:13:54.799] launching '/home/pq/build/weston/weston-ivi-shell-user-interface'
++[13:13:54.799] hmi-controller: Transmitter enabled.
++[13:13:54.799] Transmitter connecting to 0.0.0.0:66...
++[13:13:55.800] Transmitter connected to 0.0.0.0:66.
++[13:13:55.800] hmi-controller: connection status 0
++[13:13:55.800] Transmitter created output 'transmitter-0.0.0.0:66-1': Weston-Transmitter, transmitter-0.0.0.0:66-1, 0
++[13:13:55.800] Transmitter created seat=0x1c37bd0 'transmitter-0.0.0.0:66-default'
++[13:13:55.800] Transmitter created pointer=0x1c38430 for seat 0x1c37bd0
++[13:13:55.800] transmitter_start_repaint_loop(transmitter-0.0.0.0:66-1)
++
++
++If you have edited a client to have ivi-id >= 0xfaa01000, when you start that
++client it should be "remoted" automatically and not appear on screen.
++
++You can also manually start remoting:
++- Start an IVI application.
++- Move pointer onto the application window.
++- Press Mod+Shift+space, and then 'k'.
++- The window should disappear.
++
++Weston log will indicate remoting has started:
++
++[13:18:24.572] HMI transmitting surface 0x1c3dad0, ivi-id 0x9ff6
++[13:18:24.572] Transmitter: update surface 0x1c3dad0 (0, 0), 0 cb
++[13:18:24.572] transmitter_surface_set_ivi_id(0x1c3dad0, 0x9ff6)
++[13:18:24.972] Transmitter: surface 0x1c3dad0 entered output transmitter-0.0.0.0:66-1
++
++Once remoting has started, the mockup code will generate fake pointer input for
++the window. This can be seen with e.g. weston-eventdemo, or running an
++application with WAYLAND_DEBUG=client.
+diff --git a/transmitter/input.c b/transmitter/input.c
+new file mode 100644
+index 0000000..0ba04d4
+--- /dev/null
++++ b/transmitter/input.c
+@@ -0,0 +1,597 @@
++/*
++ * Copyright (C) 2016 DENSO CORPORATION
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining
++ * a copy of this software and associated documentation files (the
++ * "Software"), to deal in the Software without restriction, including
++ * without limitation the rights to use, copy, modify, merge, publish,
++ * distribute, sublicense, and/or sell copies of the Software, and to
++ * permit persons to whom the Software is furnished to do so, subject to
++ * the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the
++ * next paragraph) shall be included in all copies or substantial
++ * portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++ * NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
++ * BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
++ * ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++
++#include "config.h"
++
++#include <stdlib.h>
++#include <assert.h>
++#include <string.h>
++
++/* for fake stuff */
++#include <math.h>
++
++#include "compositor.h"
++#include "helpers.h"
++
++#include "plugin.h"
++#include "transmitter_api.h"
++
++/** @file
++ *
++ * This is an implementation of a remote input.
++ *
++ * Request wl_data_device_manager.get_data_device would need to be blocked,
++ * except maybe it's not necessary, we just "forget" to forward data to/from
++ * the remote wl_seat. It might still work inside the local compositor.
++ *
++ * weston_compositor_set_default_pointer_grab() will break our pointer
++ * implementation, but no in-tree code is calling it.
++ */
++
++/* XXX: all functions and variables with a name, and things marked with a
++ * comment, containing the word "fake" are mockups that need to be
++ * removed from the final implementation.
++ */
++
++static void
++pointer_focus_grab_handler(struct weston_pointer_grab *grab)
++{
++	/* No-op:
++	 *
++	 * Weston internal events do not change the focus.
++	 */
++}
++
++static void
++pointer_motion_grab_handler(struct weston_pointer_grab *grab,
++			    uint32_t time,
++			    struct weston_pointer_motion_event *event)
++{
++	weston_log("Unexpected! %s(pointer=%p, ...)\n",
++		   __func__, grab->pointer);
++}
++
++static void
++pointer_button_grab_handler(struct weston_pointer_grab *grab,
++			    uint32_t time,
++			    uint32_t button,
++			    uint32_t state)
++{
++	weston_log("Unexpected! %s(pointer=%p, ...)\n",
++		   __func__, grab->pointer);
++}
++
++static void
++pointer_axis_grab_handler(struct weston_pointer_grab *grab,
++			  uint32_t time,
++			  struct weston_pointer_axis_event *event)
++{
++	weston_log("Unexpected! %s(pointer=%p, ...)\n",
++		   __func__, grab->pointer);
++}
++
++static void
++pointer_axis_source_grab_handler(struct weston_pointer_grab *grab,
++				 uint32_t source)
++{
++	weston_log("Unexpected! %s(pointer=%p, ...)\n",
++		   __func__, grab->pointer);
++}
++
++static void
++pointer_frame_grab_handler(struct weston_pointer_grab *grab)
++{
++	weston_log("Unexpected! %s(pointer=%p, ...)\n",
++		   __func__, grab->pointer);
++}
++
++static void
++pointer_cancel_grab_handler(struct weston_pointer_grab *grab)
++{
++	weston_log("Unexpected! %s(pointer=%p, ...)\n",
++		   __func__, grab->pointer);
++}
++
++/* These handlers would be called from the notify_*() functions in src/input.c.
++ * However, as we do not use the low level input notify_*() functions that
++ * backends drive, these are mostly uncalled, except the focus handler which
++ * weston core generates internally.
++ */
++static const struct weston_pointer_grab_interface pointer_grab_impl = {
++	pointer_focus_grab_handler,
++	pointer_motion_grab_handler,
++	pointer_button_grab_handler,
++	pointer_axis_grab_handler,
++	pointer_axis_source_grab_handler,
++	pointer_frame_grab_handler,
++	pointer_cancel_grab_handler,
++};
++
++/* The different ways to get pointer focus on a remoted surface:
++ *
++ * 1. Transmitter seat has pointer. The client has wl_pointer. Transmitter
++ *    receives pointer.enter. (transmitter_seat_pointer_enter())
++ *
++ * 2. Transmitter seat has pointer. Transmitter has received pointer.enter.
++ *    The client calls wl_seat.get_pointer. => send enter only on the new
++ *    wl_pointer. (seat_get_pointer_handler())
++ *
++ * 3. Client has wl_pointer. Transmitter seat adds pointer capability.
++ *    Transmitter receives pointer.enter. wl_pointer MUST NOT enter,
++ *    specified by wl_seat.capabilities.
++ *
++ * By definition, Transmitter cannot receive pointer.enter without having
++ * pointer capability in the seat, so no other combinations are possible.
++ *
++ * The same applies to wl_keyboard and wl_touch.
++ */
++
++/* Implementor notes:
++ *
++ * The handling of all of wl_pointer, wl_keyboard and wl_touch should be
++ * similar. To make it work, we need to add a signal to each of the
++ * wl_seat.get_pointer, wl_seat.get_keyboard, and wl_seat.get_touch request
++ * handlers in Weston core. Otherwise we cannot implement the case 2 of gaining
++ * input device focus.
++ *
++ * However, weston_keyboard::focus is a weston_surface, not a weston_view, so
++ * we may be able to leverage more of the core implementation and maybe do
++ * without the wl_seat.get_keyboard signal. Weston_touch uses a weston_view, so
++ * that is similar to weston_pointer.
++ *
++ * It might be useful to convert weston_keyboard and weston_touch to use a
++ * similar thing as weston_pointer_client, in case it makes things more
++ * consistent. It might also fix issues when a client has multiple copies of a
++ * wl_keyboard or a wl_touch, but that is getting off-topic.
++ *
++ * This file shows which part of the Weston input path we skip and where we
++ * hook in. We skip everything starting from the notify_*() API used by
++ * backends, and stub out the grab handlers. Instead of actual grab handlers,
++ * we have our own network protocol events handlers. They do much of the same
++ * as normal grab handlers would do, except focus is pre-given, and we do not
++ * have weston_view for the focus surfaces, so we need to bypass core code
++ * dealing with those.
++ *
++ * Our remote seat implementation will leave many struct members unused and
++ * replicate some from weston_pointer, weston_keyboard, and weston_touch.
++ * Weston core must be kept out from the focus handling business, because we
++ * will send enter/leave events ourselves, and focus assignments are given
++ * to us from the remote, they cannot be changed at will by the local Weston.
++ */
++
++/** Callback from the protocol request handler for wl_seat.get_pointer
++ *
++ * The Weston core handler never sees focus set on the weston_pointer,
++ * so it won't send wl_pointer.enter nor set focus_client. It does call
++ * weston_pointer_ensure_pointer_client() though.
++ */
++static void
++seat_get_pointer_handler(struct wl_listener *listener, void *data)
++{
++	struct wl_resource *new_pointer = data;
++	struct weston_transmitter_seat *seat;
++	struct wl_resource *surface;
++	struct weston_pointer_client *pointer_client;
++	struct wl_client *client;
++	struct weston_pointer *pointer;
++
++	seat = wl_container_of(listener, seat, get_pointer_listener);
++	if (!seat->pointer_focus)
++		return;
++
++	client = wl_resource_get_client(new_pointer);
++	surface = seat->pointer_focus->surface->resource;
++
++	if (wl_resource_get_client(surface) != client)
++		return;
++
++	pointer = weston_seat_get_pointer(&seat->base);
++	assert(pointer); /* guaranteed by having pointer_focus */
++	pointer_client = weston_pointer_get_pointer_client(pointer, client);
++
++	if (!pointer->focus_client)
++		pointer->focus_client = pointer_client;
++	else
++		assert(pointer->focus_client == pointer_client);
++
++	wl_pointer_send_enter(new_pointer, pointer->focus_serial, surface,
++			      seat->pointer_surface_x, seat->pointer_surface_y);
++
++	if (wl_resource_get_version(new_pointer) >=
++	    WL_POINTER_FRAME_SINCE_VERSION)
++		wl_pointer_send_frame(new_pointer);
++}
++
++static void
++transmitter_seat_create_pointer(struct weston_transmitter_seat *seat)
++{
++	struct weston_pointer *pointer;
++
++	seat->pointer_phase = 0.0;
++	seat->pointer_surface_x = wl_fixed_from_int(-1000000);
++	seat->pointer_surface_y = wl_fixed_from_int(-1000000);
++	seat->pointer_focus = NULL;
++	wl_list_init(&seat->pointer_focus_destroy_listener.link);
++
++	weston_seat_init_pointer(&seat->base);
++
++	seat->get_pointer_listener.notify = seat_get_pointer_handler;
++	wl_signal_add(&seat->base.get_pointer_signal,
++		      &seat->get_pointer_listener);
++
++	pointer = weston_seat_get_pointer(&seat->base);
++
++	/* not exported:
++	 * weston_pointer_set_default_grab(pointer, &pointer_grab_impl); */
++	pointer->default_grab.interface = &pointer_grab_impl;
++
++	/* Changes to local outputs are irrelevant. */
++	wl_list_remove(&pointer->output_destroy_listener.link);
++	wl_list_init(&pointer->output_destroy_listener.link);
++
++	weston_log("Transmitter created pointer=%p for seat %p\n",
++		   pointer, &seat->base);
++}
++
++static void
++seat_pointer_focus_destroy_handler(struct wl_listener *listener, void *data)
++{
++	struct weston_transmitter_surface *txs = data;
++	struct weston_transmitter_seat *seat;
++
++	seat = wl_container_of(listener, seat, pointer_focus_destroy_listener);
++	assert(seat->pointer_focus == txs);
++
++	seat->pointer_focus = NULL;
++}
++
++void
++transmitter_seat_pointer_enter(struct weston_transmitter_seat *seat,
++			       uint32_t serial,
++			       struct weston_transmitter_surface *txs,
++			       wl_fixed_t surface_x,
++			       wl_fixed_t surface_y)
++{
++	struct wl_client *client;
++	struct weston_pointer *pointer;
++	struct wl_list *focus_resource_list;
++	struct wl_resource *resource;
++
++	pointer = weston_seat_get_pointer(&seat->base);
++	assert(pointer);
++
++	assert(txs->surface);
++	client = wl_resource_get_client(txs->surface->resource);
++
++	seat->pointer_focus = txs;
++	seat->pointer_focus_destroy_listener.notify =
++		seat_pointer_focus_destroy_handler;
++	wl_signal_add(&txs->destroy_signal,
++		      &seat->pointer_focus_destroy_listener);
++
++	/* If pointer-focus gets destroyed, txs will get destroyed, the
++	 * remote surface object is destroyed, and the remote will send a
++	 * leave and a frame.
++	 */
++
++	seat->pointer_surface_x = surface_x;
++	seat->pointer_surface_y = surface_y;
++
++	pointer->focus_client = weston_pointer_get_pointer_client(pointer,
++								  client);
++	pointer->focus_serial = serial;
++
++	/* pointer->focus is not used, because it is a weston_view, while
++	 * remoted surfaces have no views.
++	 *
++	 * pointer->x,y are not used because they are in global coordinates.
++	 * Remoted surfaces are not in the global space at all, so there are
++	 * no such coordinates.
++	 */
++
++	if (!pointer->focus_client)
++		return;
++
++	focus_resource_list = &pointer->focus_client->pointer_resources;
++	wl_resource_for_each(resource, focus_resource_list) {
++		wl_pointer_send_enter(resource,
++				      serial,
++				      txs->surface->resource,
++				      surface_x, surface_y);
++	}
++}
++
++void
++transmitter_seat_pointer_leave(struct weston_transmitter_seat *seat,
++			       uint32_t serial,
++			       struct weston_transmitter_surface *txs)
++{
++	struct weston_pointer *pointer;
++	struct wl_list *focus_resource_list;
++	struct wl_resource *surface_resource;
++	struct wl_resource *resource;
++
++	if (txs != seat->pointer_focus) {
++		weston_log("Transmitter Warning: pointer leave for %p, expected %p\n",
++			   txs, seat->pointer_focus);
++	}
++
++	seat->pointer_focus = NULL;
++	wl_list_remove(&seat->pointer_focus_destroy_listener.link);
++	wl_list_init(&seat->pointer_focus_destroy_listener.link);
++
++	if (!txs)
++		return;
++	assert(txs->surface);
++	surface_resource = txs->surface->resource;
++
++	pointer = weston_seat_get_pointer(&seat->base);
++	assert(pointer);
++	if (!pointer->focus_client)
++		return;
++
++	focus_resource_list = &pointer->focus_client->pointer_resources;
++	wl_resource_for_each(resource, focus_resource_list)
++		wl_pointer_send_leave(resource, serial, surface_resource);
++
++	/* Do not reset pointer->focus_client, because we need to be able
++	 * to send a following 'frame' event in
++	 * transmitter_seat_pointer_frame().
++	 */
++}
++
++void
++transmitter_seat_pointer_motion(struct weston_transmitter_seat *seat,
++				uint32_t time,
++				wl_fixed_t surface_x,
++				wl_fixed_t surface_y)
++{
++	struct weston_pointer *pointer;
++	struct wl_list *focus_resource_list;
++	struct wl_resource *resource;
++	struct weston_transmitter_surface *txs;
++
++	pointer = weston_seat_get_pointer(&seat->base);
++	assert(pointer);
++
++	seat->pointer_surface_x = surface_x;
++	seat->pointer_surface_y = surface_y;
++
++	if (!pointer->focus_client)
++		return;
++
++	txs = seat->pointer_focus;
++	if (txs)
++		assert(wl_resource_get_client(txs->surface->resource) ==
++		       pointer->focus_client->client);
++
++	focus_resource_list = &pointer->focus_client->pointer_resources;
++	wl_resource_for_each(resource, focus_resource_list) {
++		wl_pointer_send_motion(resource, time,
++				       surface_x, surface_y);
++	}
++}
++
++void
++transmitter_seat_pointer_button(struct weston_transmitter_seat *seat,
++				uint32_t serial,
++				uint32_t time,
++				uint32_t button,
++				uint32_t state)
++{
++	assert(!"TODO");
++}
++
++void
++transmitter_seat_pointer_axis(struct weston_transmitter_seat *seat,
++			      uint32_t time,
++			      uint32_t axis,
++			      wl_fixed_t value)
++{
++	assert(!"TODO");
++}
++
++void
++transmitter_seat_pointer_frame(struct weston_transmitter_seat *seat)
++{
++	struct weston_pointer *pointer;
++
++	pointer = weston_seat_get_pointer(&seat->base);
++	if (pointer)
++		weston_pointer_send_frame(pointer);
++}
++
++void
++transmitter_seat_pointer_axis_source(struct weston_transmitter_seat *seat,
++				     uint32_t axis_source)
++{
++	assert(!"TODO");
++}
++
++void
++transmitter_seat_pointer_axis_stop(struct weston_transmitter_seat *seat,
++				   uint32_t time,
++				   uint32_t axis)
++{
++	assert(!"TODO");
++}
++
++void
++transmitter_seat_pointer_axis_discrete(struct weston_transmitter_seat *seat,
++				       uint32_t axis,
++				       int32_t discrete)
++{
++	assert(!"TODO");
++}
++
++static char *
++make_seat_name(struct weston_transmitter_remote *remote, const char *name)
++{
++	char *str;
++
++	if (asprintf(&str, "transmitter-%s-%s", remote->addr, name) < 0)
++		return NULL;
++
++	return str;
++}
++
++void
++transmitter_seat_destroy(struct weston_transmitter_seat *seat)
++{
++	wl_list_remove(&seat->link);
++
++	weston_log("Transmitter destroy seat=%p\n", &seat->base);
++
++	weston_seat_release(&seat->base);
++
++	wl_list_remove(&seat->get_pointer_listener.link);
++	wl_list_remove(&seat->pointer_focus_destroy_listener.link);
++
++	if (seat->pointer_timer)
++		wl_event_source_remove(seat->pointer_timer);
++
++	free(seat);
++}
++
++int
++transmitter_remote_create_seat(struct weston_transmitter_remote *remote)
++{
++	struct weston_transmitter_seat *seat = NULL;
++	char *name = NULL;
++
++	seat = zalloc(sizeof *seat);
++	if (!seat)
++		goto fail;
++
++	wl_list_init(&seat->get_pointer_listener.link);
++	wl_list_init(&seat->pointer_focus_destroy_listener.link);
++
++	/* XXX: get the name from remote */
++	name = make_seat_name(remote, "default");
++	if (!name)
++		goto fail;
++
++	weston_seat_init(&seat->base, remote->transmitter->compositor, name);
++	free(name);
++
++	/* Hide the weston_seat from the rest of Weston, there are too many
++	 * things making assumptions:
++	 * - backends assume they control all seats
++	 * - shells assume they control all input foci
++	 * We do not want either to mess with our seat.
++	 */
++	wl_list_remove(&seat->base.link);
++	wl_list_init(&seat->base.link);
++
++	/* The weston_compositor::seat_created_signal has already been
++	 * emitted. Shells use it to subscribe to focus changes, but we should
++	 * never handle focus with weston core... except maybe with keyboard.
++	 * text-backend.c will also act on the new seat.
++	 * It is possible weston_seat_init() needs to be split to fix this
++	 * properly.
++	 */
++
++	weston_log("Transmitter created seat=%p '%s'\n",
++		   &seat->base, seat->base.seat_name);
++
++	/* XXX: mirror remote capabilities */
++	transmitter_seat_create_pointer(seat);
++
++	wl_list_insert(&remote->seat_list, &seat->link);
++
++	return 0;
++
++fail:
++	free(seat);
++	free(name);
++
++	return -1;
++}
++
++static void
++fake_pointer_get_position(struct weston_transmitter_seat *seat, double step,
++			  wl_fixed_t *x, wl_fixed_t *y)
++{
++	double s, c;
++
++	seat->pointer_phase += step;
++	while (seat->pointer_phase > 2.0 * M_PI)
++		seat->pointer_phase -= 2.0 * M_PI;
++
++	sincos(seat->pointer_phase, &s, &c);
++	*x = wl_fixed_from_double(100.0 + 50.0 * c);
++	*y = wl_fixed_from_double(100.0 + 50.0 * s);
++}
++
++static int
++fake_pointer_timer_handler(void *data)
++{
++	struct weston_transmitter_seat *seat = data;
++	wl_fixed_t x, y;
++	uint32_t time;
++
++	time = weston_compositor_get_time();
++
++	fake_pointer_get_position(seat, 18.0 / 180.0 * M_PI, &x, &y);
++	transmitter_seat_pointer_motion(seat, time, x, y);
++	transmitter_seat_pointer_frame(seat);
++
++	wl_event_source_timer_update(seat->pointer_timer, 100);
++
++	return 0;
++}
++
++int
++transmitter_seat_fake_pointer_input(struct weston_transmitter_seat *seat,
++				    struct weston_transmitter_surface *txs)
++{
++	struct wl_event_loop *loop;
++	wl_fixed_t x, y;
++	uint32_t serial = 5;
++
++	/* remove focus from earlier surface */
++	transmitter_seat_pointer_leave(seat, serial++, seat->pointer_focus);
++	transmitter_seat_pointer_frame(seat);
++
++	/* set pointer focus to surface */
++	fake_pointer_get_position(seat, 0.0, &x, &y);
++	transmitter_seat_pointer_enter(seat, serial++, txs, x, y);
++	transmitter_seat_pointer_frame(seat);
++
++	if (!seat->pointer_timer) {
++		/* schedule timer for motion */
++		loop = wl_display_get_event_loop(seat->base.compositor->wl_display);
++		seat->pointer_timer = wl_event_loop_add_timer(loop,
++						fake_pointer_timer_handler, seat);
++		wl_event_source_timer_update(seat->pointer_timer, 100);
++	}
++
++	/* XXX: if the now focused surface disappears, we should call
++	 * transmitter_seat_pointer_leave() as part of the mockup. Otherwise
++	 * you get a "Transmitter Warning: no pointer->focus_client?".
++	 */
++
++	return 0;
++}
+diff --git a/transmitter/output.c b/transmitter/output.c
+new file mode 100644
+index 0000000..6a78721
+--- /dev/null
++++ b/transmitter/output.c
+@@ -0,0 +1,234 @@
++/*
++ * Copyright (C) 2016 DENSO CORPORATION
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining
++ * a copy of this software and associated documentation files (the
++ * "Software"), to deal in the Software without restriction, including
++ * without limitation the rights to use, copy, modify, merge, publish,
++ * distribute, sublicense, and/or sell copies of the Software, and to
++ * permit persons to whom the Software is furnished to do so, subject to
++ * the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the
++ * next paragraph) shall be included in all copies or substantial
++ * portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++ * NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
++ * BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
++ * ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++
++#include "config.h"
++
++#include <stdlib.h>
++#include <assert.h>
++#include <string.h>
++
++#include "compositor.h"
++#include "helpers.h"
++
++#include "plugin.h"
++#include "transmitter_api.h"
++
++/** @file
++ *
++ * This is an implementation of a remote output.
++ *
++ * A remote output must not be accepted as an argument to:
++ * - wl_shell_surface.set_fullscreen
++ * - wl_shell_surface.set_maximized
++ * - zwp_fullscreen_shell_v1.present_surface
++ * - zwp_fullscreen_shell_v1.present_surface_for_mode
++ * - zwp_input_panel_surface_v1.set_toplevel
++ * - xdg_surface.set_fullscreen
++ *
++ * If a remote output is an argument to the above or similar requests,
++ * it should have the same effect as NULL if possible.
++ *
++ * @todo Should we instead accept the argument and have it start remoting
++ * automatically? That would be shell-specific.
++ *
++ * In ivi-shell's case, only zwp_input_panel_surface_v1.set_toplevel is
++ * reachable from keyboard.c. That just blindly uses whatever the first
++ * output happens to be, so there is no need to check for now.
++ *
++ * @todo Add weston_output_set_remote() which sets weston_output::is_remote
++ * to true and inits weston_output::link. This should be made mutually
++ * exclusive with weston_compositor_add_output().
++ */
++
++static inline struct weston_transmitter_output *
++to_transmitter_output(struct weston_output *base)
++{
++	return container_of(base, struct weston_transmitter_output, base);
++}
++
++static char *
++make_model(struct weston_transmitter_remote *remote, int name)
++{
++	char *str;
++
++	if (asprintf(&str, "transmitter-%s-%d", remote->addr, name) < 0)
++		return NULL;
++
++	return str;
++}
++
++static int
++make_mode_list(struct wl_list *list,
++	       const struct weston_transmitter_output_info *info)
++{
++	struct weston_mode *mode;
++
++	mode = zalloc(sizeof *mode);
++	if (!mode)
++		return -1;
++
++	*mode = info->mode;
++	wl_list_insert(list->prev, &mode->link);
++
++	return 0;
++}
++
++static struct weston_mode *
++get_current_mode(struct wl_list *mode_list)
++{
++	struct weston_mode *mode;
++
++	wl_list_for_each(mode, mode_list, link)
++		if (mode->flags & WL_OUTPUT_MODE_CURRENT)
++			return mode;
++
++	assert(0);
++	return NULL;
++}
++
++static void
++free_mode_list(struct wl_list *mode_list)
++{
++	struct weston_mode *mode;
++
++	while (!wl_list_empty(mode_list)) {
++		mode = container_of(mode_list->next, struct weston_mode, link);
++
++		wl_list_remove(&mode->link);
++		free(mode);
++	}
++}
++
++void
++transmitter_output_destroy(struct weston_transmitter_output *output)
++{
++	weston_log("Transmitter destroying output '%s'\n", output->base.name);
++
++	wl_list_remove(&output->link);
++
++	free_mode_list(&output->base.mode_list);
++	free(output->base.serial_number);
++	free(output->base.model);
++	free(output->base.make);
++
++	weston_output_destroy(&output->base);
++	free(output);
++}
++
++static void
++transmitter_output_destroy_(struct weston_output *base)
++{
++	struct weston_transmitter_output *output = to_transmitter_output(base);
++
++	transmitter_output_destroy(output);
++}
++
++static void
++transmitter_start_repaint_loop(struct weston_output *base)
++{
++	weston_log("%s(%s)\n", __func__, base->name);
++}
++
++static int
++transmitter_output_repaint(struct weston_output *base,
++			   pixman_region32_t *damage)
++{
++	weston_log("%s(%s)\n", __func__, base->name);
++
++	return -1;
++}
++
++int
++transmitter_remote_create_output(
++	struct weston_transmitter_remote *remote,
++	const struct weston_transmitter_output_info *info)
++{
++	struct weston_transmitter_output *output;
++
++	output = zalloc(sizeof *output);
++	if (!output)
++		return -1;
++
++	output->base.subpixel = info->subpixel;
++
++	output->base.name = make_model(remote, 1);
++	output->base.make = strdup(WESTON_TRANSMITTER_OUTPUT_MAKE);
++	output->base.model = make_model(remote, 1);
++	output->base.serial_number = strdup("0");
++
++	wl_list_init(&output->base.mode_list);
++	if (make_mode_list(&output->base.mode_list, info) < 0)
++		goto fail;
++
++	output->base.current_mode = get_current_mode(&output->base.mode_list);
++	/* WL_OUTPUT_MODE_CURRENT already set */
++
++	weston_output_init(&output->base, remote->transmitter->compositor);
++
++	/*
++	 * renderer_output_create skipped:
++	 * no renderer awareness is needed for this output
++	 */
++
++	/*
++	 * weston_compositor_add_output() skipped:
++	 * Most other code uses weston_compositor::output_list when traversing
++	 * all outputs, we do not want any of that.
++	 * Also weston_compositor::output_created_signal must not trigger
++	 * for this output, since we must not involve input device management
++	 * or color management or any kind of local management.
++	 */
++
++	output->base.start_repaint_loop = transmitter_start_repaint_loop;
++	output->base.repaint = transmitter_output_repaint;
++	output->base.destroy = transmitter_output_destroy_;
++	output->base.assign_planes = NULL;
++	output->base.set_dpms = NULL;
++	output->base.switch_mode = NULL;
++	output->base.gamma_size = 0;
++	output->base.set_gamma = NULL;
++
++	output->base.native_mode = output->base.current_mode;
++	output->base.native_scale = output->base.current_scale;
++
++	output->remote = remote;
++	wl_list_insert(&remote->output_list, &output->link);
++
++	weston_log("Transmitter created output '%s': %s, %s, %s\n",
++		   output->base.name, output->base.make, output->base.model,
++		   output->base.serial_number);
++
++	return 0;
++
++fail:
++	free_mode_list(&output->base.mode_list);
++	free(output->base.serial_number);
++	free(output->base.model);
++	free(output->base.make);
++	free(output->base.name);
++	free(output);
++
++	return -1;
++}
+diff --git a/transmitter/plugin.c b/transmitter/plugin.c
+new file mode 100644
+index 0000000..c5e56d3
+--- /dev/null
++++ b/transmitter/plugin.c
+@@ -0,0 +1,638 @@
++/*
++ * Copyright (C) 2016 DENSO CORPORATION
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining
++ * a copy of this software and associated documentation files (the
++ * "Software"), to deal in the Software without restriction, including
++ * without limitation the rights to use, copy, modify, merge, publish,
++ * distribute, sublicense, and/or sell copies of the Software, and to
++ * permit persons to whom the Software is furnished to do so, subject to
++ * the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the
++ * next paragraph) shall be included in all copies or substantial
++ * portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++ * NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
++ * BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
++ * ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++
++#include "config.h"
++
++#include <stdlib.h>
++#include <assert.h>
++#include <string.h>
++#include <linux/input.h>
++
++#include "compositor.h"
++#include "helpers.h"
++#include "timespec-util.h"
++
++#include "plugin.h"
++#include "transmitter_api.h"
++
++/* XXX: all functions and variables with a name, and things marked with a
++ * comment, containing the word "fake" are mockups that need to be
++ * removed from the final implementation.
++ */
++
++/** Send configure event through ivi-shell.
++ *
++ * \param txs The Transmitter surface.
++ * \param width Suggestion for surface width.
++ * \param height Suggestion for surface height.
++ *
++ * When the networking code receives a ivi_surface.configure event, it calls
++ * this function to relay it to the application.
++ *
++ * \c txs cannot be a zombie, because transmitter_surface_zombify() must
++ * tear down the network link, so a zombie cannot receive events.
++ */
++void
++transmitter_surface_ivi_resize(struct weston_transmitter_surface *txs,
++			       int32_t width, int32_t height)
++{
++	assert(txs->resize_handler);
++	if (!txs->resize_handler)
++		return;
++
++	assert(txs->surface);
++	if (!txs->surface)
++		return;
++
++	txs->resize_handler(txs->resize_handler_data, width, height);
++}
++
++static int
++frame_callback_handler(void *data) /* fake */
++{
++	struct weston_transmitter_surface *txs = data;
++	struct weston_frame_callback *cb, *cnext;
++	struct weston_output *output;
++	struct weston_compositor *compositor;
++	uint32_t frame_time;
++	uint32_t presented_flags;
++	int32_t refresh_nsec;
++	struct timespec stamp;
++
++	compositor = txs->remote->transmitter->compositor;
++	output = txs->sync_output;
++
++	/* wl_surface.enter should arrive before any frame callbacks,
++	 * but remote might send frame callbacks for non-visible too.
++	 */
++	if (!output)
++		return 0;
++
++	/* XXX: eeeew */
++	frame_time = weston_compositor_get_time();
++
++	wl_list_for_each_safe(cb, cnext, &txs->frame_callback_list, link) {
++		wl_callback_send_done(cb->resource, frame_time);
++		wl_resource_destroy(cb->resource);
++	}
++
++	presented_flags = 0;
++	refresh_nsec = millihz_to_nsec(output->current_mode->refresh);
++	/* XXX: waaahhhahaa */
++	weston_compositor_read_presentation_clock(compositor, &stamp);
++	weston_presentation_feedback_present_list(&txs->feedback_list,
++						  output, refresh_nsec, &stamp,
++						  output->msc,
++						  presented_flags);
++
++	return 0;
++}
++
++static void
++fake_frame_callback(struct weston_transmitter_surface *txs)
++{
++	struct weston_transmitter *txr = txs->remote->transmitter;
++	struct wl_event_loop *loop;
++
++	if (!txs->frame_timer) {
++		loop = wl_display_get_event_loop(txr->compositor->wl_display);
++		txs->frame_timer =
++			wl_event_loop_add_timer(loop,
++						frame_callback_handler, txs);
++	}
++
++	wl_event_source_timer_update(txs->frame_timer, 85);
++}
++
++static void
++transmitter_surface_configure(struct weston_transmitter_surface *txs,
++			      int32_t dx, int32_t dy)
++{
++	assert(txs->surface);
++	if (!txs->surface)
++		return;
++
++	txs->attach_dx += dx;
++	txs->attach_dy += dy;
++}
++
++static void
++transmitter_surface_gather_state(struct weston_transmitter_surface *txs)
++{
++	weston_log("Transmitter: update surface %p (%d, %d), %d cb\n",
++		   txs->surface, txs->attach_dx, txs->attach_dy,
++		   wl_list_length(&txs->surface->frame_callback_list));
++
++	wl_list_insert_list(&txs->frame_callback_list,
++			    &txs->surface->frame_callback_list);
++	wl_list_init(&txs->surface->frame_callback_list);
++
++	wl_list_insert_list(&txs->feedback_list, &txs->surface->feedback_list);
++	wl_list_init(&txs->surface->feedback_list);
++
++	/* TODO: transmit surface state to remote */
++
++	txs->attach_dx = 0;
++	txs->attach_dy = 0;
++}
++
++/** weston_surface apply state signal handler */
++static void
++transmitter_surface_apply_state(struct wl_listener *listener, void *data)
++{
++	struct weston_transmitter_surface *txs =
++		container_of(listener, struct weston_transmitter_surface,
++			     apply_state_listener);
++
++	assert(data == NULL);
++
++	transmitter_surface_gather_state(txs);
++	fake_frame_callback(txs);
++}
++
++/** Mark the weston_transmitter_surface dead.
++ *
++ * Stop all remoting actions on this surface.
++ *
++ * Still keeps the pointer stored by a shell valid, so it can be freed later.
++ */
++static void
++transmitter_surface_zombify(struct weston_transmitter_surface *txs)
++{
++	struct weston_frame_callback *framecb, *cnext;
++
++	/* may be called multiple times */
++	if (!txs->surface)
++		return;
++
++	wl_signal_emit(&txs->destroy_signal, txs);
++
++	wl_list_remove(&txs->surface_destroy_listener.link);
++	weston_log("Transmitter unbound surface %p.\n", txs->surface);
++	txs->surface = NULL;
++
++	wl_list_remove(&txs->sync_output_destroy_listener.link);
++	wl_list_remove(&txs->apply_state_listener.link);
++
++	if (txs->map_timer)
++		wl_event_source_remove(txs->map_timer);
++	if (txs->frame_timer)
++		wl_event_source_remove(txs->frame_timer);
++
++	weston_presentation_feedback_discard_list(&txs->feedback_list);
++	wl_list_for_each_safe(framecb, cnext, &txs->frame_callback_list, link)
++		wl_resource_destroy(framecb->resource);
++
++	/* In case called from destroy_transmitter() */
++	txs->remote = NULL;
++}
++
++static void
++transmitter_surface_destroy(struct weston_transmitter_surface *txs)
++{
++	transmitter_surface_zombify(txs);
++
++	wl_list_remove(&txs->link);
++	free(txs);
++}
++
++/** weston_surface destroy signal handler */
++static void
++transmitter_surface_destroyed(struct wl_listener *listener, void *data)
++{
++	struct weston_transmitter_surface *txs =
++		container_of(listener, struct weston_transmitter_surface,
++			     surface_destroy_listener);
++
++	assert(data == txs->surface);
++
++	transmitter_surface_zombify(txs);
++}
++
++static struct weston_transmitter_surface *
++transmitter_surface_get(struct weston_surface *ws)
++{
++	struct wl_listener *listener;
++	struct weston_transmitter_surface *txs;
++
++	listener = wl_signal_get(&ws->destroy_signal,
++				 transmitter_surface_destroyed);
++
++	if (!listener)
++		return NULL;
++
++	txs = container_of(listener, struct weston_transmitter_surface,
++			   surface_destroy_listener);
++	assert(ws == txs->surface);
++
++	return txs;
++}
++
++static void
++sync_output_destroy_handler(struct wl_listener *listener, void *data)
++{
++	struct weston_transmitter_surface *txs;
++
++	txs = container_of(listener, struct weston_transmitter_surface,
++			   sync_output_destroy_listener);
++
++	wl_list_remove(&txs->sync_output_destroy_listener.link);
++	wl_list_init(&txs->sync_output_destroy_listener.link);
++
++	weston_surface_force_output(txs->surface, NULL);
++}
++
++static void
++fake_input(struct weston_transmitter_surface *txs)
++{
++	struct wl_list *seat_list = &txs->remote->seat_list;
++	struct weston_transmitter_seat *seat;
++
++	assert(wl_list_length(seat_list) == 1);
++	seat = container_of(seat_list->next,
++			    struct weston_transmitter_seat, link);
++
++	transmitter_seat_fake_pointer_input(seat, txs);
++}
++
++/* fake receiving wl_surface.enter(output) */
++static int
++map_timer_handler(void *data)
++{
++	struct weston_transmitter_surface *txs = data;
++	struct weston_transmitter_output *output;
++
++	assert(!wl_list_empty(&txs->remote->output_list));
++
++	output = container_of(txs->remote->output_list.next,
++			      struct weston_transmitter_output, link);
++
++	txs->sync_output = &output->base;
++	txs->sync_output_destroy_listener.notify = sync_output_destroy_handler;
++	wl_list_remove(&txs->sync_output_destroy_listener.link);
++	wl_signal_add(&txs->sync_output->destroy_signal,
++		      &txs->sync_output_destroy_listener);
++
++	weston_surface_force_output(txs->surface, txs->sync_output);
++
++	weston_log("Transmitter: surface %p entered output %s\n",
++		   txs->surface, txs->sync_output->name);
++
++	fake_frame_callback(txs);
++	fake_input(txs);
++
++	return 0;
++}
++
++/* Fake a delay for the remote end to map the surface to an output */
++static void
++fake_output_mapping(struct weston_transmitter_surface *txs)
++{
++	struct weston_transmitter *txr = txs->remote->transmitter;
++	struct wl_event_loop *loop;
++
++	loop = wl_display_get_event_loop(txr->compositor->wl_display);
++	txs->map_timer = wl_event_loop_add_timer(loop, map_timer_handler, txs);
++	wl_event_source_timer_update(txs->map_timer, 400);
++}
++
++/* Fake getting "connection established" from the content streamer. */
++static void
++fake_stream_opening_handler(void *data)
++{
++	struct weston_transmitter_surface *txs = data;
++
++	/* ...once the connection is up: */
++	txs->status = WESTON_TRANSMITTER_STREAM_LIVE;
++	wl_signal_emit(&txs->stream_status_signal, txs);
++
++	/* need to create the surface on the remote and set all state */
++	transmitter_surface_gather_state(txs);
++
++	fake_output_mapping(txs);
++}
++
++/* Fake a callback from content streamer. */
++static void
++fake_stream_opening(struct weston_transmitter_surface *txs)
++{
++	struct weston_transmitter *txr = txs->remote->transmitter;
++	struct wl_event_loop *loop;
++
++	loop = wl_display_get_event_loop(txr->compositor->wl_display);
++	wl_event_loop_add_idle(loop, fake_stream_opening_handler, txs);
++}
++
++static struct weston_transmitter_surface *
++transmitter_surface_push_to_remote(struct weston_surface *ws,
++				   struct weston_transmitter_remote *remote,
++				   struct wl_listener *stream_status)
++{
++	struct weston_transmitter_surface *txs;
++
++	if (transmitter_surface_get(ws)) {
++		weston_log("Transmitter: surface %p already bound.\n", ws);
++		return NULL;
++	}
++
++	txs = zalloc(sizeof (*txs));
++	if (!txs)
++		return NULL;
++
++	txs->remote = remote;
++	wl_signal_init(&txs->destroy_signal);
++	wl_list_insert(&remote->surface_list, &txs->link);
++
++	txs->status = WESTON_TRANSMITTER_STREAM_INITIALIZING;
++	wl_signal_init(&txs->stream_status_signal);
++	wl_signal_add(&txs->stream_status_signal, stream_status);
++
++	txs->surface = ws;
++	txs->surface_destroy_listener.notify = transmitter_surface_destroyed;
++	wl_signal_add(&ws->destroy_signal, &txs->surface_destroy_listener);
++
++	txs->apply_state_listener.notify = transmitter_surface_apply_state;
++	wl_signal_add(&ws->apply_state_signal, &txs->apply_state_listener);
++
++	wl_list_init(&txs->sync_output_destroy_listener.link);
++
++	wl_list_init(&txs->frame_callback_list);
++	wl_list_init(&txs->feedback_list);
++
++	/* TODO: create the content stream connection... */
++	fake_stream_opening(txs);
++
++	return txs;
++}
++
++static enum weston_transmitter_stream_status
++transmitter_surface_get_stream_status(struct weston_transmitter_surface *txs)
++{
++	return txs->status;
++}
++
++static int
++conn_timer_handler(void *data) /* fake */
++{
++	struct weston_transmitter_remote *remote = data;
++	struct weston_transmitter_output_info info = {
++		WL_OUTPUT_SUBPIXEL_NONE,
++		WL_OUTPUT_TRANSFORM_NORMAL,
++		1,
++		0, 0,
++		300, 200,
++		"fake",
++		{
++			WL_OUTPUT_MODE_CURRENT | WL_OUTPUT_MODE_PREFERRED,
++			800, 600,
++			51519,
++			{ NULL, NULL }
++		}
++	};
++
++	weston_log("Transmitter connected to %s.\n", remote->addr);
++	remote->status = WESTON_TRANSMITTER_CONNECTION_READY;
++	wl_signal_emit(&remote->connection_status_signal, remote);
++
++	wl_event_source_remove(remote->conn_timer);
++	remote->conn_timer = NULL;
++
++	/* Outputs and seats are dynamic, do not guarantee they are all
++	 * present when signalling connection status.
++	 */
++	transmitter_remote_create_output(remote, &info);
++	transmitter_remote_create_seat(remote);
++
++	return 0;
++}
++
++static struct weston_transmitter_remote *
++transmitter_connect_to_remote(struct weston_transmitter *txr,
++			      const char *addr,
++			      struct wl_listener *status)
++{
++	struct weston_transmitter_remote *remote;
++	struct wl_event_loop *loop;
++
++	remote = zalloc(sizeof (*remote));
++	if (!remote)
++		return NULL;
++
++	remote->transmitter = txr;
++	wl_list_insert(&txr->remote_list, &remote->link);
++	remote->addr = strdup(addr);
++	remote->status = WESTON_TRANSMITTER_CONNECTION_INITIALIZING;
++	wl_signal_init(&remote->connection_status_signal);
++	wl_signal_add(&remote->connection_status_signal, status);
++	wl_list_init(&remote->output_list);
++	wl_list_init(&remote->surface_list);
++	wl_list_init(&remote->seat_list);
++
++	/* XXX: actually start connecting */
++	weston_log("Transmitter connecting to %s...\n", addr);
++	/* fake it with a one second timer */
++	loop = wl_display_get_event_loop(txr->compositor->wl_display);
++	remote->conn_timer = wl_event_loop_add_timer(loop, conn_timer_handler,
++						     remote);
++	wl_event_source_timer_update(remote->conn_timer, 1000);
++
++	return remote;
++}
++
++static enum weston_transmitter_connection_status
++transmitter_remote_get_status(struct weston_transmitter_remote *remote)
++{
++	return remote->status;
++}
++
++static void
++transmitter_remote_destroy(struct weston_transmitter_remote *remote)
++{
++	struct weston_transmitter_surface *txs;
++	struct weston_transmitter_output *output, *otmp;
++	struct weston_transmitter_seat *seat, *stmp;
++
++	/* Do not emit connection_status_signal. */
++
++	/*
++	 *  Must not touch remote->transmitter as it may be stale:
++	 * the desctruction order between the shell and Transmitter is
++	 * undefined.
++	 */
++	weston_log("Transmitter disconnecting from %s.\n", remote->addr);
++
++	if (remote->conn_timer)
++		wl_event_source_remove(remote->conn_timer);
++
++	if (!wl_list_empty(&remote->surface_list))
++		weston_log("Transmitter warning: surfaces remain in %s.\n",
++			   __func__);
++	wl_list_for_each(txs, &remote->surface_list, link)
++		txs->remote = NULL;
++	wl_list_remove(&remote->surface_list);
++
++	wl_list_for_each_safe(seat, stmp, &remote->seat_list, link)
++		transmitter_seat_destroy(seat);
++
++	wl_list_for_each_safe(output, otmp, &remote->output_list, link)
++		transmitter_output_destroy(output);
++
++	free(remote->addr);
++	wl_list_remove(&remote->link);
++
++	free(remote);
++}
++
++/** Transmitter is destroyed on compositor shutdown. */
++static void
++transmitter_compositor_destroyed(struct wl_listener *listener, void *data)
++{
++	struct weston_transmitter_remote *remote;
++	struct weston_transmitter_surface *txs;
++	struct weston_transmitter *txr =
++		container_of(listener, struct weston_transmitter,
++			     compositor_destroy_listener);
++
++	assert(data == txr->compositor);
++
++	/* may be called before or after shell cleans up */
++	wl_list_for_each(remote, &txr->remote_list, link) {
++		wl_list_for_each(txs, &remote->surface_list, link) {
++			transmitter_surface_zombify(txs);
++		}
++	}
++
++	/*
++	 * Remove the head in case the list is not empty, to avoid
++	 * transmitter_remote_destroy() accessing freed memory if the shell
++	 * cleans up after Transmitter.
++	 */
++	wl_list_remove(&txr->remote_list);
++
++	weston_log("Transmitter terminating.\n");
++	free(txr);
++}
++
++static struct weston_transmitter *
++transmitter_get(struct weston_compositor *compositor)
++{
++	struct wl_listener *listener;
++	struct weston_transmitter *txr;
++
++	listener = wl_signal_get(&compositor->destroy_signal,
++				 transmitter_compositor_destroyed);
++	if (!listener)
++		return NULL;
++
++	txr = container_of(listener, struct weston_transmitter,
++			   compositor_destroy_listener);
++	assert(compositor == txr->compositor);
++
++	return txr;
++}
++
++static const struct weston_transmitter_api transmitter_api_impl = {
++	transmitter_get,
++	transmitter_connect_to_remote,
++	transmitter_remote_get_status,
++	transmitter_remote_destroy,
++	transmitter_surface_push_to_remote,
++	transmitter_surface_get_stream_status,
++	transmitter_surface_destroy,
++	transmitter_surface_configure,
++};
++
++static void
++transmitter_surface_set_ivi_id(struct weston_transmitter_surface *txs,
++			       uint32_t ivi_id)
++{
++	assert(txs->surface);
++	if (!txs->surface)
++		return;
++
++	weston_log("%s(%p, %#x)\n", __func__, txs->surface, ivi_id);
++}
++
++static void
++transmitter_surface_set_resize_callback(
++	struct weston_transmitter_surface *txs,
++	weston_transmitter_ivi_resize_handler_t cb,
++	void *data)
++{
++	txs->resize_handler = cb;
++	txs->resize_handler_data = data;
++}
++
++static const struct weston_transmitter_ivi_api transmitter_ivi_api_impl = {
++	transmitter_surface_set_ivi_id,
++	transmitter_surface_set_resize_callback,
++};
++
++WL_EXPORT int
++wet_module_init(struct weston_compositor *compositor, int *argc, char *argv[])
++{
++	struct weston_transmitter *txr;
++	int ret;
++
++	txr = zalloc(sizeof *txr);
++	if (!txr)
++		return -1;
++
++	wl_list_init(&txr->remote_list);
++
++	txr->compositor = compositor;
++	txr->compositor_destroy_listener.notify =
++		transmitter_compositor_destroyed;
++	wl_signal_add(&compositor->destroy_signal,
++		      &txr->compositor_destroy_listener);
++
++	ret = weston_plugin_api_register(compositor,
++					 WESTON_TRANSMITTER_API_NAME,
++					 &transmitter_api_impl,
++					 sizeof(transmitter_api_impl));
++	if (ret < 0) {
++		weston_log("Fatal: Transmitter API registration failed.\n");
++		goto fail;
++	}
++
++	ret = weston_plugin_api_register(compositor,
++					 WESTON_TRANSMITTER_IVI_API_NAME,
++					 &transmitter_ivi_api_impl,
++					 sizeof(transmitter_ivi_api_impl));
++	if (ret < 0) {
++		weston_log("Fatal: Transmitter IVI API registration failed.\n");
++		goto fail;
++	}
++
++	weston_log("Transmitter initialized.\n");
++
++	return 0;
++
++fail:
++	wl_list_remove(&txr->compositor_destroy_listener.link);
++	free(txr);
++
++	return -1;
++}
+diff --git a/transmitter/plugin.h b/transmitter/plugin.h
+new file mode 100644
+index 0000000..710b543
+--- /dev/null
++++ b/transmitter/plugin.h
+@@ -0,0 +1,207 @@
++/*
++ * Copyright (C) 2016 DENSO CORPORATION
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining
++ * a copy of this software and associated documentation files (the
++ * "Software"), to deal in the Software without restriction, including
++ * without limitation the rights to use, copy, modify, merge, publish,
++ * distribute, sublicense, and/or sell copies of the Software, and to
++ * permit persons to whom the Software is furnished to do so, subject to
++ * the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the
++ * next paragraph) shall be included in all copies or substantial
++ * portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++ * NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
++ * BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
++ * ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++
++#ifndef WESTON_TRANSMITTER_PLUGIN_H
++#define WESTON_TRANSMITTER_PLUGIN_H
++
++/* XXX: all functions and variables with a name, and things marked with a
++ * comment, containing the word "fake" are mockups that need to be
++ * removed from the final implementation.
++ */
++
++#include <stdint.h>
++
++#include "compositor.h"
++#include "transmitter_api.h"
++
++struct weston_transmitter {
++	struct weston_compositor *compositor;
++	struct wl_listener compositor_destroy_listener;
++
++	struct wl_list remote_list; /* transmitter_remote::link */
++};
++
++struct weston_transmitter_remote {
++	struct weston_transmitter *transmitter;
++	struct wl_list link;
++
++	char *addr;
++
++	enum weston_transmitter_connection_status status;
++	struct wl_signal connection_status_signal;
++
++	struct wl_list output_list; /* weston_transmitter_output::link */
++	struct wl_list surface_list; /* weston_transmitter_surface::link */
++	struct wl_list seat_list; /* weston_transmitter_seat::link */
++
++	struct wl_event_source *conn_timer; /* fake */
++};
++
++struct weston_transmitter_surface {
++	struct weston_transmitter_remote *remote;
++	struct wl_list link; /* weston_transmitter_remote::surface_list */
++	struct wl_signal destroy_signal; /* data: weston_transmitter_surface */
++
++	enum weston_transmitter_stream_status status;
++	struct wl_signal stream_status_signal;
++
++	struct weston_surface *surface;
++	struct wl_listener surface_destroy_listener;
++	struct wl_listener apply_state_listener;
++
++	weston_transmitter_ivi_resize_handler_t resize_handler;
++	void *resize_handler_data;
++
++	struct weston_output *sync_output;
++	struct wl_listener sync_output_destroy_listener;
++
++	struct wl_event_source *map_timer; /* fake */
++	struct wl_event_source *frame_timer; /* fake */
++
++	int32_t attach_dx; /**< wl_surface.attach(buffer, dx, dy) */
++	int32_t attach_dy; /**< wl_surface.attach(buffer, dx, dy) */
++	struct wl_list frame_callback_list; /* weston_frame_callback::link */
++	struct wl_list feedback_list; /* weston_presentation_feedback::link */
++};
++
++struct weston_transmitter_output_info {
++	uint32_t subpixel; /* enum wl_output_subpixel */
++	uint32_t transform; /* enum wl_output_transform */
++	int32_t scale;
++	int32_t x;
++	int32_t y;
++	int32_t width_mm;
++	int32_t height_mm;
++	/* char *make; is WESTON_TRANSMITTER_OUTPUT_MAKE */
++	char *model;
++
++	struct weston_mode mode;
++};
++
++struct weston_transmitter_output {
++	struct weston_output base;
++
++	struct weston_transmitter_remote *remote;
++	struct wl_list link; /* weston_transmitter_remote::output_list */
++};
++
++struct weston_transmitter_seat {
++	struct weston_seat base;
++	struct wl_list link;
++
++	/* pointer */
++	wl_fixed_t pointer_surface_x;
++	wl_fixed_t pointer_surface_y;
++
++	struct wl_listener get_pointer_listener;
++	struct weston_transmitter_surface *pointer_focus;
++	struct wl_listener pointer_focus_destroy_listener;
++
++	struct wl_event_source *pointer_timer; /* fake */
++
++	double pointer_phase; /* fake */
++
++	/* keyboard */
++
++	/* touch */
++};
++
++void
++transmitter_surface_ivi_resize(struct weston_transmitter_surface *txs,
++			       int32_t width, int32_t height);
++
++int
++transmitter_remote_create_output(struct weston_transmitter_remote *remote,
++			const struct weston_transmitter_output_info *info);
++
++void
++transmitter_output_destroy(struct weston_transmitter_output *output);
++
++int
++transmitter_remote_create_seat(struct weston_transmitter_remote *remote);
++
++void
++transmitter_seat_destroy(struct weston_transmitter_seat *seat);
++
++/* The below are the functions to be called from the network protocol
++ * input event handlers.
++ */
++
++void
++transmitter_seat_pointer_enter(struct weston_transmitter_seat *seat,
++			       uint32_t serial,
++			       struct weston_transmitter_surface *txs,
++			       wl_fixed_t surface_x,
++			       wl_fixed_t surface_y);
++
++void
++transmitter_seat_pointer_leave(struct weston_transmitter_seat *seat,
++			       uint32_t serial,
++			       struct weston_transmitter_surface *txs);
++
++void
++transmitter_seat_pointer_motion(struct weston_transmitter_seat *seat,
++				uint32_t time,
++				wl_fixed_t surface_x,
++				wl_fixed_t surface_y);
++
++void
++transmitter_seat_pointer_button(struct weston_transmitter_seat *seat,
++				uint32_t serial,
++				uint32_t time,
++				uint32_t button,
++				uint32_t state);
++
++void
++transmitter_seat_pointer_axis(struct weston_transmitter_seat *seat,
++			      uint32_t time,
++			      uint32_t axis,
++			      wl_fixed_t value);
++
++void
++transmitter_seat_pointer_frame(struct weston_transmitter_seat *seat);
++
++void
++transmitter_seat_pointer_axis_source(struct weston_transmitter_seat *seat,
++				     uint32_t axis_source);
++
++void
++transmitter_seat_pointer_axis_stop(struct weston_transmitter_seat *seat,
++				   uint32_t time,
++				   uint32_t axis);
++
++void
++transmitter_seat_pointer_axis_discrete(struct weston_transmitter_seat *seat,
++				       uint32_t axis,
++				       int32_t discrete);
++
++/* Fake functions for mockup testing: */
++
++int
++transmitter_seat_fake_pointer_input(struct weston_transmitter_seat *seat,
++				    struct weston_transmitter_surface *txs);
++
++
++#endif /* WESTON_TRANSMITTER_PLUGIN_H */
+diff --git a/transmitter/transmitter_api.h b/transmitter/transmitter_api.h
+new file mode 100644
+index 0000000..95d82ec
+--- /dev/null
++++ b/transmitter/transmitter_api.h
+@@ -0,0 +1,253 @@
++/*
++ * Copyright (C) 2016 DENSO CORPORATION
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining
++ * a copy of this software and associated documentation files (the
++ * "Software"), to deal in the Software without restriction, including
++ * without limitation the rights to use, copy, modify, merge, publish,
++ * distribute, sublicense, and/or sell copies of the Software, and to
++ * permit persons to whom the Software is furnished to do so, subject to
++ * the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the
++ * next paragraph) shall be included in all copies or substantial
++ * portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++ * NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
++ * BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
++ * ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++
++#ifndef WESTON_TRANSMITTER_API_H
++#define WESTON_TRANSMITTER_API_H
++
++#include "plugin-registry.h"
++
++#include <stdint.h>
++
++/** \file
++ *
++ * This is the Transmitter API published via weston_plugin_api_register().
++ */
++
++struct weston_transmitter;
++struct weston_transmitter_remote;
++struct weston_transmitter_surface;
++
++#define WESTON_TRANSMITTER_API_NAME "transmitter_v1"
++
++/** See weston_transmitter_api::remote_get_status */
++enum weston_transmitter_connection_status {
++	/** The connection hand-shake is not yet complete */
++	WESTON_TRANSMITTER_CONNECTION_INITIALIZING,
++
++	/** The connection is live and ready to be used. */
++	WESTON_TRANSMITTER_CONNECTION_READY,
++
++	/** The connection is dead. */
++	WESTON_TRANSMITTER_CONNECTION_DISCONNECTED,
++};
++
++/** See weston_transmitter_api::surface_get_stream_status */
++enum weston_transmitter_stream_status {
++	/** The stream hand-shake is not yet complete. */
++	WESTON_TRANSMITTER_STREAM_INITIALIZING,
++
++	/** The stream is carrying surface content updates as needed. */
++	WESTON_TRANSMITTER_STREAM_LIVE,
++
++	/** The stream has failed and disconnected permanently. */
++	WESTON_TRANSMITTER_STREAM_FAILED,
++};
++
++/** The Transmitter Base API
++ *
++ * Transmitter is a Weston plugin that provides remoting of weston_surfaces
++ * over the network. Shells use this API to create remote connections and
++ * push surfaces over the network. Shells are also responsible for relaying
++ * basic window state changes to Transmitter.
++ *
++ * In addition to the Transmitter Base API, shells also need to use a
++ * shell protocol specific Transmitter API to relay specific window state
++ * changes.
++ */
++struct weston_transmitter_api {
++	/** Fetch the Transmitter plugin context
++	 *
++	 * \param compositor The compositor instance.
++	 * \return The weston_transmitter context, which is always the same
++	 * for the given compositor instance.
++	 */
++	struct weston_transmitter *
++	(*transmitter_get)(struct weston_compositor *compositor);
++
++	/**
++	 * Connect to a remote server via Transmitter.
++	 *
++	 * \param txr The Transmitter context.
++	 * \param addr Address of the remote server.
++	 * \param status Listener to inform of connection status changes.
++	 * \return A handle to the remote connection, or NULL on failure.
++	 *
++	 * This call attempts to open a connection asynchronously. The
++	 * connection is not usable until the listener signals it is ready.
++	 * The listener may also signal that the connection failed instead.
++	 *
++	 * The listener callback argument is the weston_transmitter_remote
++	 * returned by this function. Use remote_get_status() to fetch the
++	 * current status.
++	 *
++	 * The address argument is a string in the form "host:port".
++	 */
++	struct weston_transmitter_remote *
++	(*connect_to_remote)(struct weston_transmitter *txr,
++			     const char *addr,
++			     struct wl_listener *status);
++
++	/**
++	 * Retrieve the connection status.
++	 *
++	 * If the status is WESTON_TRANSMITTER_CONNECTION_DISCONNECTED,
++	 * you have to shut the remote down completely. There is no automatic
++	 * reconnect.
++	 */
++	enum weston_transmitter_connection_status
++	(*remote_get_status)(struct weston_transmitter_remote *remote);
++
++	/**
++	 * Destroy/disconnect a remote connection.
++	 *
++	 * Disconnects if connected, and destroys the connection.
++	 * The connection status handler is not called.
++	 *
++	 * The caller is responsible for destroying all
++	 * weston_transmitter_surfaces before calling this.
++	 */
++	void
++	(*remote_destroy)(struct weston_transmitter_remote *remote);
++
++	/** Push a weston_surface to be transmitted to a remote.
++	 *
++	 * \param ws The surface to push.
++	 * \param remote The remote connection to use.
++	 * \param stream_status Listener for stream status changes.
++	 * \return The Transmitter surface handle.
++	 *
++	 * The surface cannot be visible on the remote until the stream
++	 * status listener signals WESTON_TRANSMITTER_STREAM_LIVE. After that,
++	 * surface updates made by the application will be automatically
++	 * streamed to the remote, and input events from the remote will be
++	 * delivered to the application.
++	 *
++	 * The listener callback argument is the weston_transmitter_surface
++	 * returned by this function. Use surface_get_stream_status() to
++	 * fetch the current status.
++	 */
++	struct weston_transmitter_surface *
++	(*surface_push_to_remote)(struct weston_surface *ws,
++				  struct weston_transmitter_remote *remote,
++				  struct wl_listener *stream_status);
++
++	/**
++	 * Retrieve the surface content stream status.
++	 *
++	 * If the status is WESTON_TRANSMITTER_STREAM_FAILED, remoting the
++	 * surface has stopped. There is no automatic retry.
++	 */
++	enum weston_transmitter_stream_status
++	(*surface_get_stream_status)(struct weston_transmitter_surface *txs);
++
++	/** Stop remoting a weston_surface
++	 *
++	 * \param txs Transmitter surface handle to be stopped and freed.
++	 *
++	 * The surface stream status handler is not called.
++	 */
++	void
++	(*surface_destroy)(struct weston_transmitter_surface *txs);
++
++	/** Notify of weston_surface being configured
++	 *
++	 * \param txs The Transmitter surface handle.
++	 * \param dx The x delta given in wl_surface.attach request.
++	 * \param dy The y delta given in wl_surface.attach request.
++	 *
++	 * Notifies Transmitter of new surface confguration. Transmitter will
++	 * forward the arguments, window state, and reference the buffer for
++	 * image transmission.
++	 *
++	 * Shells are meant to call this function for remoted surfaces in
++	 * the weston_surface::configure handler.
++	 *
++	 * XXX: Is this necessary if we have weston_surface::apply_state_signal?
++	 *
++	 * Essentially this is just an elaborate way to forward dx,dy.
++	 */
++	void
++	(*surface_configure)(struct weston_transmitter_surface *txs,
++			     int32_t dx, int32_t dy);
++};
++
++static inline const struct weston_transmitter_api *
++weston_get_transmitter_api(struct weston_compositor *compositor)
++{
++	return weston_plugin_api_get(compositor, WESTON_TRANSMITTER_API_NAME,
++				     sizeof(struct weston_transmitter_api));
++}
++
++#define WESTON_TRANSMITTER_IVI_API_NAME "transmitter_ivi_v1"
++
++/** For relaying configure events from Transmitter to shell. */
++typedef void (*weston_transmitter_ivi_resize_handler_t)(void *data,
++							int32_t width,
++							int32_t height);
++
++/** The Transmitter IVI-shell API
++ *
++ * Contains the IVI-shell specifics required to remote an ivi-surface.
++ */
++struct weston_transmitter_ivi_api {
++	/** Set IVI-id for a transmitter surface
++	 *
++	 * \param txs The transmitted surface.
++	 * \param ivi_id The IVI-surface id as specified by the
++	 * ivi_application.surface_create request.
++	 */
++	void
++	(*set_ivi_id)(struct weston_transmitter_surface *txs, uint32_t ivi_id);
++
++	/** Set callback to relay configure events.
++	 *
++	 * \param txs The transmitted surface.
++	 * \param cb The callback function pointer.
++	 * \param data User data to be passed to the callback.
++	 *
++	 * The arguments to the callback function are user data, and width and
++	 * height from the configure event from the remote compositor. The
++	 * shell must relay this event to the application.
++	 */
++	void
++	(*set_resize_callback)(struct weston_transmitter_surface *txs,
++			       weston_transmitter_ivi_resize_handler_t cb,
++			       void *data);
++};
++
++static inline const struct weston_transmitter_ivi_api *
++weston_get_transmitter_ivi_api(struct weston_compositor *compositor)
++{
++	return weston_plugin_api_get(compositor,
++				     WESTON_TRANSMITTER_IVI_API_NAME,
++				     sizeof(struct weston_transmitter_ivi_api));
++}
++
++/** Identifies outputs created by the Transmitter by make */
++#define WESTON_TRANSMITTER_OUTPUT_MAKE "Weston-Transmitter"
++
++/* Remote compositor/output are identified by model */
++
++#endif /* WESTON_TRANSMITTER_API_H */
+-- 
+2.7.4
+

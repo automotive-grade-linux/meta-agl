@@ -1,0 +1,803 @@
+From 0db59bf629def81fe9925fa435ec845e2069dd4b Mon Sep 17 00:00:00 2001
+From: Wataru Mizuno <wmizuno@jp.adit-jv.com>
+Date: Wed, 11 Apr 2018 12:19:58 +0900
+Subject: [PATCH] transmitter: introduce waltham-renderer
+
+The waltham-renderer creates and sends buffer for remote site.
+This is using gst-recorder APIs.
+
+Signed-off-by: Wataru Mizuno <wmizuno@jp.adit-jv.com>
+---
+ Makefile.am                    |  12 +++
+ transmitter/README             |  86 +++++++++++----------
+ transmitter/input.c            |   2 +-
+ transmitter/output.c           | 104 ++++++++++++++------------
+ transmitter/plugin.c           |  45 ++++++-----
+ transmitter/plugin.h           |   6 +-
+ transmitter/transmitter_api.h  |   9 +++
+ transmitter/waltham-renderer.c | 166 +++++++++++++++++++++++++++++++++++++++++
+ transmitter/waltham-renderer.h |  33 ++++++++
+ 9 files changed, 347 insertions(+), 116 deletions(-)
+ create mode 100644 transmitter/waltham-renderer.c
+ create mode 100644 transmitter/waltham-renderer.h
+
+diff --git a/Makefile.am b/Makefile.am
+index 2cb1920..0af66d6 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -526,6 +526,18 @@ transmitter_la_SOURCES =			\
+ 	shared/timespec-util.h			\
+ 	shared/zalloc.h				\
+ 	src/compositor.h
++
++module_LTLIBRARIES += waltham-renderer.la
++waltham_renderer_la_LDFLAGS = -module -avoid-version
++waltham_renderer_la_CFLAGS =				\
++	$(COMPOSITOR_CFLAGS)			\
++	$(AM_CFLAGS)				\
++	$(WALTHAM_CFLAGS)
++waltham_renderer_la_LIBADD = $(COMPOSITOR_LIBS) \
++			     -lwaltham
++waltham_renderer_la_SOURCES =			\
++	transmitter/waltham-renderer.c		\
++	transmitter/waltham-renderer.h
+ endif
+ 
+ noinst_PROGRAMS += spring-tool
+diff --git a/transmitter/README b/transmitter/README
+index af80574..345142d 100644
+--- a/transmitter/README
++++ b/transmitter/README
+@@ -1,4 +1,4 @@
+-Transmitter plugin 
++Transmitter plugin
+ 
+ The current implementation of Transmitter is a stub which interfaces to
+ other Weston parts appropriately, but all networking is just a mockup.
+@@ -15,8 +15,8 @@ plugin.
+ 
+ How to write weston.ini
+ =======================
+-To load transmitter plugin to weston, add 'transmitter.so' to the 'modules' 
+-key under '[core]', and make sure the 'shell' is 'ivi-shell.so'. 
++To load transmitter plugin to weston, add 'transmitter.so' to the 'modules'
++key under '[core]', and make sure the 'shell' is 'ivi-shell.so'.
+ 
+ The destination of remoting is configured in weston.ini.
+ Add output name, server address, port number, output's width and height key
+@@ -27,57 +27,66 @@ In details, see 'weston.ini.transmitter'.
+ 
+ How to test
+ ===========
+-You can use server side test application in waltham repository.
++You can use server side test application in waltham-server directory.
+ 
+ If you set 'WALTHAM_DEBUG=1' to your environment valuable, you can
+ see the log like this:
+ 
+- [06:12:41.238] Loading module '/usr/lib64/weston/ivi-shell.so'
+- [06:12:41.245] launching '/usr/libexec/weston-keyboard'
+- [06:12:41.247] Loading module '/usr/lib64/weston/ivi-controller.so'
+- [06:12:41.252] Loading module '/usr/lib64/weston/ivi-input-controller.so'
+- [06:12:41.253] ivi-input-controller module loaded successfully!
+- [06:12:41.255] Loading module '/usr/lib64/weston/transmitter.so'
+- [06:12:41.260] Registered plugin API 'transmitter_v1' of size 88
+- [06:12:41.260] Registered plugin API 'transmitter_ivi_v1' of size 16
+- [06:12:41.260] Transmitter initialized.
+- [06:12:41.260] ivi-layout: Transmitter enabled.
+- [06:12:41.260] Transmitter weston_seat 0x14f8010
+- [06:12:41.260] Transmitter created pointer=0x139a440 for seat 0x14f8010
+- [06:12:41.261] Transmitter created keyboard=0x14f8160 for seat 0x14f8010
+- [06:12:41.261] Transmitter created touch=0x1508750 for seat 0x14f8010
++ [13:24:08.345] Loading module '/usr/lib64/weston/transmitter.so'
++ [13:24:08.345] Registered plugin API 'transmitter_v1' of size 88
++ [13:24:08.345] Registered plugin API 'transmitter_ivi_v1' of size 16
++ [13:24:08.345] Transmitter initialized.
++ [13:24:08.345] Loading module '/usr/lib64/libweston-2/waltham-renderer.so'
++ [13:24:08.352] gst-setting are :-->
++ [13:24:08.352] ip = 192.168.2.52
++ [13:24:08.352] port = 34400
++ [13:24:08.352] bitrate = 3000000
++ [13:24:08.352] crop = 384 x 368
++ [13:24:08.352] width = 1920
++ [13:24:08.352] width = 1080
++ [13:24:08.531] open media device: platform:fe960000.vsp (fe960000.vsp)
++ [13:24:08.532] input pad setup ('fe960000.vsp rpf.0 input':'/dev/video0')
++ [13:24:08.533] output pad setup (fe960000.vsp wpf.0 output:/dev/video5)
++ [13:24:08.533] vsp-device '/dev/media0' created
++ [13:24:08.533] gst_recorder_create (1920x1080) crop 384x368 at 0,0
++ [13:24:08.533] gst_pipeline: starting: appsrc name=src ! omxh264enc target-bitrate=3000000 control-rate=2 no-copy=k
++ [13:24:08.582] goot 1 pools
++ [13:24:08.583]  pool settings size 211968, min 5, max 5
++ [13:24:08.583] gst_recorder_create done
++ [13:24:08.583] [gst recorder] transmitter-192.168.2.52:34400-1: recorder initialized
++ [13:24:08.583] Transmitter weston_seat 0x15424630
++ [13:24:08.583] Transmitter created pointer=0x15625df0 for seat 0x15424630
++ [13:24:08.583] Transmitter created keyboard=0x154247c0 for seat 0x15424630
++ [13:24:08.583] Transmitter created touch=0x15625f10 for seat 0x15424630
+ 
+ The connection is established, you can see following debug messages:
+ 
+- root@gr-mrb-64:~# debug: wth_connection_insert_new_object: new object id: 1
++ debug: wth_connection_insert_new_object: new object id: 1
+  debug: wth_connection_insert_new_object: new object id: 2
+- 2017-07-19T06:14:31Z 00001000030000000100000002000000 wth_display_get_registry
++ 2018-01-09T13:24:22Z 00001000030000000100000002000000 wth_display_get_registry
+  debug: wth_connection_insert_new_object: new object id: 3
+- 2017-07-19T06:14:31Z 00001000020000000100000003000000 wth_display_sync
+- debug: Message received on conn 0x1560340: (9) 40 bytes
++ 2018-01-09T13:24:22Z 00001000020000000100000003000000 wth_display_sync
++ debug: Message received on conn 0x15572730: (9) 40 bytes
+  debug: wthp_registry_send_global(2, 1, [variable type const char *], 4) (opcode 9) called.
+  debug: wth_connection_insert_new_object: new object id: 4
+- 2017-07-19T06:14:31Z 00002c000800000002000000010000000400000010000000777468705f636f6d706f7369746f720001000000 wthp_registry_bind
+- debug: Message received on conn 0x1560340: (9) 44 bytes
+- debug: wthp_registry_send_global(2, 1, [variable type const char *], 4) (opcode 9) called.
+- debug: wth_connection_insert_new_object: new object id: 5
+- 2017-07-19T06:14:31Z 000030000800000002000000010000000500000012000000777468705f626c6f625f666163746f72790001000000 wthp_registry_bind
+- debug: Message received on conn 0x1560340: (9) 48 bytes
++ 2018-01-09T13:24:22Z 00002c000800000002000000010000000400000010000000777468705f636f6d706f7369746f720001000000 wthpd
++ debug: Message received on conn 0x15572730: (9) 48 bytes
+  debug: wthp_registry_send_global(2, 1, [variable type const char *], 1) (opcode 9) called.
++ debug: wth_connection_insert_new_object: new object id: 5
++ 2018-01-09T13:24:22Z 000034000800000002000000010000000500000015000000777468705f6976695f6170706c69636174696f6e00010d
++ debug: Message received on conn 0x15572730: (9) 44 bytes
++ debug: wthp_registry_send_global(2, 1, [variable type const char *], 4) (opcode 9) called.
+  debug: wth_connection_insert_new_object: new object id: 6
+- 2017-07-19T06:14:31Z 000034000800000002000000010000000600000015000000777468705f6976695f6170706c69636174696f6e0001000000 wthp_registry_bind
+- debug: Message received on conn 0x1560340: (11) 16 bytes
+- debug: wthp_callback_send_done(3, 0) (opcode 11) called.
+- sending wth_display.sync...
++ 2018-01-09T13:24:22Z 000030000800000002000000010000000600000012000000777468705f626c6f625f666163746f72790001000000 d
++ debug: Message received on conn 0x15572730: (9) 36 bytes
++ debug: wthp_registry_send_global(2, 1, [variable type const char *], 4) (opcode 9) called.
+  debug: wth_connection_insert_new_object: new object id: 7
+- 2017-07-19T06:14:31Z 00001000020000000100000007000000 wth_display_sync
+- debug: Message received on conn 0x1560340: (11) 16 bytes
+- debug: wthp_callback_send_done(7, 0) (opcode 11) called.
+- ...sync done.
++ 2018-01-09T13:24:22Z 00002800080000000200000001000000070000000a000000777468705f736561740001000000 wthp_registry_bid
++ debug: Message received on conn 0x15572730: (11) 16 bytes
++ debug: wthp_callback_send_done(3, 0) (opcode 11) called.
+ 
+ Start remoting :
+ - Start an IVI application.
+-- Put surface on backend output
+ - Put surface on transmitter output
+ 
+ Weston log will indicate remoting has started:
+@@ -85,5 +94,4 @@ Weston log will indicate remoting has started:
+ [13:18:24.572] HMI transmitting surface 0x1c3dad0, ivi-id 0x9ff6
+ [13:18:24.572] Transmitter: update surface 0x1c3dad0 (0, 0), 0 cb
+ [13:18:24.572] transmitter_surface_set_ivi_id(0x1c3dad0, 0x9ff6)
+-[13:18:24.972] Transmitter: surface 0x1c3dad0 entered output transmitter-0.0.0.0:66-1
+-
++[13:18:24.972] Transmitter: surface 0x1c3dad0 entered output transmitter-0.0.0.0:66-1
+\ No newline at end of file
+diff --git a/transmitter/input.c b/transmitter/input.c
+index 6797b6e..e00546b 100644
+--- a/transmitter/input.c
++++ b/transmitter/input.c
+@@ -964,7 +964,7 @@ keyboard_handle_enter(struct wthp_keyboard *wthp_keyboard,
+ 	wl_key->size = keys->size;
+ 	wl_key->alloc = keys->alloc;
+ 	wl_key->data = keys->data;
+-	
++
+ 	seat = wl_container_of(seat_list->next, seat, link);
+ 
+ 	wl_list_for_each(txs, &remote->surface_list, link)
+diff --git a/transmitter/output.c b/transmitter/output.c
+index 003056f..2cca781 100644
+--- a/transmitter/output.c
++++ b/transmitter/output.c
+@@ -28,9 +28,12 @@
+ #include <string.h>
+ 
+ #include "compositor.h"
++#include "compositor-drm.h"
++#include "plugin-registry.h"
+ 
+ #include "plugin.h"
+ #include "transmitter_api.h"
++#include "waltham-renderer.h"
+ 
+ /** @file
+  *
+@@ -59,6 +62,8 @@
+  * exclusive with weston_compositor_add_output().
+  */
+ 
++static struct waltham_renderer_interface *waltham_renderer;
++
+ static char *
+ make_model(struct weston_transmitter_remote *remote, int name)
+ {
+@@ -146,45 +151,26 @@ transmitter_start_repaint_loop(struct weston_output *base)
+ }
+ 
+ static int
+-transmitter_check_output(struct weston_transmitter_surface *txs,
+-			 struct weston_compositor *compositor)
+-{
+-	struct weston_output *def_output = wl_container_of(compositor->output_list.next,
+-							def_output, link);
+-	struct weston_view *view;
+-
+-	wl_list_for_each_reverse(view, &compositor->view_list, link) {
+-		if (view->output == def_output) {
+-			if (view->surface == txs->surface)
+-				return 1;
+-		}
+-	}
+-
+-	return 0;
+-}
+-
+-static int
+ transmitter_output_repaint(struct weston_output *base,
+ 			   pixman_region32_t *damage)
+ {
+ 	struct weston_transmitter_output* output = wl_container_of(base, output, base);
+ 	struct weston_transmitter_remote* remote = output->remote;
+ 	struct weston_transmitter* txr = remote->transmitter;
+-	struct weston_transmitter_api* transmitter_api = 
++	struct weston_transmitter_api* transmitter_api =
+ 		weston_get_transmitter_api(txr->compositor);
+ 	struct weston_transmitter_surface* txs;
+ 	struct weston_compositor *compositor = base->compositor;
+ 	struct weston_view *view;
+ 	bool found_output = false;
++	struct timespec ts;
+ 
+-	if (!output->from_frame_signal)
+-		return 0;
+-
+-	output->from_frame_signal = false;
++	struct weston_drm_output_api *api =
++		weston_plugin_api_get(txr->compositor,  WESTON_DRM_OUTPUT_API_NAME, sizeof(api));
+ 
+-	/* 
++	/*
+ 	 * Pick up weston_view in transmitter_output and check weston_view's surface
+-	 * If the surface hasn't been conbined to weston_transmitter_surface, 
++	 * If the surface hasn't been conbined to weston_transmitter_surface,
+ 	 * then call push_to_remote.
+ 	 * If the surface has already been combined, call gather_state.
+ 	 */
+@@ -201,24 +187,34 @@ transmitter_output_repaint(struct weston_output *base,
+ 			wl_list_for_each(txs, &remote->surface_list, link) {
+ 				if (txs->surface == view->surface) {
+ 					found_surface = true;
+-					if (!transmitter_check_output(txs, compositor))
+-						break;
+-
+ 					if (!txs->wthp_surf)
+ 						transmitter_api->surface_push_to_remote
+ 							(view->surface, remote, NULL);
++
++					output->renderer->dmafd =
++						api->get_dma_fd_from_view(&output->base, view);
++					if(!output->renderer->dmafd) {
++						weston_log("Failed to get dmafd\n");
++						goto out;
++					}
++					output->renderer->repaint_output(output);
++					output->renderer->dmafd = NULL;
+ 					transmitter_api->surface_gather_state(txs);
++					weston_buffer_reference(&view->surface->buffer_ref, NULL);
+ 					break;
+ 				}
+ 			}
+ 			if (!found_surface)
+-				transmitter_api->surface_push_to_remote(view->surface, 
++				transmitter_api->surface_push_to_remote(view->surface,
+ 									remote, NULL);
+ 		}
+ 	}
+ 	if (!found_output)
+ 		goto out;
+ 
++	weston_compositor_read_presentation_clock(output->base.compositor, &ts);
++	weston_output_finish_frame(&output->base, &ts, 0);
++
+ 	return 0;
+ 
+ out:
+@@ -228,28 +224,38 @@ out:
+ }
+ 
+ static void
++transmitter_assign_planes(struct weston_output *base) {
++	/*
++	 * This function prevents compositor releasing buffer early.
++	 */
++	struct weston_transmitter_output* output = wl_container_of(base, output, base);
++	struct weston_transmitter_remote* remote = output->remote;
++	struct weston_transmitter_surface* txs;
++	struct weston_compositor *compositor = base->compositor;
++	struct weston_view *view;
++
++	wl_list_for_each_reverse(view, &compositor->view_list, link) {
++		if (view->output == &output->base) {
++			wl_list_for_each(txs, &remote->surface_list, link) {
++				if (txs->surface == view->surface)
++					view->surface->keep_buffer = true;
++
++			}
++		}
++	}
++}
++
++static void
+ transmitter_output_enable(struct weston_output *base)
+ {
+ 	struct weston_transmitter_output *output = wl_container_of(base, output, base);
+ 
+-	output->base.assign_planes = NULL;
++	output->base.assign_planes = transmitter_assign_planes;
+ 	output->base.set_backlight = NULL;
+ 	output->base.set_dpms = NULL;
+ 	output->base.switch_mode = NULL;
+ }
+ 
+-static void
+-transmitter_output_frame_handler(struct wl_listener *listener, void *data)
+-{
+-	struct weston_transmitter_output *output;
+-	int ret;
+-
+-	output = wl_container_of(listener, output, frame_listener);
+-	output->from_frame_signal = true;
+-
+-	ret = transmitter_output_repaint(&output->base, NULL);
+-}
+-
+ int
+ transmitter_remote_create_output(struct weston_transmitter_remote *remote,
+ 				 const struct weston_transmitter_output_info *info)
+@@ -312,13 +318,15 @@ transmitter_remote_create_output(struct weston_transmitter_remote *remote,
+ 	output->remote = remote;
+ 	wl_list_insert(&remote->output_list, &output->link);
+ 
+-	weston_output_enable(&output->base);
++	/* Loading a waltham renderer library */
++	waltham_renderer = weston_load_module("waltham-renderer.so","waltham_renderer_interface");
++
++	if (waltham_renderer->display_create(output) < 0) {
++		weston_log("Failed to create waltham renderer display \n");
++		return -1;
++	}
+ 
+-	output->frame_listener.notify = transmitter_output_frame_handler;
+-	def_output = wl_container_of(txr->compositor->output_list.next,
+-				  def_output, link);
+-	wl_signal_add(&def_output->frame_signal, &output->frame_listener);
+-	output->from_frame_signal = false;
++	weston_output_enable(&output->base);
+ 
+ 	return 0;
+ 
+diff --git a/transmitter/plugin.c b/transmitter/plugin.c
+index 1f00f33..faf28b5 100644
+--- a/transmitter/plugin.c
++++ b/transmitter/plugin.c
+@@ -121,20 +121,20 @@ transmitter_surface_gather_state(struct weston_transmitter_surface *txs)
+ 	else {
+ 		/* TODO: transmit surface state to remote */
+ 		/* The buffer must be transmitted to remote side */
+-		
++
+ 		/* waltham */
+ 		struct weston_surface *surf = txs->surface;
+ 		struct weston_compositor *comp = surf->compositor;
+ 		int32_t stride, data_sz, width, height;
+ 		void *data;
+-		
++
+ 		width = 1;
+ 		height = 1;
+ 		stride = width * (PIXMAN_FORMAT_BPP(comp->read_format) / 8);
+-		
++
+ 		data = malloc(stride * height);
+ 		data_sz = stride * height;
+-		
++
+ 		/* fake sending buffer */
+ 		txs->wthp_buf = wthp_blob_factory_create_buffer(remote->display->blob_factory,
+ 								data_sz,
+@@ -143,13 +143,13 @@ transmitter_surface_gather_state(struct weston_transmitter_surface *txs)
+ 								surf->height,
+ 								stride,
+ 								PIXMAN_FORMAT_BPP(comp->read_format));
+-		
++
+ 		wthp_buffer_set_listener(txs->wthp_buf, &buffer_listener, txs);
+-		
++
+ 		wthp_surface_attach(txs->wthp_surf, txs->wthp_buf, txs->attach_dx, txs->attach_dy);
+ 		wthp_surface_damage(txs->wthp_surf, txs->attach_dx, txs->attach_dy, surf->width, surf->height);
+ 		wthp_surface_commit(txs->wthp_surf);
+-		
++
+ 		wth_connection_flush(remote->display->connection);
+ 		txs->attach_dx = 0;
+ 		txs->attach_dy = 0;
+@@ -255,7 +255,7 @@ transmitter_surface_set_ivi_id(struct weston_transmitter_surface *txs)
+ 				weston_log("no content in seat object\n");
+ 			if(!dpy->application)
+ 				weston_log("no content in ivi-application object\n");
+-			
++
+ 			txs->wthp_ivi_surface = wthp_ivi_application_surface_create
+ 				(dpy->application, ivi_surf->id_surface,  txs->wthp_surf);
+ 			weston_log("surface ID %d\n", ivi_surf->id_surface);
+@@ -313,7 +313,7 @@ transmitter_surface_push_to_remote(struct weston_surface *ws,
+ 		wl_list_init(&txs->frame_callback_list);
+ 		wl_list_init(&txs->feedback_list);
+ 
+-		txs->lyt = weston_plugin_api_get(txr->compositor, 
++		txs->lyt = weston_plugin_api_get(txr->compositor,
+ 						 IVI_LAYOUT_API_NAME, sizeof(txs->lyt));
+ 	}
+ 
+@@ -351,15 +351,15 @@ registry_handle_global(struct wthp_registry *registry,
+ 	struct waltham_display *dpy = wth_object_get_user_data((struct wth_object *)registry);
+ 
+ 	if (strcmp(interface, "wthp_compositor") == 0) {
+-		assert(!dpy->compositor); 
++		assert(!dpy->compositor);
+ 		dpy->compositor = (struct wthp_compositor *)wthp_registry_bind(registry, name, interface, 1);
+ 		/* has no events to handle */
+ 	} else if (strcmp(interface, "wthp_blob_factory") == 0) {
+-		assert(!dpy->blob_factory); 
++		assert(!dpy->blob_factory);
+ 		dpy->blob_factory = (struct wthp_blob_factory *)wthp_registry_bind(registry, name, interface, 1);
+ 		/* has no events to handle */
+ 	} else if (strcmp(interface, "wthp_seat") == 0) {
+-		assert(!dpy->seat); 
++		assert(!dpy->seat);
+ 		dpy->seat = (struct wthp_seat *)wthp_registry_bind(registry, name, interface, 1);
+ 		wthp_seat_set_listener(dpy->seat, &seat_listener, dpy);
+ 	} else if (strcmp(interface, "wthp_ivi_application") == 0) {
+@@ -486,13 +486,13 @@ waltham_mainloop(int fd, uint32_t mask, void *data)
+ 	w = &dpy->conn_watch;
+ 	if (!dpy)
+ 		goto not_running;
+-	
++
+ 	if (!dpy->connection)
+ 		dpy->running = false;
+ 
+ 	if (!dpy->running)
+ 		goto not_running;
+-	
++
+ 	running_display++;
+ 	/* Dispatch queued events. */
+ 	ret = wth_connection_dispatch(dpy->connection);
+@@ -505,7 +505,7 @@ waltham_mainloop(int fd, uint32_t mask, void *data)
+ 
+ 	/* Run any application idle tasks at this point. */
+ 	/* (nothing to run so far) */
+-	
++
+ 	/* Flush out buffered requests. If the Waltham socket is
+ 	 * full, poll it for writable too, and continue flushing then.
+ 	 */
+@@ -570,9 +570,6 @@ waltham_client_init(struct waltham_display *dpy)
+ 		return -1;
+ 	}
+ 
+-	/* A one-off asynchronous roundtrip, just for fun. */
+-	weston_log("sending wth_display.sync...\n");
+-
+ 	dpy->running = true;
+ 
+ 	return 0;
+@@ -586,7 +583,7 @@ establish_timer_handler(void *data)
+ 
+ 	ret = waltham_client_init(remote->display);
+ 	if(ret == -2) {
+-		wl_event_source_timer_update(remote->establish_timer, 
++		wl_event_source_timer_update(remote->establish_timer,
+ 					     ESTABLISH_CONNECTION_PERIOD);
+ 		return 0;
+ 	}
+@@ -631,13 +628,13 @@ retry_timer_handler(void *data)
+ 		registry_handle_global_remove(dpy->registry, 1);
+ 		init_globals(dpy);
+ 		disconnect_surface(remote);
+-		wl_event_source_timer_update(remote->establish_timer, 
++		wl_event_source_timer_update(remote->establish_timer,
+ 					     ESTABLISH_CONNECTION_PERIOD);
+ 
+ 		return 0;
+ 	}
+ 	else
+-		wl_event_source_timer_update(remote->retry_timer, 
++		wl_event_source_timer_update(remote->retry_timer,
+ 					     RETRY_CONNECTION_PERIOD);
+ 	return 0;
+ }
+@@ -648,7 +645,7 @@ transmitter_connect_to_remote(struct weston_transmitter *txr)
+ 	struct weston_transmitter_remote *remote;
+ 	struct wl_event_loop *loop_est, *loop_retry;
+ 	int ret;
+-	
++
+ 	wl_list_for_each_reverse(remote, &txr->remote_list, link) {
+ 		/* XXX: actually start connecting */
+ 		/* waltham */
+@@ -658,12 +655,12 @@ transmitter_connect_to_remote(struct weston_transmitter *txr)
+ 		remote->display->remote = remote;
+ 		/* set connection establish timer */
+ 		loop_est = wl_display_get_event_loop(txr->compositor->wl_display);
+-		remote->establish_timer = 
++		remote->establish_timer =
+ 			wl_event_loop_add_timer(loop_est, establish_timer_handler, remote);
+ 		wl_event_source_timer_update(remote->establish_timer, 1);
+ 		/* set connection retry timer */
+ 		loop_retry = wl_display_get_event_loop(txr->compositor->wl_display);
+-		remote->retry_timer = 
++		remote->retry_timer =
+ 			wl_event_loop_add_timer(loop_retry, retry_timer_handler, remote);
+ 		if (ret < 0) {
+ 			weston_log("Fatal: Transmitter waltham connecting failed.\n");
+diff --git a/transmitter/plugin.h b/transmitter/plugin.h
+index 116c1f6..ec776fa 100644
+--- a/transmitter/plugin.h
++++ b/transmitter/plugin.h
+@@ -59,7 +59,7 @@ enum wthp_seat_capability {
+ };
+ 
+ /* epoll structure */
+-struct watch { 
++struct watch {
+ 	struct waltham_display *display;
+ 	int fd;
+ 	void (*cb)(struct watch *w, uint32_t events);
+@@ -198,9 +198,7 @@ struct weston_transmitter_output {
+ 	struct frame *frame;
+ 
+ 	struct wl_callback *frame_cb;
+-	struct wl_listener frame_listener;
+-
+-	bool from_frame_signal;
++	struct renderer *renderer;
+ };
+ 
+ struct weston_transmitter_seat {
+diff --git a/transmitter/transmitter_api.h b/transmitter/transmitter_api.h
+index 4a660a0..c473256 100644
+--- a/transmitter/transmitter_api.h
++++ b/transmitter/transmitter_api.h
+@@ -265,4 +265,13 @@ weston_get_transmitter_ivi_api(struct weston_compositor *compositor)
+ 
+ /* Remote compositor/output are identified by model */
+ 
++
++struct renderer {
++	void (*repaint_output)(struct weston_output *base);
++	struct gst_recorder *recorder;  /* gst-recorder instance */
++	int32_t dmafd;    /* dmafd received from compositor-drm */
++	int surface_width;
++	int surface_height;
++};
++
+ #endif /* WESTON_TRANSMITTER_API_H */
+diff --git a/transmitter/waltham-renderer.c b/transmitter/waltham-renderer.c
+new file mode 100644
+index 0000000..f9e4e21
+--- /dev/null
++++ b/transmitter/waltham-renderer.c
+@@ -0,0 +1,166 @@
++/*
++ * Copyright (C) 2017 Advanced Driver Information Technology GmbH, Advanced Driver Information Technology Corporation, Robert Bosch GmbH, Robert Bosch Car Multimedia GmbH, DENSO Corporation
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining
++ * a copy of this software and associated documentation files (the
++ * "Software"), to deal in the Software without restriction, including
++ * without limitation the rights to use, copy, modify, merge, publish,
++ * distribute, sublicense, and/or sell copies of the Software, and to
++ * permit persons to whom the Software is furnished to do so, subject to
++ * the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the
++ * next paragraph) shall be included in all copies or substantial
++ * portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++ * NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
++ * BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
++ * ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++
++#include <stdlib.h>
++#include <assert.h>
++#include <string.h>
++
++#include "compositor.h"
++#include "libweston/gst-recorder.h"
++
++#include "transmitter_api.h"
++#include "waltham-renderer.h"
++#include "plugin.h"
++
++struct waltham_renderer {
++	struct renderer base;
++};
++
++static void
++recorder_frame_notify(struct weston_transmitter_output* output)
++{
++	gst_recorder_frame_dmafd(output->renderer->recorder, output->renderer->dmafd,
++				output->renderer->surface_width*4);
++}
++
++static int parse_crop_rect(const char *s, struct v4l2_rect* crop)
++{
++	crop->left = 0;
++	crop->top = 0;
++	crop->width = 0;
++	crop->height = 0;
++
++	if (sscanf(s, "%dx%d@%dx%d",
++		   &crop->width,
++		   &crop->height,
++		   &crop->top,
++		   &crop->left) != 4)
++		return -1;
++
++	return 0;
++}
++
++static int
++recorder_enable(struct weston_transmitter_output *output)
++{
++	int enable_recorder = 0;
++	struct gst_recorder_settings *settings;
++	struct weston_config_section *section;
++
++	struct weston_output* base = &output->base;
++	struct weston_compositor *compositor = base->compositor;
++	struct weston_transmitter_remote* remote = output->remote;
++
++	/*
++	 * Limitation:
++	 * Hard coding bitrate and crop params.
++	 * In case of gst-recorder case these were taken from weston.ini
++	 */
++	int32_t bitrate = 3000000;
++	char *crop_params = "384x368@0x0";
++
++	struct v4l2_rect crop = { .width = output->base.current_mode->width,
++				  .height = output->base.current_mode->height,
++				  .top = 0,
++				  .left = 0 };
++
++	if (output->renderer->recorder)
++		return -1;
++
++	settings = malloc(sizeof(* settings));
++	settings->ip = remote->addr;
++
++	settings->port = atoi(remote->port);
++
++	settings->bitrate = bitrate;
++	settings->width = output->base.current_mode->width;
++	settings->height = output->base.current_mode->height;
++
++	settings->crop = crop;
++
++	if (parse_crop_rect(crop_params, &settings->crop)) {
++			weston_log("[gst recorder] %s:"
++				   " failed to parse crop parameter\n",
++				   output->base.name);
++			goto err;
++		}
++
++	weston_log("gst-setting are :-->\n");
++	weston_log("ip = %s \n",settings->ip);
++	weston_log("port = %d \n",settings->port);
++	weston_log("bitrate = %d \n",settings->bitrate);
++	weston_log("crop = %d x %d \n",settings->crop.width,settings->crop.height);
++	weston_log("width = %d \n",settings->width);
++	weston_log("width = %d \n",settings->height);
++
++
++	gst_recorder_init();
++
++	output->renderer->recorder =
++		gst_recorder_create(settings);
++	if (!output->renderer->recorder) {
++		weston_log("[gst recorder] %s:"
++			" failed to create gst recorder\n",
++			output->base.name);
++		goto err;
++	}
++
++	weston_log("[gst recorder] %s:"
++		" recorder initialized\n",
++		output->base.name);
++
++	return 0;
++err:
++	weston_log("[gst recorder] %s:"
++		" invalid settings\n",
++		output->base.name);
++	free(settings);
++	return -1;
++}
++
++static void waltham_renderer_repaint_output(struct weston_transmitter_output *output)
++{
++	recorder_frame_notify(output);
++}
++
++static int
++waltham_renderer_display_create(struct weston_transmitter_output *output)
++{
++	struct waltham_renderer *wth_renderer;
++
++	wth_renderer = zalloc(sizeof *wth_renderer);
++	if (wth_renderer == NULL)
++		return -1;
++	wth_renderer->base.repaint_output = waltham_renderer_repaint_output;
++
++	output->renderer = &wth_renderer->base;
++
++	recorder_enable(&output->base);
++	return 0;
++}
++
++WL_EXPORT struct waltham_renderer_interface waltham_renderer_interface = {
++		.display_create = waltham_renderer_display_create
++};
+diff --git a/transmitter/waltham-renderer.h b/transmitter/waltham-renderer.h
+new file mode 100644
+index 0000000..458794e
+--- /dev/null
++++ b/transmitter/waltham-renderer.h
+@@ -0,0 +1,33 @@
++/*
++ * Copyright (C) 2017 Advanced Driver Information Technology GmbH, Advanced Driver Information Technology Corporation, Robert Bosch GmbH, Robert Bosch Car Multimedia GmbH, DENSO Corporation
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining
++ * a copy of this software and associated documentation files (the
++ * "Software"), to deal in the Software without restriction, including
++ * without limitation the rights to use, copy, modify, merge, publish,
++ * distribute, sublicense, and/or sell copies of the Software, and to
++ * permit persons to whom the Software is furnished to do so, subject to
++ * the following conditions:
++ *
++ * The above copyright notice and this permission notice (including the
++ * next paragraph) shall be included in all copies or substantial
++ * portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++ * EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
++ * MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
++ * NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
++ * BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
++ * ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++
++#ifndef TRANSMITTER_WALTHAM_RENDERER_H_
++#define TRANSMITTER_WALTHAM_RENDERER_H_
++
++struct waltham_renderer_interface {
++	int (*display_create)(struct weston_transmitter_output *output);
++};
++
++#endif /* TRANSMITTER_WALTHAM_RENDERER_H_ */
+-- 
+2.7.4
+

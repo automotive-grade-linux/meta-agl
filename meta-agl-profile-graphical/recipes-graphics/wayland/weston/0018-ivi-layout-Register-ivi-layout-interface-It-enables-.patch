@@ -1,0 +1,49 @@
+From 8e586a78c7e74f0faaddd02abbdfcf6879d0f096 Mon Sep 17 00:00:00 2001
+From: Wataru Mizuno <wmizuno@jp.adit-jv.com>
+Date: Wed, 27 Sep 2017 09:09:17 +0900
+Subject: [PATCH 2/3] ivi-layout :Register ivi-layout-interface It enables to
+ use ivi-layout-interface without load module
+
+Signed-off-by: Wataru Mizuno <wmizuno@jp.adit-jv.com>
+---
+ ivi-shell/ivi-layout-export.h | 2 ++
+ ivi-shell/ivi-layout.c        | 4 ++++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/ivi-shell/ivi-layout-export.h b/ivi-shell/ivi-layout-export.h
+index 2317d6e..11ea874 100644
+--- a/ivi-shell/ivi-layout-export.h
++++ b/ivi-shell/ivi-layout-export.h
+@@ -63,6 +63,8 @@ extern "C" {
+ #define IVI_SUCCEEDED (0)
+ #define IVI_FAILED (-1)
+ 
++#define IVI_LAYOUT_API_NAME "ivi_layout_api_v1"
++
+ struct ivi_layout_layer;
+ struct ivi_layout_screen;
+ struct ivi_layout_surface;
+diff --git a/ivi-shell/ivi-layout.c b/ivi-shell/ivi-layout.c
+index 64e4ead..602a42f 100644
+--- a/ivi-shell/ivi-layout.c
++++ b/ivi-shell/ivi-layout.c
+@@ -67,6 +67,7 @@
+ #include "ivi-layout-export.h"
+ #include "ivi-layout-private.h"
+ #include "ivi-layout-shell.h"
++#include "plugin-registry.h"
+ 
+ #include "shared/helpers.h"
+ #include "shared/os-compatibility.h"
+@@ -2139,5 +2140,8 @@ load_controller_modules(struct weston_compositor *compositor, const char *module
+ 			p++;
+ 	}
+ 
++	weston_plugin_api_register(compositor, IVI_LAYOUT_API_NAME,
++				   &ivi_layout_interface,  sizeof(struct ivi_layout_interface));
++
+ 	return 0;
+ }
+-- 
+2.7.4
+
