@@ -11,3 +11,8 @@ SRC_URI_append_with-lsm-smack = "\
 SRC_URI += " \
        file://fix_dcan_addresses.patch \
        "
+#  patches for enabling dcan2
+
+SRC_URI += " \
+       file://dcan2_pinmux_enable.patch \
+       "
