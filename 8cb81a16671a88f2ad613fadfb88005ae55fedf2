@@ -52,6 +52,24 @@
       "revId": "8cb81a16671a88f2ad613fadfb88005ae55fedf2",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_04f922c8",
+        "filename": "meta-agl-bsp/meta-rcar-gen3-adas/recipes-navigation/gpsd/gpsd_%.bbappend",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2018-06-22T15:57:31Z",
+      "side": 1,
+      "message": "Do you mean common binaries for m3ulcb and raspberrypi3-64?\n\nIn this case, it\u0027s specific to the kingfisher, (compatible with m3ulcb and h3ulcb MACHINE).\n\nAnd They are no way, we mix packages from Renesas BSP and any other BSP (like raspberrypi).",
+      "parentUuid": "1aa4ed85_c46b0a84",
+      "revId": "8cb81a16671a88f2ad613fadfb88005ae55fedf2",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
