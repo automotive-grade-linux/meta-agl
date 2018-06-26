@@ -27,4 +27,5 @@ agl-service-unicens \
 agl-service-weather \
 agl-service-wifi \
 high-level-viwi-service \
+agl-service-iiodevices \
     "
