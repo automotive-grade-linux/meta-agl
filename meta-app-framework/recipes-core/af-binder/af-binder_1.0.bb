@@ -6,6 +6,7 @@ inherit cmake pkgconfig
 
 EXTRA_OECMAKE_append_class-target = "\
 	-DUNITDIR_SYSTEM=${systemd_system_unitdir} \
+	-DINCLUDE_LEGACY_BINDING_VDYN=ON \
 "
 
 EXTRA_OECMAKE_append_agl-devel = " \
