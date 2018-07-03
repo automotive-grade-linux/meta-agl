@@ -1,0 +1,12 @@
+Code-Review+1: Thierry Bultel <thierry.bultel@iot.bzh>
+Code-Review+1: Thomas Rini <trini@konsulko.com>
+Code-Review+1: Jonathan Aillet <jonathan.aillet@iot.bzh>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Submitted-by: Stéphane Desneux <stephane.desneux@iot.bzh>
+Submitted-at: Tue, 03 Jul 2018 10:21:59 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/14939
+Project: AGL/meta-agl
+Branch: refs/heads/master
