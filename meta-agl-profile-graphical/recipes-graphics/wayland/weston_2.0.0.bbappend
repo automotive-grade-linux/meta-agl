@@ -18,19 +18,9 @@ SRC_URI_append = "\
     file://0014-simple-shm-remove-ivi-application-support.patch \
     file://0015-window-client-remove-ivi-application-support.patch \
     file://0016-ivi-shell_add_screen_remove_layer_api.patch \
-    file://0017-transmitter-add-an-incomplete-plugin-output-and-poin.patch \
-    file://0018-ivi-layout-Register-ivi-layout-interface-It-enables-.patch \
-    file://0019-transmitter-transmitter-plugin-for-waltham-protocol.patch \
-    file://0020-compositor-add-output-type-to-weston_output.patch \
-    file://0021-transmitter-add-output-type-for-waltham-output.patch \
-    file://0022-transmitter-did-code-cleaning.patch \
-    file://0023-compositor-drm-introduce-drm_get_dmafd_from_view.patch \
-    file://0024-transmitter-introduce-waltham-renderer.patch \
+    file://0017-ivi-shell-register-ivi_layout_interface.patch \
+    file://0018-compositor-add-output-type-to-weston_output.patch \
+    file://0019-compositor-drm-introduce-drm_get_dmafd_from_view.patch \
     "
 
-DEPENDS += "waltham"
-
-EXTRA_OECONF_append = " --enable-sys-uid \
-                        --enable-surface-remoting \
-		      "
-
+EXTRA_OECONF_append = " --enable-sys-uid"
