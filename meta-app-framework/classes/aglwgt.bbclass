@@ -41,6 +41,7 @@ POST_INSTALL_SCRIPT ?= "${POST_INSTALL_LEVEL}-${PN}.sh"
 EXTRA_WGT_POSTINSTALL ?= ""
 
 do_aglwgt_deploy() {
+        install -d ${D}/usr/AGL/apps/testpackages
     if [ "${AGLWGT_AUTOINSTALL_${PN}}" = "0" ]
     then
         install -d ${D}/usr/AGL/apps/manualinstall
@@ -48,6 +49,7 @@ do_aglwgt_deploy() {
     else
         install -d ${D}/usr/AGL/apps/autoinstall
         install -m 0644 ${B}/package/*.wgt ${D}/usr/AGL/apps/autoinstall
+	mv ${D}/usr/AGL/apps/autoinstall/*-test.wgt ${D}/usr/AGL/apps/testpackages
     fi
 
     APP_FILES=""
