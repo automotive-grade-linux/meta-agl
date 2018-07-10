@@ -1,0 +1,3 @@
+#!/bin/sh
+
+afm-test /usr/AGL/apps/testpackages/aftest-test.wgt
