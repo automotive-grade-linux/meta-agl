@@ -1,4 +1,4 @@
-require af-main_${PV}.inc 
+require af-main_${PV}.inc
 
 # NOTE: using libcap-native and setcap in install doesn't work
 # NOTE: maybe setting afm_name to agl-framework is cleaner but has implications
@@ -17,24 +17,24 @@ RDEPENDS_${PN}_class-target += "af-binder-tools"
 PACKAGE_WRITE_DEPS_append_with-lsm-smack = " smack-native libcap-native"
 
 EXTRA_OECMAKE_class-native  = "\
-	-DUSE_LIBZIP=1 \
-	-DUSE_SIMULATION=1 \
-	-DUSE_SDK=1 \
-	-Dafm_name=${afm_name} \
-	-Dafm_confdir=${afm_confdir} \
-	-Dafm_datadir=${afm_datadir} \
+    -DUSE_LIBZIP=1 \
+    -DUSE_SIMULATION=1 \
+    -DUSE_SDK=1 \
+    -Dafm_name=${afm_name} \
+    -Dafm_confdir=${afm_confdir} \
+    -Dafm_datadir=${afm_datadir} \
 "
 
 EXTRA_OECMAKE = "\
-	-DUSE_LIBZIP=1 \
-	-DUSE_SIMULATION=0 \
-	-DUSE_SDK=0 \
-	-Dafm_name=${afm_name} \
-	-Dafm_confdir=${afm_confdir} \
-	-Dafm_datadir=${afm_datadir} \
-	-Dsystemd_units_root=${systemd_units_root} \
-	-DUNITDIR_USER=${systemd_user_unitdir} \
-	-DUNITDIR_SYSTEM=${systemd_system_unitdir} \
+    -DUSE_LIBZIP=1 \
+    -DUSE_SIMULATION=0 \
+    -DUSE_SDK=0 \
+    -Dafm_name=${afm_name} \
+    -Dafm_confdir=${afm_confdir} \
+    -Dafm_datadir=${afm_datadir} \
+    -Dsystemd_units_root=${systemd_units_root} \
+    -DUNITDIR_USER=${systemd_user_unitdir} \
+    -DUNITDIR_SYSTEM=${systemd_system_unitdir} \
 "
 
 EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=1 -DALLOW_NO_SIGNATURE=ON"
@@ -44,14 +44,14 @@ USERADD_PARAM_${PN} = "-g ${afm_name} -d ${afm_datadir} -r ${afm_name}"
 GROUPADD_PARAM_${PN} = "-r ${afm_name}"
 
 FILES_${PN} += "\
-	${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${systemd_user_unitdir}/afm-user-daemon.service', '', d)} \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${systemd_user_unitdir}/afm-user-daemon.service', '', d)} \
 "
 RDEPENDS_${PN}_append_with-lsm-smack = " smack bash"
 DEPENDS_append_with-lsm-smack = " smack-native"
 
 # short hacks here
 SRC_URI += "\
-	file://Hack-to-allow-the-debugging.patch \
+    file://Hack-to-allow-the-debugging.patch \
 "
 
 do_install_append_class-target() {
@@ -74,10 +74,6 @@ do_install_append_class-target() {
         ln -sf ../afm-system-daemon.socket ${D}${systemd_system_unitdir}/sockets.target.wants/afm-system-daemon.socket
     fi
     echo "QT_WAYLAND_SHELL_INTEGRATION=ivi-shell" > ${D}${afm_confdir}/unit.env.d/qt-for-ivi-shell
-}
-
-do_install_append_porter() {
-    echo "LD_PRELOAD=/usr/lib/libEGL.so" > ${D}${afm_confdir}/unit.env.d/preload-libEGL
 }
 
 pkg_postinst_${PN}() {
