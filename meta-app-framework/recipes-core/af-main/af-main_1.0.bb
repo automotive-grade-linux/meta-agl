@@ -37,7 +37,17 @@ EXTRA_OECMAKE = "\
 	-DUNITDIR_SYSTEM=${systemd_system_unitdir} \
 "
 
-EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=1 -DALLOW_NO_SIGNATURE=ON"
+# --------
+# ATM (FF.rc2, forcing all apps to be signed is an issue when building without agl-devel feature)
+# A workaround is to define ALLOW_NO_SIGNATURE=ON for all builds but this should be removed later.
+# See SPEC-1614 for more details.
+# WORKAROUND (to be removed):
+EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=1"
+EXTRA_OECMAKE_append = " -DALLOW_NO_SIGNATURE=ON"
+# --------
+# Correct version (TODO: to be restored later):
+#EXTRA_OECMAKE_append_agl-devel = " -DAGL_DEVEL=1 -DALLOW_NO_SIGNATURE=ON"
+
 
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM_${PN} = "-g ${afm_name} -d ${afm_datadir} -r ${afm_name}"
