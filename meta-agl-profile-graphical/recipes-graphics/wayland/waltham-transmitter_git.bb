@@ -5,14 +5,13 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://waltham-transmitter/COPYING;md5=d79ee9e66bb0f95d3386a7acae780b70"
 
 SRCREV = "${AUTOREV}"
-SRC_URI = "https://gerrit.automotivelinux.org/gerrit/p/src/weston-ivi-plugins.git \
-	   file://0001-waltham-transmitter-initial-commit-of-waltham-transm.patch \
+SRC_URI = "ssh://wmizuno@gerrit.automotivelinux.org:29418/src/weston-ivi-plugins.git \
           "
 
 S = "${WORKDIR}/git"
 
-SRC_URI[md5sum] = "1819db75d41e607beb5520fafc3f542a"
-SRC_URI[sha256sum] = "364f377f065d89ba44fd7efa10eec5cdb5108b892aaee5271c145ba10101b4c0"
+SRC_URI[md5sum] = "f1e84f6901f355113fb9328433faef15"
+SRC_URI[sha256sum] = "ba68233c4cf16cebbfa31399ee9dfcf183de36f5183677cfb26fa7e360634b33"
 
 inherit autotools pkgconfig
 inherit cmake
