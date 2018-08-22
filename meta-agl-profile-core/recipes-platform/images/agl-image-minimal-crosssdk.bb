@@ -11,6 +11,17 @@ LICENSE = "MIT"
 IMAGE_FEATURES_append = " dev-pkgs"
 IMAGE_INSTALL_append = " kernel-dev kernel-devsrc"
 
+# native tools to support Chromium build inside SDK (SPEC-942)
+TOOLCHAIN_HOST_TASK += " \
+    nativesdk-lua \
+    "
+
+# required dependencies for Chromium build inside SDK (SPEC-942)
+TOOLCHAIN_TARGET_TASK += " \
+    lua-dev \
+    lua-staticdev \
+    "
+
 inherit populate_sdk
 
 # Task do_populate_sdk and do_rootfs can't be exec simultaneously.
