@@ -1,0 +1,9 @@
+Code-Review+1: Harunobu Kurokawa <harunobu.kurokawa.dn@renesas.com>
+Code-Review+1: Sebastien Douheret <sebastien.douheret@iot.bzh>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Thu, 23 Aug 2018 12:07:25 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/16223
+Project: AGL/meta-agl
+Branch: refs/heads/master
