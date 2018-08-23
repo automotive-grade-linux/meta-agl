@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa4ed85_f4724610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275
+      },
+      "writtenOn": "2018-08-23T09:20:38Z",
+      "side": 1,
+      "message": "not specific to kingsfisher.\nSay aarch64 instead",
+      "revId": "1bd6e1d9ccfb91b8b9a96b83dcc5bcad883f3154",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_d4770a01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275
+      },
+      "writtenOn": "2018-08-23T09:20:38Z",
+      "side": 1,
+      "message": "Add \u0027valgrind exits due to an unhandled instruction\u0027\n+\n-solves-",
+      "revId": "1bd6e1d9ccfb91b8b9a96b83dcc5bcad883f3154",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_9461923b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1275
+      },
+      "writtenOn": "2018-08-23T09:20:38Z",
+      "side": 1,
+      "message": "uses",
+      "revId": "1bd6e1d9ccfb91b8b9a96b83dcc5bcad883f3154",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_b464ce49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275
+      },
+      "writtenOn": "2018-08-23T09:20:38Z",
+      "side": 1,
+      "message": "merged",
+      "revId": "1bd6e1d9ccfb91b8b9a96b83dcc5bcad883f3154",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
