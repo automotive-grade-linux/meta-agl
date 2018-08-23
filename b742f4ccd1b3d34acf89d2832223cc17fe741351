@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1aa4ed85_bf9fc7b3",
+        "filename": "meta-agl-distro/conf/distro/poky-agl.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-08-23T12:47:51Z",
+      "side": 1,
+      "message": "No.\nSDKEXTPATH is the default installation path of the \n*extensible* SDK.\nWe use the (simple) SDK and it uses SDKPATH.",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "b742f4ccd1b3d34acf89d2832223cc17fe741351",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_1fb05b42",
+        "filename": "meta-agl-profile-core/classes/populate_agl_sdk.bbclass",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-08-23T12:47:51Z",
+      "side": 1,
+      "message": "please explain why we need this at all.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "b742f4ccd1b3d34acf89d2832223cc17fe741351",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_3fabd7d7",
+        "filename": "meta-agl-profile-core/recipes-platform/images/agl-image-minimal-crosssdk.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-08-23T12:47:51Z",
+      "side": 1,
+      "message": "I\u0027d rather avoid this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "b742f4ccd1b3d34acf89d2832223cc17fe741351",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_ffb45f36",
+        "filename": "meta-agl-profile-graphical-html5/recipes-platform/images/agl-demo-platform-html5-crosssdk.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-08-23T12:47:51Z",
+      "side": 1,
+      "message": "I\u0027d rather avoid this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "b742f4ccd1b3d34acf89d2832223cc17fe741351",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1aa4ed85_9f83eb55",
+        "filename": "meta-agl-profile-graphical-qt5/recipes-platform/images/agl-image-graphical-qt5-crosssdk.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-08-23T12:47:51Z",
+      "side": 1,
+      "message": "I\u0027d rather avoid this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "b742f4ccd1b3d34acf89d2832223cc17fe741351",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
