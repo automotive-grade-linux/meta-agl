@@ -1,3 +1,5 @@
+include agl_ulcb.inc
+
 SOC_FAMILY = "r8a7795"
 
 # Enable AGL virtualization features
@@ -32,12 +34,12 @@ DISTRO_FEATURES_append = " use_eva_pkg"
 DISTRO_FEATURES_append = " h264dec_lib h264enc_lib aaclcdec_lib aaclcdec_mdw"
 
 IMAGE_INSTALL_append_rcar-gen3 = " \
-	kernel-devicetree \
-	kernel-module-pvrsrvkm \
-	kernel-module-vsp2 \
-	kernel-module-vspm  \
-	kernel-module-vspm-if \
-	omx-user-module \
+      kernel-devicetree \
+      kernel-module-pvrsrvkm \
+      kernel-module-vsp2 \
+      kernel-module-vspm  \
+      kernel-module-vspm-if \
+      omx-user-module \
 "
 
 OSTREE_BOOTLOADER ?= "u-boot"
