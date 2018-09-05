@@ -40,7 +40,10 @@ IMAGE_INSTALL_append_rcar-gen3 = " \
 	omx-user-module \
 "
 
+DISTRO_FEATURES_append = " sota"
+OSTREE_KERNEL = "Image"
 OSTREE_BOOTLOADER ?= "u-boot"
+IMAGE_BOOT_FILES_sota = "renesas-ota-bootfiles/* Image-r8a7795-h3ulcb.dtb"
 
 WKS_FILE = "singlepart-noloader.wks"
 
