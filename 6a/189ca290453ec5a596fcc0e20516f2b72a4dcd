@@ -1,0 +1,8 @@
+Code-Review+2: José Bollo <jose.bollo@iot.bzh>
+Code-Review+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Sun, 09 Sep 2018 14:31:10 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/16499
+Project: AGL/meta-agl
+Branch: refs/heads/master
