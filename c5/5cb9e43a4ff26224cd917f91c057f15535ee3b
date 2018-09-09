@@ -1,0 +1,12 @@
+Code-Review+1: Thomas Rini <trini@konsulko.com>
+Code-Review+1: José Bollo <jose.bollo@iot.bzh>
+Code-Review+2: Scott Murray <scott.murray@konsulko.com>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Matt Ranostay <matt.ranostay@konsulko.com>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Sun, 09 Sep 2018 14:37:42 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/16483
+Project: AGL/meta-agl
+Branch: refs/heads/master
