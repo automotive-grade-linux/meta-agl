@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da33351e_64b5e4cc",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/waltham-transmitter_git.bb",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-09-11T19:13:53Z",
+      "side": 1,
+      "message": "Split into \na) waltham-transmitter_git.bb recipe   \n   SRC_URI \u003d \"git://gerrit.automotivelinux.org/gerrit/p/src/weston-ivi-plugins.git;protocol\u003dhttps;branch\u003d${AGL_BRANCH};subpath\u003dwaltham-transmitter/transmitter-plugin\"\nSRCREV \u003d \"\u003cinsert sha1\u003e\"\n\nb) walthan-renderer_git.bb\n   SRC_URI \u003d \"git://gerrit.automotivelinux.org/gerrit/p/src/weston-ivi-plugins.git;protocol\u003dhttps;branch\u003d${AGL_BRANCH};subpath\u003dwaltham-transmitter/waltham-renderer\"\nSRCREV \u003d \"\u003cinsert sha1\u003e\"\n\nWALTHAM_PIPELINE ?\u003d \"pipeline_example_general.cfg\"\nWALTHAM_RECIEVER_IP ?\u003d \"192.168.1.2\" \nWALTHAM_RECEIVER_PORT ?\u003d \"3440\"\n\ndo_install_append () {\n   install -d ${D}/etc/xdg/weston/\n   install ${S}/${WALTHAM_PIPELINE} ${D}/etc/xdg/weston/pipeline.cfg\n   sed -i -e \"s#YOUR_RECIEVER_IP#${WALTHAM_RECEIVER_IP}#g\" ${D}/etc/xdg/weston/pipeline.cfg \n   sed -i -e \"s#YOUR_RECIEVER_PORT#${WALTHAM_RECEIVER_PORT}#g\" ${D}/etc/xdg/weston/pipeline.cfg \n\n}\n\nFILES_${PN} +\u003d \"/etc/xdg/weston/*.cfg\"",
+      "revId": "02b9888da9a4cb188baecada93cce43bda0d4a08",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da33351e_84b0e8de",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/waltham_git.bb",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-09-11T19:13:53Z",
+      "side": 1,
+      "message": "SRCREV \u003d \"1de58c3ff746ddaba7584d760c5454243723d3ca\"",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "02b9888da9a4cb188baecada93cce43bda0d4a08",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
