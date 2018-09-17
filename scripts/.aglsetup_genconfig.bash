@@ -150,6 +150,8 @@ Options:
    -f|--force
       flag to force overwriting any existing configuration
       default: false
+   -t|--timestamp
+      Create a time stamp for rpm package revision
    -v|--verbose
       verbose mode
       default: false
@@ -292,13 +294,14 @@ MACHINE=$DEFAULT_MACHINE
 BUILDDIR=$DEFAULT_BUILDDIR
 SETUPSCRIPT=
 FORCE=
-
+WITH_TIMESTAMP="NO"
 while true; do
 	case "$1" in
 		-m|--machine)  MACHINE=$2; shift 2;;
 		-b|--builddir) BUILDDIR=$2; shift 2;;
 		-s|--setupscript) SETUPSCRIPT=$2; shift 2;;
 		-f|--force) FORCE=1; shift;;
+		-t|--timestamp)     WITH_TIMESTAMP="YES"; shift;;
 		-v|--verbose) VERBOSE=1; shift;;
 		-d|--debug) VERBOSE=1; DEBUG=1; shift;;
 		-h|--help)     HELP=1; shift;;
@@ -308,6 +311,8 @@ while true; do
 done
 
 [[ "$HELP" == 1 ]] && { usage; exit 0; }
+
+[ "$WITH_TIMESTAMP" == "YES" ] && { export AGL_PR=$(date '+%Y%m%d.%H%M%S'); }
 
 verbose "Command line arguments: ${GLOBAL_ARGS[@]}"
 
@@ -412,47 +417,47 @@ export METADIR="$METADIR"
 
 echo "--- beginning of setup script"
 EOF
-	info "   Setup script: $BUILDDIR/conf/setup.sh"
-	for x in $FRAGMENTS_SETUP; do
-		file=${x/#*:/}
-		append_fragment $BUILDDIR/conf/setup.sh $file "echo '--- fragment $file'"
-		verbose "      + $file"
-	done
-	append_fragment $BUILDDIR/conf/setup.sh "" "echo '--- end of setup script'"
+    info "   Setup script: $BUILDDIR/conf/setup.sh"
+    for x in $FRAGMENTS_SETUP; do
+        file=${x/#*:/}
+        append_fragment $BUILDDIR/conf/setup.sh $file "echo '--- fragment $file'"
+        verbose "      + $file"
+    done
+    append_fragment $BUILDDIR/conf/setup.sh "" "echo '--- end of setup script'"
 
-	infon "   Executing setup script ... "
-	execute_setup $BUILDDIR/conf/setup.sh 2>&1 | tee $BUILDDIR/conf/setup.log
-	[[ ${PIPESTATUS[0]} == 0 ]] && {
-		info "OK"
-		[[ $VERBOSE == 1 ]] && dump_log $BUILDDIR/conf/setup.log
-		rm $BUILDDIR/conf/setup.sh
-	} \
-	|| {
-		info "FAIL: please check $BUILDDIR/conf/setup.log"
-		dump_log $BUILDDIR/conf/setup.log
-		return 1
-	}
-	# NOTE: the setup.sh script is removed if execution succeeded (only the log remains)
+    infon "   Executing setup script ... "
+    execute_setup $BUILDDIR/conf/setup.sh 2>&1 | tee $BUILDDIR/conf/setup.log
+    [[ ${PIPESTATUS[0]} == 0 ]] && {
+        info "OK"
+        [[ $VERBOSE == 1 ]] && dump_log $BUILDDIR/conf/setup.log
+        rm $BUILDDIR/conf/setup.sh
+    } \
+    || {
+        info "FAIL: please check $BUILDDIR/conf/setup.log"
+        dump_log $BUILDDIR/conf/setup.log
+        return 1
+    }
+    # NOTE: the setup.sh script is removed if execution succeeded (only the log remains)
 }
 
 ###########################################################################################
 
 # check for overwrite
 [[ $FORCE -eq 1 ]] && rm -f \
-	$BUILDDIR/conf/local.conf \
-	$BUILDDIR/conf/bblayers.conf \
-	$BUILDDIR/conf/setup.* \
-	$BUILDDIR/conf/*.log
+    $BUILDDIR/conf/local.conf \
+    $BUILDDIR/conf/bblayers.conf \
+    $BUILDDIR/conf/setup.* \
+    $BUILDDIR/conf/*.log
 
 if [[ -f $BUILDDIR/conf/local.conf || -f $BUILDDIR/conf/bblayers.conf ]]; then
-	info "Configuration files already exist:"
-	for x in $BUILDDIR/conf/local.conf $BUILDDIR/conf/bblayers.conf; do
-		[[ -f $x ]] && info "   - $x" 
-	done
-	info "Skipping configuration files generation."
-	info "Use option -f|--force to overwrite existing configuration."
+    info "Configuration files already exist:"
+    for x in $BUILDDIR/conf/local.conf $BUILDDIR/conf/bblayers.conf; do
+        [[ -f $x ]] && info "   - $x"
+    done
+    info "Skipping configuration files generation."
+    info "Use option -f|--force to overwrite existing configuration."
 else
-	genconfig
+    genconfig
 fi
 
 # always generate setup script in builddir: it can be sourced later manually without re-running the setup
@@ -460,10 +465,14 @@ infon "Generating setup file: $BUILDDIR/agl-init-build-env ... "
 cat <<EOF >$BUILDDIR/agl-init-build-env
 . $METADIR/poky/oe-init-build-env $BUILDDIR
 if [ -n "\$DL_DIR" ]; then
-	BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE DL_DIR"
+    BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE DL_DIR"
 fi
 if [ -n "\$SSTATE_DIR" ]; then
-	 BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE SSTATE_DIR" 
+     BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE SSTATE_DIR"
+fi
+#export AGL_PR=$(date '+%Y%m%d.%H%M%S')
+if [ -n "$AGL_PR" ]; then
+     BB_ENV_EXTRAWHITE="$BB_ENV_EXTRAWHITE AGL_PR"
 fi
 export BB_ENV_EXTRAWHITE
 unset TEMPLATECONF
