@@ -150,6 +150,8 @@ Options:
    -f|--force
       flag to force overwriting any existing configuration
       default: false
+   -t|--timestamp
+      Create a time stamp for rpm package revision
    -v|--verbose
       verbose mode
       default: false
@@ -281,7 +283,7 @@ function find_feature_dependency() {
 
 GLOBAL_ARGS=( "$@" )
 debug "Parsing arguments: $@"
-TEMP=$(getopt -o m:b:s:fvdh --long machine:,builddir:,script:,force,verbose,debug,help -n $SCRIPT -- "$@")
+TEMP=$(getopt -o m:b:s:ftvdh --long machine:,builddir:,script:,force,timestamp,verbose,debug,help -n $SCRIPT -- "$@")
 [[ $? != 0 ]] && { usage; exit 1; }
 eval set -- "$TEMP"
 
@@ -292,22 +294,25 @@ MACHINE=$DEFAULT_MACHINE
 BUILDDIR=$DEFAULT_BUILDDIR
 SETUPSCRIPT=
 FORCE=
-
+WITH_TIMESTAMP="NO"
 while true; do
 	case "$1" in
-		-m|--machine)  MACHINE=$2; shift 2;;
-		-b|--builddir) BUILDDIR=$2; shift 2;;
+		-m|--machine)     MACHINE=$2; shift 2;;
+		-b|--builddir)    BUILDDIR=$2; shift 2;;
 		-s|--setupscript) SETUPSCRIPT=$2; shift 2;;
-		-f|--force) FORCE=1; shift;;
-		-v|--verbose) VERBOSE=1; shift;;
-		-d|--debug) VERBOSE=1; DEBUG=1; shift;;
-		-h|--help)     HELP=1; shift;;
-		--)            shift; break;;
+		-f|--force)       FORCE=1; shift;;
+		-t|--timestamp)   WITH_TIMESTAMP="YES"; shift;;
+		-v|--verbose)     VERBOSE=1; shift;;
+		-d|--debug)       VERBOSE=1; DEBUG=1; shift;;
+		-h|--help)        HELP=1; shift;;
+		--)               shift; break;;
 		*) error "Arguments parsing error"; exit 1;;
 	esac
 done
 
 [[ "$HELP" == 1 ]] && { usage; exit 0; }
+
+[ "$WITH_TIMESTAMP" == "YES" ] && { export AGL_PR=$(date '+%Y%m%d.%H%M%S'); }
 
 verbose "Command line arguments: ${GLOBAL_ARGS[@]}"
 
@@ -432,7 +437,6 @@ EOF
 		dump_log $BUILDDIR/conf/setup.log
 		return 1
 	}
-	# NOTE: the setup.sh script is removed if execution succeeded (only the log remains)
 }
 
 ###########################################################################################
@@ -447,7 +451,7 @@ EOF
 if [[ -f $BUILDDIR/conf/local.conf || -f $BUILDDIR/conf/bblayers.conf ]]; then
 	info "Configuration files already exist:"
 	for x in $BUILDDIR/conf/local.conf $BUILDDIR/conf/bblayers.conf; do
-		[[ -f $x ]] && info "   - $x" 
+		[[ -f $x ]] && info "   - $x"
 	done
 	info "Skipping configuration files generation."
 	info "Use option -f|--force to overwrite existing configuration."
@@ -457,13 +461,24 @@ fi
 
 # always generate setup script in builddir: it can be sourced later manually without re-running the setup
 infon "Generating setup file: $BUILDDIR/agl-init-build-env ... "
+if [ "$WITH_TIMESTAMP" == "YES" ]
+then
+	AGL_PR_CMD="export AGL_PR=$AGL_PR"
+fi
+
 cat <<EOF >$BUILDDIR/agl-init-build-env
 . $METADIR/poky/oe-init-build-env $BUILDDIR
 if [ -n "\$DL_DIR" ]; then
 	BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE DL_DIR"
 fi
 if [ -n "\$SSTATE_DIR" ]; then
-	 BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE SSTATE_DIR" 
+	BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE SSTATE_DIR"
+fi
+#You can set AGL_PR, PR time stamp, like that:
+#export AGL_PR=\$(date '+%Y%m%d.%H%M%S')
+$AGL_PR_CMD
+if [ -n "\$AGL_PR" ]; then
+	BB_ENV_EXTRAWHITE="\$BB_ENV_EXTRAWHITE AGL_PR"
 fi
 export BB_ENV_EXTRAWHITE
 unset TEMPLATECONF
