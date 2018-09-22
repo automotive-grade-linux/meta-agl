@@ -17,9 +17,6 @@ QB_KERNEL_CMDLINE_APPEND_append = " console=ttyS0,115200n8"
 # All boot message will be off
 QB_KERNEL_CMDLINE_APPEND_append = " quiet"
 
-# Build updatable image. Only takes effect when sota.bbclass is inherited
-DISTRO_FEATURES_append = " sota"
-
 # Image support
 AGL_EXTRA_IMAGE_FSTYPES = "ext4 wic.vmdk"
 IMAGE_BOOT_FILES_sota = "u-boot-qemux86-64.rom"

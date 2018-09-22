@@ -29,9 +29,6 @@ IMAGE_INSTALL_append = " kernel-modules linux-firmware "
 # Psplash causes crash on first boot on RPi
 IMAGE_FEATURES_remove = "splash"
 
-# Build updatable image. Only takes effect when sota.bbclass is inherited
-DISTRO_FEATURES_append = " sota"
-
 # Create WIC images to write to SD cards.
 WKS_FILE = "sdimage-raspberrypi.wks"
 AGL_EXTRA_IMAGE_FSTYPES = "wic.xz wic.bmap wic.xz.sha256sum"

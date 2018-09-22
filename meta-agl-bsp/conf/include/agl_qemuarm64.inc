@@ -4,9 +4,6 @@
 # All boot message will be off
 QB_KERNEL_CMDLINE_APPEND_append = " quiet"
 
-# Build updatable image. Only takes effect when sota.bbclass is inherited
-DISTRO_FEATURES_append = " sota"
-
 # Root device
 ROOT_VM = "root=PARTUUID=${DISK_SIGNATURE}-02"
 

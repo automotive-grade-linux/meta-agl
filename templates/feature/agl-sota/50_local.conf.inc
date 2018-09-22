@@ -1,2 +1,2 @@
-#see meta-updater/conf/distro/sota.conf.inc
-INHERIT += "sota"
+#see meta-agl-profile-core/conf/include/agl-sota.inc
+require conf/include/agl-sota.inc
