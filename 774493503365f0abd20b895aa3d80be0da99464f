@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da33351e_b57398e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 833
+      },
+      "writtenOn": "2018-09-22T00:48:14Z",
+      "side": 1,
+      "message": "This paragraph is wrong. We increment the PR all the time, when things have changed over a given build.",
+      "revId": "774493503365f0abd20b895aa3d80be0da99464f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
