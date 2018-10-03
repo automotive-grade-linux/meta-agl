@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da33351e_604ae784",
+        "filename": "meta-agl-profile-core/recipes-core/distro-build-manifest/distro-build-manifest.bb",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-10-03T13:43:48Z",
+      "side": 1,
+      "message": "This is more inspired by os-release ATM.",
+      "parentUuid": "da33351e_6063071b",
+      "revId": "992ce0c1db90a6efa62e2335fae60fbf70d2c1de",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da33351e_406883f5",
         "filename": "meta-agl-profile-core/recipes-core/distro-build-manifest/distro-build-manifest.bb",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2018-10-03T12:36:49Z",
       "side": 1,
       "message": "We don\u0027t need this and since we have some actual dependencies this isn\u0027t winning us anything really.",
+      "revId": "992ce0c1db90a6efa62e2335fae60fbf70d2c1de",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da33351e_404fe392",
+        "filename": "meta-agl-profile-core/recipes-core/distro-build-manifest/distro-build-manifest.bb",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-10-03T13:43:48Z",
+      "side": 1,
+      "message": "Copied from os-release. Could be removed, yes as I introduced the deps afterwards.",
+      "parentUuid": "da33351e_406883f5",
       "revId": "992ce0c1db90a6efa62e2335fae60fbf70d2c1de",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "da33351e_8049eb8d",
+        "filename": "meta-agl-profile-core/recipes-core/distro-build-manifest/distro-build-manifest.bb",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-10-03T13:43:48Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "da33351e_a06d0f07",
+      "revId": "992ce0c1db90a6efa62e2335fae60fbf70d2c1de",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da33351e_e076f7d7",
         "filename": "meta-agl-profile-core/recipes-core/distro-build-manifest/distro-build-manifest.bb",
         "patchSetId": 6
@@ -64,6 +118,24 @@
       "writtenOn": "2018-10-03T12:36:49Z",
       "side": 1,
       "message": "All of this seems wrong.  This results in us putting a file into the sdk deploy directory but not ensuring that the SDK itself will contain it.  Wouldn\u0027t we want this information to be part of the installed SDK itself?  Similar to how meta-environment.bb packages thing?",
+      "revId": "992ce0c1db90a6efa62e2335fae60fbf70d2c1de",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da33351e_e05d574a",
+        "filename": "meta-agl-profile-core/recipes-core/distro-build-manifest/distro-build-manifest.bb",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-10-03T13:43:48Z",
+      "side": 1,
+      "message": "The idea was to do a bit differently to have the information outside of any sysroot, as a manifest for the SDK that can be extracted from the tarball without knowing the details of the SDK: that\u0027s something useful for XDS where you need to get SDK metadata quickly by extracting a single file.\n\nDuplicating again the manifest file inside each sysroot can also be done through packages, but is it needed ?\n\nSo the file should land in SDK topdir + \u003cany sysroot\u003e/etc/...",
+      "parentUuid": "da33351e_e076f7d7",
       "revId": "992ce0c1db90a6efa62e2335fae60fbf70d2c1de",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
