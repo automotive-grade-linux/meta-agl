@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "da33351e_ded754be",
+        "filename": "scripts/.aglsetup_genconfig.bash",
+        "patchSetId": 10
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2018-10-08T08:46:37Z",
+      "side": 1,
+      "message": "The user is already know to bitbake as \"$USER\" .\n\n-f might fail if long version is not configured (better use short / -s ).",
+      "range": {
+        "startLine": 495,
+        "startChar": 17,
+        "endLine": 495,
+        "endChar": 41
+      },
+      "revId": "21afea09eaea6ae0c42a7d4944f3b81869325d0b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da33351e_234909d1",
         "filename": "scripts/distro-manifest-generator.sh",
         "patchSetId": 10
