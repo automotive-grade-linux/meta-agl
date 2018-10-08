@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da33351e_d9cdae5f",
+        "filename": "scripts/.aglsetup_genconfig.bash",
+        "patchSetId": 10
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-10-08T21:19:30Z",
+      "side": 1,
+      "message": "We\u0027re in aglsetup here. But yes, $USER should be equivalent.\n\nFor host name, the idea was to know where the build has been done: hostname -s may no be enough... Not sure what to put here. But identifying the worker might definitely help.",
+      "parentUuid": "da33351e_ded754be",
+      "range": {
+        "startLine": 495,
+        "startChar": 17,
+        "endLine": 495,
+        "endChar": 41
+      },
+      "revId": "21afea09eaea6ae0c42a7d4944f3b81869325d0b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da33351e_234909d1",
         "filename": "scripts/distro-manifest-generator.sh",
         "patchSetId": 10
