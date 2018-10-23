@@ -42,6 +42,7 @@ if [ $SOURCED -ne 1 ]; then
 	return 1
 else
 	unset SOURCED
+	info="cd $PWD; source ${SOURCEDIR}/aglsetup.sh $@"
 	tmpfile=$(mktemp /tmp/aglsetup.XXXXXXXX)
 	$SOURCEDIR/.aglsetup_genconfig.bash -s $tmpfile "$@"
 	rc=$?
@@ -49,12 +50,15 @@ else
 	if [ $rc -eq 0 ]; then
 		source $tmpfile
 		rc=$?
+		echo "$info" > aglsetup.info
 	else
 		echo "Error: configuration files generation failed. Environment is not ready."
 	fi
 
+
 	rm -f $tmpfile
 	unset tmpfile
+	unset info
 	return $rc
 fi
 
