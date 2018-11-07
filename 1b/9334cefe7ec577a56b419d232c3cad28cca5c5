@@ -1,0 +1,10 @@
+Code-Review+1: Romain Forlot <romain.forlot@iot.bzh>
+Code-Review+1: ronan Le Martret <ronan.lemartret@iot.bzh>
+Code-Review+2: José Bollo <jose.bollo@iot.bzh>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Submitted-by: José Bollo <jose.bollo@iot.bzh>
+Submitted-at: Wed, 07 Nov 2018 16:52:15 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/17743
+Project: AGL/meta-agl
+Branch: refs/heads/master
