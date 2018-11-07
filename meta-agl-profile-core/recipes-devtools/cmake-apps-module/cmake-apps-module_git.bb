@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7ca
 SECTION = "apps"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/cmake-apps-module;protocol=https;branch=${AGL_BRANCH}"
-SRCREV = "2beffef345c6bf96078aae711d78dec973a93ef6"
+SRCREV = "c38e3212cee645e28bc121bc50a61fe17e33832e"
 
 PV = "${AGL_BRANCH}+git${SRCPV}"
 S  = "${WORKDIR}/git"
