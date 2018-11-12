@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1d0aa8e_edb0da46",
+        "filename": "meta-agl-profile-graphical/recipes-platform/packagegroups/packagegroup-agl-profile-graphical.bb",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 627
+      },
+      "writtenOn": "2018-11-12T14:15:32Z",
+      "side": 1,
+      "message": "Why don\u0027t you add waltham-transmitter into \"packagegroup-agl-image-weston\" ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "16c978874843229349bf41f7e2cbb2fca51c17f2",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
