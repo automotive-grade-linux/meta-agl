@@ -1,0 +1,9 @@
+Code-Review+1: José Bollo <jose.bollo@iot.bzh>
+Code-Review+1: Harunobu Kurokawa <harunobu.kurokawa.dn@renesas.com>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 13 Nov 2018 13:57:43 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/17665
+Project: AGL/meta-agl
+Branch: refs/heads/flounder
