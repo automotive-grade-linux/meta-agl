@@ -1,0 +1,10 @@
+Code-Review+1: José Bollo <jose.bollo@iot.bzh>
+Code-Review+2: Scott Murray <scott.murray@konsulko.com>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Submitted-by: Scott Murray <scott.murray@konsulko.com>
+Submitted-at: Thu, 22 Nov 2018 17:49:50 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/18131
+Project: AGL/meta-agl
+Branch: refs/heads/flounder
