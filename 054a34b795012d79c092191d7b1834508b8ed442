@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d65c62fd_e94fe27a",
+        "filename": "scripts/distro-manifest-generator.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-11-23T00:36:31Z",
+      "side": 1,
+      "message": "fixing...",
+      "parentUuid": "d9bddd1e_97dc899d",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 8
+      },
+      "revId": "054a34b795012d79c092191d7b1834508b8ed442",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3fc8fb7_1d3ac69d",
         "filename": "scripts/distro-manifest-generator.sh",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-22T14:45:37Z",
       "side": 1,
       "message": "not needed (in man bash: \"If there are more words than names, the remaining words and their intervening delimiters are assigned to the last name.\")",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "054a34b795012d79c092191d7b1834508b8ed442",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9db46d0e_7cba1db8",
+        "filename": "scripts/distro-manifest-generator.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-11-23T00:36:31Z",
+      "side": 1,
+      "message": "thx for heads up. it helps :)",
+      "parentUuid": "f3fc8fb7_1d3ac69d",
       "range": {
         "startLine": 44,
         "startChar": 9,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c0704fcb_167ce861",
+        "filename": "scripts/distro-manifest-generator.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-11-23T00:36:31Z",
+      "side": 1,
+      "message": "fixing...",
+      "parentUuid": "3a970dd9_6c052d67",
+      "range": {
+        "startLine": 68,
+        "startChar": 9,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "054a34b795012d79c092191d7b1834508b8ed442",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8a03753_9756a933",
         "filename": "scripts/distro-manifest-generator.sh",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "7a4ef24f_2a2ec952",
+        "filename": "scripts/distro-manifest-generator.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-11-23T00:36:31Z",
+      "side": 1,
+      "message": "fixing... For sure, it could happen with git tags like \u0027foo:1.2.3\u0027",
+      "parentUuid": "c8a03753_9756a933",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 12
+      },
+      "revId": "054a34b795012d79c092191d7b1834508b8ed442",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dde21522_3677de29",
         "filename": "scripts/distro-manifest-generator.sh",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2018-11-22T14:45:37Z",
       "side": 1,
       "message": "no pattern so single # is all what is needed",
+      "range": {
+        "startLine": 202,
+        "startChar": 8,
+        "endLine": 202,
+        "endChar": 10
+      },
+      "revId": "054a34b795012d79c092191d7b1834508b8ed442",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73476a1d_a023f63a",
+        "filename": "scripts/distro-manifest-generator.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-11-23T00:36:31Z",
+      "side": 1,
+      "message": "fixing... but this is honestly a detail :)",
+      "parentUuid": "dde21522_3677de29",
       "range": {
         "startLine": 202,
         "startChar": 8,
@@ -156,6 +276,30 @@
         "startChar": 10,
         "endLine": 203,
         "endChar": 11
+      },
+      "revId": "054a34b795012d79c092191d7b1834508b8ed442",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "952231ea_f42c0770",
+        "filename": "scripts/distro-manifest-generator.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-11-23T00:36:31Z",
+      "side": 1,
+      "message": "I took the option to use the \u0027DIST_\u0027 prefix in all shell variables to identify variables easily. But this is not needed in json.\nAlso, using uppercase in json is not very common.\nAnd finally, these are the keys requested to the platform-info API.\n\nMaybe we could unify the \u0027namespace\u0027 concept:\n* in json, the namespace is given by the json filename\n* in bash, the namespace is given by the prefix before \u0027_\u0027\n\nIn that specific case, we should then name variables like \u0027BUILD_XXX\u0027 (generated file is /etc/platform-info/build.json). Or, if we stick with \u0027DIST_\u0027, the file should be named \u0027dist.json\u0027 (which is a bit meaningless)",
+      "parentUuid": "c4eea8d4_2c944702",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 28
       },
       "revId": "054a34b795012d79c092191d7b1834508b8ed442",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
