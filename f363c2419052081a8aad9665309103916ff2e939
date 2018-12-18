@@ -22,6 +22,29 @@
       "revId": "f363c2419052081a8aad9665309103916ff2e939",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "246fba16_308fdb4d",
+        "filename": "meta-agl-profile-core/recipes-connectivity/connman/connman_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2018-12-18T21:59:34Z",
+      "side": 1,
+      "message": "why not putting this somewhere else, for example meta-agl-demo ?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "f363c2419052081a8aad9665309103916ff2e939",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
