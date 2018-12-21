@@ -1,6 +1,7 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 SRC_URI += "file://0001-disable-when-booting-over-nfs.patch \
+            file://0002-wifi-Fix-connman-scan-wifi-failure-after-start.patch \
             file://main.conf \
 "
 

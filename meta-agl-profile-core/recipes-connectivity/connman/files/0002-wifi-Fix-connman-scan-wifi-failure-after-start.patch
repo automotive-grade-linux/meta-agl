@@ -1,0 +1,105 @@
+From 5c7fb9ae80d82d438bef234a3a61b9b285ce95a8 Mon Sep 17 00:00:00 2001
+From: Pantelis Antoniou <pantelis.antoniou@konsulko.com>
+Date: Tue, 3 Apr 2018 14:49:43 +0300
+Subject: [PATCH] wifi: Fix connman scan wifi failure after start
+
+Depending on how the supplicant is configured there is a case where
+connman is unable to scan right after starting.
+
+The sequence that leads to that failure is as simple as:
+
+	$ connmanctl enable wifi
+	Enabled wifi
+	$ connmanctrl scan wifi
+	Error /net/connman/technology/wifi: No carrier
+
+The problem is located on the enable wifi command, where the
+creation callback is never called.
+
+After the patch scan works fine.
+
+	$ connmanctrl scan wifi
+	Scan completed for wifi
+
+Signed-off-by: Pantelis Antoniou <pantelis.antoniou@konsulko.com>
+---
+ gsupplicant/supplicant.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+diff --git a/gsupplicant/supplicant.c b/gsupplicant/supplicant.c
+index 5246c80b..6e94205e 100644
+--- a/gsupplicant/supplicant.c
++++ b/gsupplicant/supplicant.c
+@@ -277,6 +277,7 @@ struct interface_create_data {
+ 	GSupplicantInterface *interface;
+ 	GSupplicantInterfaceCallback callback;
+ 	void *user_data;
++	bool postponed_creation;
+ };
+ 
+ struct interface_connect_data {
+@@ -2287,14 +2288,25 @@ static void interface_property(const char *key, DBusMessageIter *iter,
+ 			interface->p2p_support = true;
+ 	} else if (g_strcmp0(key, "State") == 0) {
+ 		const char *str = NULL;
++		bool signal_state_change = false;
+ 
+ 		dbus_message_iter_get_basic(iter, &str);
+ 		if (str)
+ 			if (string2state(str) != interface->state) {
+ 				interface->state = string2state(str);
+-				callback_interface_state(interface);
++				signal_state_change = true;
+ 			}
+ 
++		if (interface->state == G_SUPPLICANT_STATE_DISABLED)
++			interface->ready = FALSE;
++		else
++			interface->ready = TRUE;
++
++		SUPPLICANT_DBG("state %s (%d)", str, interface->state);
++
++		if (signal_state_change)
++			callback_interface_state(interface);
++
+ 		if (interface->ap_create_in_progress) {
+ 			if (interface->state == G_SUPPLICANT_STATE_DISCONNECTED)
+ 				callback_ap_create_fail(interface);
+@@ -2302,12 +2314,6 @@ static void interface_property(const char *key, DBusMessageIter *iter,
+ 			interface->ap_create_in_progress = false;
+ 		}
+ 
+-		if (interface->state == G_SUPPLICANT_STATE_DISABLED)
+-			interface->ready = FALSE;
+-		else
+-			interface->ready = TRUE;
+-
+-		SUPPLICANT_DBG("state %s (%d)", str, interface->state);
+ 	} else if (g_strcmp0(key, "Scanning") == 0) {
+ 		dbus_bool_t scanning = FALSE;
+ 
+@@ -3871,6 +3877,13 @@ static void interface_create_result(const char *error,
+ 		}
+ 	}
+ 
++	if (data->postponed_creation) {
++		SUPPLICANT_DBG("Issueing postponed creation callback");
++		data->postponed_creation = false;
++		data->callback(0, data->interface, data->user_data);
++		callback_p2p_support(data->interface);
++	}
++
+ 	err = supplicant_dbus_property_get_all(path,
+ 					SUPPLICANT_INTERFACE ".Interface",
+ 					interface_create_property, data,
+@@ -3929,6 +3942,7 @@ static void interface_get_result(const char *error,
+ 
+ 	if (error) {
+ 		SUPPLICANT_DBG("Interface not created yet");
++		data->postponed_creation = true;
+ 		goto create;
+ 	}
+ 
+-- 
+2.17.1
+
