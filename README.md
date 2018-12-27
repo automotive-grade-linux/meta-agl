@@ -1,39 +1,15 @@
-# **README.md for the 'meta-agl' layer**
+## Introduction
 
-**See README-AGL.md for general information about Automotive Grade Linux.**
+The `meta-agl` layer provides the minimal set of software
+to boot an AGL Distribution system.
+You use this layer as the minimal core on which to build AGL profiles.
 
-## meta-agl, the core layer for Automotive Grade Linux Distribution
+**NOTE:** The `meta-agl` layer does not include a reference UI.
+  The reference UI is included as part of the `meta-agl-demo` layer.
+  Furthermore, `meta-agl` does not include additional components, such
+  as security, which are part of the `meta-agl-extra` layer.
 
-AGL is creating an automotive specific Linux distribution that unifies
-the software that has been written in a number of places already,
-such as GENIVI and Tizen IVI.
-
-The layer 'meta-agl' provides a minimal set of software
-to boot system of AGL Distribution. 'meta-agl' is the minimal
-core which is used build AGL profiles on top of it.
-
-Especially there is no reference UI included which is part of 'meta-agl-demo'.
-
-Additional components like the security framework are part of 'meta-agl-extra'.
-
-The AGL community appreciates feedback, ideas, suggestion, bugs and
-documentation just as much as code. Please join the irc conversation
-at the #automotive channel on irc.freenode.net and our mailing list.
-
-For infomation for subscribing to the mailing list
-    [automotive-discussions](http://lists.linuxfoundation.org/mailman/listinfo/automotive-discussions)
-For information about AGL Distribution, see the
-    [AGL Distribution](https://wiki.automotivelinux.org/agl-distro)
-For information abount Getting started with AGL
-    [here](https://wiki.automotivelinux.org/start/getting-started)
-For information about contributing to the AGL Distro
-    [here](https://wiki.automotivelinux.org/agl-distro/contributing)
-
-## Quick start guide
-
-See README-AGL.md
-
-## 'meta-agl' Layer Dependencies
+## Layer Dependencies
 
 * poky
   > URI: git://git.yoctoproject.org/poky
@@ -53,9 +29,9 @@ Specifically out of meta-openembedded these sub-layers are used:
 * meta-openembedded/meta-networking
 * meta-openembedded/meta-python
 
-## Layers
+## Sub-Layers
 
-There are 5 layers in top-level `meta-agl`.
+The `meta-agl` layer itself contains many sub-layers:
 
 * `meta-agl/meta-ivi-common`\
   `meta-ivi-common` is a layer which contains common packages to AGL
@@ -85,11 +61,11 @@ AGL package group design:
         packagegroup-agl-core-security.bb
         packagegroup-agl-core-speech-services.bb
 
-These are for making image ``agl-image-minimal`` which is small image just
-capable of allowing a device to boot.
+The previous list of Packagegroups are used to create the `agl-image-minimal` image,
+which is a small image just capable of allowing a device to boot.
 
 Subsystem should maintain packagegroup-agl-core-[subsystem].bb which should
-hold sufficient packages to build ``agl-image-minimal``.
+hold sufficient packages to build `agl-image-minimal`.
 
 * packagegroup-agl-image-ivi
 
@@ -103,9 +79,9 @@ hold sufficient packages to build ``agl-image-minimal``.
         packagegroup-agl-ivi-security.bb
         packagegroup-agl-ivi-speech-services.bb
 
-These are for making image ``agl-image-ivi`` which is baseline for the profiles
-of AGL distro. 'Baseline' means Service Layer and Operating System Layer defined
-in AGL Spec v1.0.
+The previous list of Packagegroups are used to create the `agl-image-ivi`
+image, which is a baseline image (i.e. Service Layer and Operating System
+Layer defined in AGL Spec v1.0) for the AGL profiles.
 
 * packagegroup-agl-test.bb
 
@@ -125,10 +101,12 @@ Additional tools used in QA tests (for agl-image*-qa).
         packagegroup-ivi-common-core-speech-services.bb
         packagegroup-ivi-common-test.bb
 
-These are for picking up some packages from upstreams like GENIVI/Tizen/Others.
-The layer of ``meta-ivi-common`` has no image to build, all packagegroups are
-aggregated to ``packagegroup-ivi-common-core' and it is included by images,
-``agl-image-ivi.bb`` and ``agl-demo-platform.bb``.
+The previous Packagegroups pick up some packages from upstream
+locations such as
+[GENIVI Alliance](https://www.genivi.org/) and others.
+The `meta-ivi-common` layer produces no image.
+All the Packagegroups in this layer are aggregated to `packagegroup-ivi-common-core`,
+which is included by the images and the two recipes  `agl-image-ivi.bb` and `agl-demo-platform.bb`.
 
 ## Supported Machines
 
