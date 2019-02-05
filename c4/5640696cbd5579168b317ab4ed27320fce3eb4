@@ -1,0 +1,7 @@
+Code-Review+2: Stéphane Desneux <stephane.desneux@iot.bzh>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 05 Feb 2019 17:49:54 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/19721
+Project: AGL/meta-agl
+Branch: refs/heads/master
