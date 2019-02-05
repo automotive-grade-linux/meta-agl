@@ -1,0 +1,10 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Kazumasa Mitsunari <knimitz@witz-inc.co.jp>
+Code-Review+1: Zheng Wenlong <wenlong_zheng@nexty-ele.com>
+Code-Review+2: Stéphane Desneux <stephane.desneux@iot.bzh>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 05 Feb 2019 17:45:20 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/19793
+Project: AGL/meta-agl
+Branch: refs/heads/master
