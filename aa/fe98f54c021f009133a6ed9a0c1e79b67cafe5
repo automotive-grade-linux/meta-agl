@@ -1,0 +1,8 @@
+Code-Review+1: Thierry Bultel <thierry.bultel@iot.bzh>
+Code-Review+2: José Bollo <jose.bollo@iot.bzh>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Stéphane Desneux <stephane.desneux@iot.bzh>
+Submitted-at: Wed, 06 Feb 2019 10:53:13 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/19937
+Project: AGL/meta-agl
+Branch: refs/heads/master
