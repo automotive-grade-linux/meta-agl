@@ -1,0 +1,10 @@
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+2: Stéphane Desneux <stephane.desneux@iot.bzh>
+Code-Review+2: José Bollo <jose.bollo@iot.bzh>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Mon, 18 Feb 2019 10:39:23 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/19797
+Project: AGL/meta-agl
+Branch: refs/heads/flounder
