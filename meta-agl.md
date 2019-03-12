@@ -11,31 +11,6 @@ You use this layer as the minimal core on which to build AGL profiles.
   as security, which are part of the
   [`meta-agl-extra`](./meta-agl-extra.html) layer.
 
-## Layer Dependencies
-
-**WRITER NOTES:** This entire section will likely be dropped according
-to Tom Rini.  Tom says they have gone to a profile scheme, which Jan-Simon
-is the expert.  I need to find out if there is even any value in this
-information.
-
-* poky
-  - URI: git://git.yoctoproject.org/poky
-  - branch         : jethro
-  - tested revision: 40376446904ae3529be41737fed9a0b650ed167d
-
-* meta-openembedded
-  - URI: git://git.openembedded.org/meta-openembedded
-  - layer          : meta-openembedded
-  - branch         : jethro
-  - tested revision: 8ab04afbffb4bc5184cfe0655049de6f44269990
-
-Specifically out of meta-openembedded these sub-layers are used:
-
-* meta-openembedded/meta-oe
-* meta-openembedded/meta-multimedia
-* meta-openembedded/meta-networking
-* meta-openembedded/meta-python
-
 ## Sub-Layers
 
 The `meta-agl` layer itself contains many sub-layers and files.
