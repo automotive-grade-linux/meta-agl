@@ -1,3 +1,5 @@
+DISTRO_FEATURES_append = " agl-medium-arm-compiler"
+
 # Caution: Hand-merge needed when original recipes are updated
 #
 # Here we only have selected lines from the following (and
