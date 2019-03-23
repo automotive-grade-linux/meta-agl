@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00906d13_17dc89da",
+        "filename": "meta-agl-bsp/conf/include/agl_imx6qsabreauto.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2019-03-23T17:27:06Z",
+      "side": 1,
+      "message": "Please explain why this is required?  It was not in the Eel release when the imx6 platforms were last working.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 51
+      },
+      "revId": "c3ef42ed05f1bfd82b3800d3f57b60b4a545eec4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e70d741_f21d7100",
+        "filename": "meta-agl-bsp/conf/include/agl_imx6qsabreauto.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2019-03-23T17:27:06Z",
+      "side": 1,
+      "message": "Have you test built this?  If so, have you test booted it on imx6 hardware to see if the Vivante driver works?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "c3ef42ed05f1bfd82b3800d3f57b60b4a545eec4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
