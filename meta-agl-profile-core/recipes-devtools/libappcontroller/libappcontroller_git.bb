@@ -5,7 +5,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/Apache-2.0;md5=89aea4e17d99a7cacdbeed46a0096b10"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/libappcontroller;protocol=https;branch=${AGL_BRANCH}"
-SRCREV = "565e5a7fac5db9a35fd0b2cb8e12f1bdf4772821"
+SRCREV = "66bd15bab1f7e7c24be22aabde272755a0e05973"
 
 PV = "${AGLVERSION}"
 S  = "${WORKDIR}/git"
