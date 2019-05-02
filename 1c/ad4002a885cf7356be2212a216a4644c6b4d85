@@ -1,0 +1,8 @@
+Code-Review+1: Frédéric Marec <frederic.marec@iot.bzh>
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Thu, 02 May 2019 11:59:54 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/21227
+Project: AGL/meta-agl
+Branch: refs/heads/guppy
