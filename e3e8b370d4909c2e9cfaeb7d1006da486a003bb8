@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54adc1cc_bacaa97b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 109
+      },
+      "writtenOn": "2019-05-03T06:48:24Z",
+      "side": 1,
+      "message": "I\u0027m 100% sure that can you improve that commit message.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 82
+      },
+      "revId": "e3e8b370d4909c2e9cfaeb7d1006da486a003bb8",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
