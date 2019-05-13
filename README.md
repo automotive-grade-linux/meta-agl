@@ -1,6 +1,4 @@
-# **README.md for the 'meta-agl' layer**
-
-**See README-AGL.md for general information about Automotive Grade Linux.**
+# 'meta-agl' layer
 
 ## meta-agl, the core layer for Automotive Grade Linux Distribution
 
