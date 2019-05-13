@@ -1,4 +1,4 @@
-# **README.md for the 'meta-agl' layer**
+# **'meta-agl' layer**
 
 **See README-AGL.md for general information about Automotive Grade Linux.**
 
