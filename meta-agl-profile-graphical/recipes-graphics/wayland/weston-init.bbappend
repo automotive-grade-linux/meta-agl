@@ -29,6 +29,7 @@ do_install_append() {
         -e 's,ExecStart=.*,ExecStart=${WESTONSTART},g' \
         -e 's,@WESTONTTY@,${WESTONTTY},g' \
         -e 's,@XDG_RUNTIME_DIR@,${DISPLAY_XDG_RUNTIME_DIR},g' \
+	-e '/PAMName=/d' \
         -i ${D}${systemd_system_unitdir}/weston.service
 
     # Add a rule to ensure the 'display' user has permissions to
