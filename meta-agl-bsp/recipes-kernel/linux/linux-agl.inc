@@ -34,6 +34,13 @@ SRC_URI_append = "\
 	    file://i2c-led.cfg \
 	    file://nfc.cfg \
             "
+
+SRC_URI_append_qemuarm = "\
+	file://virtio.cfg \
+	"
+SRC_URI_append_qemuarm64 = "\
+	file://virtio.cfg \
+	"
 KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/can-bus.cfg"
 # Enable support for usb video class for usb camera devices
 KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/uvc.cfg"
