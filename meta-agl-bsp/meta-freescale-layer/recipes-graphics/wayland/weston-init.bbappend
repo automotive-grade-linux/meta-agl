@@ -1,1 +1,1 @@
-WESTONARGS_append_imxgpu3d = " --use-gl"
+WESTONARGS_append_imxgpu3d = " --use-g2d=1"

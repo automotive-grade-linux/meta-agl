@@ -17,4 +17,18 @@ PREFERRED_PROVIDER_u-boot = "u-boot-imx"
 PREFERRED_PROVIDER_virtual/bootloader = "u-boot-imx"
 PREFERRED_PROVIDER_u-boot-mxsboot-native = "u-boot-imx"
 
-#PREFERRED_VERSION_weston_mx6_forcevariable = "2.0.0"
+# wayland-ivi-extension requires weston >= 5.0.0
+PREFERRED_VERSION_weston_mx6 = "5.0.0.imx"
+PREFERRED_VERSION_wayland-protocols_mx6 = "1.16.imx"
+# Setting up weston arguments
+# required by meta-agl-profile-graphical/recipes-graphics/wayland/weston-init/weston.service.add
+WESTONTTY = "7"
+
+# FIXME: 
+# MOST module fails using KERNEL_VERSION=4.9.67-fslc+g953c6e30c970 with errors:
+# error: implicit declaration of function 'from_timer'; did you mean 'mod_timer'? [-Werror=implicit-function-declaration]
+# error: implicit declaration of function 'timer_setup'; did you mean 'ether_setup'? [-Werror=implicit-function-declaration]
+# 
+# we can workaround it by disabling it.
+# MOST_DRIVERS_mx6 = " "
+# MOST_HVAC_mx6 = " "
