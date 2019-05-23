@@ -34,6 +34,24 @@
       "revId": "8e325f95d30f7d382d7bd3b8574c1d00eb110624",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "864d05ad_358db4f4",
+        "filename": "meta-agl-bsp/recipes-kernel/linux/linux-agl.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1313
+      },
+      "writtenOn": "2019-05-23T14:34:49Z",
+      "side": 1,
+      "message": "You can safely enable it globally at the expense of a larger kernel.",
+      "parentUuid": "8eff5046_9d6e9ed5",
+      "revId": "8e325f95d30f7d382d7bd3b8574c1d00eb110624",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
