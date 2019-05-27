@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://waltham-transmitter/COPYING;md5=f21c9af4de068fb53b83f
 DEPENDS += "libdrm virtual/kernel wayland waltham weston gstreamer1.0 gstreamer gstreamer1.0-plugins-base gstreamer1.0-plugins-good"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/p/src/weston-ivi-plugins.git;protocol=https"
-SRCREV = "b84f9487a32e5b94c93d34a984858a93d0cefc57"
+SRCREV = "cd33a17ea5ac787786e5289ec914a96adeaf6346"
 
 S = "${WORKDIR}/git/"
 
