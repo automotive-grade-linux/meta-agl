@@ -1,3 +1,3 @@
 BBLAYERS =+ "\
-  ${METADIR}/meta-renesas-rcar-gen3/meta-rcar-gen3 \
+  ${METADIR}/bsp-reference/meta-renesas-rcar-gen3/meta-rcar-gen3 \
   "
