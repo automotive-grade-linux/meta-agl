@@ -1,1 +1,1 @@
-BBLAYERS =+ "${METADIR}/meta-raspberrypi"
+BBLAYERS =+ "${METADIR}/bsp-reference/meta-raspberrypi"

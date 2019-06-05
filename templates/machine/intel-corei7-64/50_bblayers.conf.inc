@@ -1,1 +1,1 @@
-BBLAYERS =+ "${METADIR}/meta-intel"
+BBLAYERS =+ "${METADIR}/bsp-reference/meta-intel"
