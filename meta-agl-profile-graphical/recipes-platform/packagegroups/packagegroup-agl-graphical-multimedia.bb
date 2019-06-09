@@ -7,7 +7,7 @@ LICENSE = "MIT"
 inherit packagegroup
 
 PACKAGES = "\
-    packagegroup-agl-core-multimedia \
+    packagegroup-agl-graphical-multimedia \
     "
 
 RDEPENDS_${PN} += "\
@@ -22,5 +22,5 @@ RDEPENDS_${PN} += "\
         pulseaudio-module-switch-on-connect \
         pulseaudio-module-loopback \
         ','', d)} \
-    gstreamer1.0-meta-base \
+     gstreamer1.0-meta-base \
     "
