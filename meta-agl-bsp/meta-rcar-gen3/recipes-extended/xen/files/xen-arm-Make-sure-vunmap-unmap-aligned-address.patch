@@ -1,0 +1,33 @@
+From fe0b9b4a613df585555440e5ee857f2fcc49d3bb Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Fangu=C3=A8de?=
+ <j.fanguede@virtualopensystems.com>
+Date: Wed, 17 Jul 2019 17:10:45 +0200
+Subject: [PATCH] xen/arm: Make sure vunmap unmap aligned address
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+'dst_remapped' was not always page aligned, use an aligned address to
+unmap it
+
+Signed-off-by: Jérémy Fanguède <j.fanguede@virtualopensystems.com>
+---
+ xen/arch/arm/cpuerrata.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/xen/arch/arm/cpuerrata.c b/xen/arch/arm/cpuerrata.c
+index 8904939..6f483b2 100644
+--- a/xen/arch/arm/cpuerrata.c
++++ b/xen/arch/arm/cpuerrata.c
+@@ -75,7 +75,7 @@ static bool copy_hyp_vect_bpi(unsigned int slot, const char *hyp_vec_start,
+     clean_dcache_va_range(dst_remapped, VECTOR_TABLE_SIZE);
+     invalidate_icache();
+ 
+-    vunmap(dst_remapped);
++    vunmap((void *)((vaddr_t)dst_remapped & PAGE_MASK));
+ 
+     return true;
+ }
+-- 
+2.7.4
+
