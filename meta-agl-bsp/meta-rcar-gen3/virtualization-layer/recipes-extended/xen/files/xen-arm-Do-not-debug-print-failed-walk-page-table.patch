@@ -1,0 +1,33 @@
+From 6d5bf03fb03c97a0be1549a24f0a52d1b7a6eb16 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?J=C3=A9r=C3=A9my=20Fangu=C3=A8de?=
+ <j.fanguede@virtualopensystems.com>
+Date: Wed, 17 Jul 2019 18:40:45 +0200
+Subject: [PATCH] xen/arm: Do not debug print failed walk page-table
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Temporary workaround to make Xen usable on arm when compiled with
+debug option
+
+Signed-off-by: Jérémy Fanguède <j.fanguede@virtualopensystems.com>
+---
+ xen/arch/arm/p2m.c | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/xen/arch/arm/p2m.c b/xen/arch/arm/p2m.c
+index e28ea1c..711d644 100644
+--- a/xen/arch/arm/p2m.c
++++ b/xen/arch/arm/p2m.c
+@@ -1879,8 +1879,6 @@ struct page_info *get_page_from_gva(struct vcpu *v, vaddr_t va,
+          */
+         if ( !guest_walk_tables(v, va, &ipa, &s1_perms) )
+         {
+-            dprintk(XENLOG_G_DEBUG,
+-                    "%pv: Failed to walk page-table va %#"PRIvaddr"\n", v, va);
+             return NULL;
+         }
+ 
+-- 
+2.7.4
+
