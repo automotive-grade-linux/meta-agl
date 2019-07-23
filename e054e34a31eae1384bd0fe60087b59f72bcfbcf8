@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d84fd4f7_9dfaecdf",
+        "filename": "meta-agl-bsp/meta-rcar-gen3/recipes-kernel/linux/linux-renesas_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2019-07-23T13:32:57Z",
+      "side": 1,
+      "message": "only m3ulcb or m3ulcb AND h3ulcb ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "e054e34a31eae1384bd0fe60087b59f72bcfbcf8",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
