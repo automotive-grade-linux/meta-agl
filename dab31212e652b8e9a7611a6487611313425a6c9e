@@ -63,6 +63,30 @@
       "revId": "dab31212e652b8e9a7611a6487611313425a6c9e",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf73ffb_7cd683c5",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/waltham-transmitter_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1497
+      },
+      "writtenOn": "2019-07-26T02:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7261427_7bc44254",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "dab31212e652b8e9a7611a6487611313425a6c9e",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
