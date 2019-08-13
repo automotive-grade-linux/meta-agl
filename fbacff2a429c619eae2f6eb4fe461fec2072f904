@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a347771b_f8a58536",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/waltham-transmitter_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2019-08-13T15:55:45Z",
+      "side": 1,
+      "message": "why wayland-native ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 56
+      },
+      "revId": "fbacff2a429c619eae2f6eb4fe461fec2072f904",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a088fbf7_1271bef6",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/waltham-transmitter_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2019-08-13T15:55:45Z",
+      "side": 1,
+      "message": "why plugins-bad ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 147,
+        "endLine": 7,
+        "endChar": 171
+      },
+      "revId": "fbacff2a429c619eae2f6eb4fe461fec2072f904",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b0efbe_8d8045ce",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/waltham-transmitter_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2019-08-13T15:55:45Z",
+      "side": 1,
+      "message": "then please name this also transmitter_pipeline for clarity.",
+      "range": {
+        "startLine": 23,
+        "startChar": 68,
+        "endLine": 23,
+        "endChar": 80
+      },
+      "revId": "fbacff2a429c619eae2f6eb4fe461fec2072f904",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d70ea50_ef8c822e",
+        "filename": "meta-agl-profile-graphical/recipes-multimedia/gstreamer1.0-plugins-bad/gstreamer1.0-plugins-bad_1.14.%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2019-08-13T15:55:45Z",
+      "side": 1,
+      "message": "Nack on this for these reasons:\n- This should be in a separate commit with a bug id assigned.\n- m3ulcb-nogfx is no \"MACHINE\" (just used in aglsetup context!)\n- This would make this package machine specific.\n- Why is this necessary on these platforms in the first place ?! -\u003e explain in jira.\n- can be written as \u0027SRC_URI_append_ulcb\u0027",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 130
+      },
+      "revId": "fbacff2a429c619eae2f6eb4fe461fec2072f904",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
