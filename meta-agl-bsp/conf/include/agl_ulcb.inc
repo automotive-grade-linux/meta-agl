@@ -2,6 +2,7 @@ require conf/include/agl_ulcb-nogfx.inc
 
 # Enable AGL virtualization features
 MACHINE_FEATURES_append = " agl-egvirt"
+DISTRO_FEATURES_append = " virtualization"
 
 # for Wayland/Weston weston-laucher
 DISTRO_FEATURES_append = " pam"
