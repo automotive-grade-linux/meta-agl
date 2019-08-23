@@ -22,6 +22,23 @@
       "revId": "b059972486d23ac8604695c96e00a9cc51f330c7",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2303089_d9f2bf71",
+        "filename": "meta-agl-bsp/meta-rcar-gen3/recipes-extended/xen/xen_git.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2019-08-23T20:26:07Z",
+      "side": 1,
+      "message": "As we drive the xen package specific to the machine, we should also set\nPACKAGE_ARCH \u003d \"${MACHINE_ARCH}\"",
+      "revId": "b059972486d23ac8604695c96e00a9cc51f330c7",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
