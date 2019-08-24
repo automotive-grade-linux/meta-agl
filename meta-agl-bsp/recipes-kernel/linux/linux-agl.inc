@@ -33,6 +33,7 @@ SRC_URI_append = "\
 	    file://usbmodem.cfg \
 	    file://i2c-led.cfg \
 	    file://nfc.cfg \
+	    file://netfilter.cfg \
             "
 KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/can-bus.cfg"
 # Enable support for usb video class for usb camera devices
@@ -92,3 +93,5 @@ KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/iiodevice.cfg"
 SRC_URI_append = " file://rtc.cfg"
 KERNEL_CONFIG_FRAGMENTS_append = " ${WORKDIR}/rtc.cfg"
 
+# netfilter options
+KERNEL_CONFIG_FRAGMENTS_append = " file://netfilter.cfg"
