@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a5d42e6_6a9feb2a",
+        "filename": "meta-agl-bsp/recipes-kernel/linux/linux-agl.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2019-08-26T19:07:27Z",
+      "side": 1,
+      "message": "This needs to be ${WORKDIR}/netfilter.cfg",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 55
+      },
+      "revId": "8a6b2d285d8e512e740bc9efc0df7b225c84938e",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
