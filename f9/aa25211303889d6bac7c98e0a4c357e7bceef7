@@ -1,0 +1,9 @@
+Code-Review+2: Scott Murray <scott.murray@konsulko.com>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Stéphane Desneux <stephane.desneux@iot.bzh>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 10 Sep 2019 15:59:59 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/22363
+Project: AGL/meta-agl
+Branch: refs/heads/guppy
