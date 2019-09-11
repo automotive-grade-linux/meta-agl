@@ -6,6 +6,7 @@ Documentation=man:udisks(7)
 Type=dbus
 BusName=org.freedesktop.UDisks
 ExecStart=/usr/libexec/udisks-daemon --no-debug
+SmackProcessLabel=User::App::agl-service-mediascanner
 
 [Install]
 WantedBy=multi-user.target
