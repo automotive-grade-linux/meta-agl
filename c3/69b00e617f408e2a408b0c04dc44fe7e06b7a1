@@ -1,0 +1,10 @@
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Matt Ranostay <matt.ranostay@konsulko.com>
+Code-Review+1: José Bollo <jose.bollo@iot.bzh>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+2: Scott Murray <scott.murray@konsulko.com>
+Submitted-by: Scott Murray <scott.murray@konsulko.com>
+Submitted-at: Wed, 11 Sep 2019 13:17:25 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/22364
+Project: AGL/meta-agl
+Branch: refs/heads/master
