@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "146b73f8_0b1dd71e",
+        "filename": "meta-security/recipes-core/base-files/base-files_%.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 109
+      },
+      "writtenOn": "2019-09-12T16:14:12Z",
+      "side": 1,
+      "message": "can be set in one line",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "8d174b1e5ec3e68d1ce7d62491b7c0c02c6a2e9a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
