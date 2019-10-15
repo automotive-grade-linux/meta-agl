@@ -1,0 +1,11 @@
+Code-Review+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+1: Stéphane Desneux <stephane.desneux@iot.bzh>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Code-Review+2: José Bollo <jose.bollo@iot.bzh>
+Submitted-by: José Bollo <jose.bollo@iot.bzh>
+Submitted-at: Tue, 15 Oct 2019 14:05:20 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/22632
+Project: AGL/meta-agl
+Branch: refs/heads/halibut
