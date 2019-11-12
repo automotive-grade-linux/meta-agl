@@ -22,6 +22,30 @@
       "revId": "5685aa2392220918354a97c6ca9e1c3e6c4b0ee9",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3977036_37862b6b",
+        "filename": "meta-agl-bsp/conf/machine/raspberrypi4.conf",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 153
+      },
+      "writtenOn": "2019-11-12T22:55:26Z",
+      "side": 1,
+      "message": "Yes, you are right. I\u0027ve dropped them. With arch-arm64.inc I was able to build an image for scratch and boot it on rpi4. I\u0027ve just updated my change request. Best regards, Leon",
+      "parentUuid": "bd2bd608_f2b75f68",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "5685aa2392220918354a97c6ca9e1c3e6c4b0ee9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     }
   ]
 }
