@@ -1,12 +1,14 @@
 Common targets are:
   - meta-agl:          (core system)
+    agl-image-boot
+
     agl-image-minimal
     agl-image-minimal-qa
     
     agl-image-ivi
     agl-image-ivi-qa
     agl-image-ivi-crosssdk
-    
+
     agl-image-weston
 
   - meta-agl-demo:     (demo with UI)
