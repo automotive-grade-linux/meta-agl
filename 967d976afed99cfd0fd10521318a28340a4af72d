@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09672ee4_ece99942",
+        "filename": "templates/feature/agl-sota/50_setup.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-02-07T14:07:47Z",
+      "side": 1,
+      "message": "trailing whitespace.",
+      "revId": "967d976afed99cfd0fd10521318a28340a4af72d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e88a60be_084ecace",
+        "filename": "templates/feature/agl-sota/50_setup.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-02-07T14:07:47Z",
+      "side": 1,
+      "message": "trailing whitespace.",
+      "revId": "967d976afed99cfd0fd10521318a28340a4af72d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
