@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed5b3b98_567e9796",
+        "filename": "meta-agl-distro/conf/distro/poky-agl.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-02-14T10:35:31Z",
+      "side": 1,
+      "message": "Nack. cpio does not have SMACK labels.\nThis is the reason we use ext4.gz.\n\nThis needs to be set in the sota feature for now as we cannot change this globally.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 42
+      },
+      "revId": "995c3fa1504fe242dde06676475c7f13297ff0f8",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    }
+  ]
+}
