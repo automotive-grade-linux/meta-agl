@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2441b4c8_0a5d1603",
+        "filename": "meta-agl-bsp/conf/include/agl_salvator-x-nogfx.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1345
+      },
+      "writtenOn": "2020-03-02T04:07:34Z",
+      "side": 1,
+      "message": "Is it a typo? This prefix was removed from Yocto upstream.",
+      "range": {
+        "startLine": 4,
+        "startChar": 49,
+        "endLine": 4,
+        "endChar": 55
+      },
+      "revId": "eb8fb231659bf9b6b1f1f72bcff5bd1cf414eb6f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "69bd4f51_235e7eae",
         "filename": "meta-agl-bsp/conf/include/agl_salvator-x.inc",
         "patchSetId": 1
