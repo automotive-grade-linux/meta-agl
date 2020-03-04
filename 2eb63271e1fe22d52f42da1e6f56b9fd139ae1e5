@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22401036_dfe1d9e0",
+        "filename": "meta-agl-bsp/meta-rcar-gen3/recipes-bsp/bootfiles/files/uEnv-ota-h3-salvator-x.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2020-03-04T16:01:01Z",
+      "side": 1,
+      "message": "Are you sure about this dtb file name? or this should be  r8a7795-salvator-xs.dtb?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 78
+      },
+      "revId": "2eb63271e1fe22d52f42da1e6f56b9fd139ae1e5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f43b497_fcc2171b",
+        "filename": "meta-agl-bsp/meta-rcar-gen3/recipes-bsp/bootfiles/files/uEnv-ota-m3-salvator-x.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 569
+      },
+      "writtenOn": "2020-03-04T16:01:01Z",
+      "side": 1,
+      "message": "Are you sure about this dtb file name? or this should be  r8a7796-salvator-xs.dtb?",
+      "revId": "2eb63271e1fe22d52f42da1e6f56b9fd139ae1e5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
