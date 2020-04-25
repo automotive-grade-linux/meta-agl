@@ -1,0 +1,11 @@
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+1: Stéphane Desneux <stephane.desneux@iot.bzh>
+Code-Review+1: Matt Ranostay <matt.ranostay@konsulko.com>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Sat, 25 Apr 2020 08:42:37 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/24392
+Project: AGL/meta-agl
+Branch: refs/heads/icefish
