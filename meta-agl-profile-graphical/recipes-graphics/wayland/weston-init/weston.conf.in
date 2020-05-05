@@ -12,3 +12,4 @@ ExecStartPre=+/usr/bin/chsmack -a User::App-Shared -t @XDG_RUNTIME_DIR@/share
 PAMName=
 ExecStart=
 ExecStart=@WESTONSTART@
+SmackProcessLabel=System::Weston
