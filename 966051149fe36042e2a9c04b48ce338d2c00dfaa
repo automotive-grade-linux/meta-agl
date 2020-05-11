@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8846ce2a_36b79240",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/weston/smack-weston",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 109
+      },
+      "writtenOn": "2020-05-11T06:28:05Z",
+      "side": 1,
+      "message": "Reading this, I ask me why no \u0027t\u0027? but the two options are valid... only depends on the purpose. On my opinion, with a \u0027t\u0027 is better.",
+      "range": {
+        "startLine": 3,
+        "startChar": 33,
+        "endLine": 3,
+        "endChar": 34
+      },
+      "revId": "966051149fe36042e2a9c04b48ce338d2c00dfaa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
