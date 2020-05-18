@@ -32,4 +32,7 @@ do_install_append_class-target() {
 	mkdir -p ${AFM_CONF_DIR}
 	echo "QT_WAYLAND_SHELL_INTEGRATION=${DEFAULT_WM_SHELL}" > ${QT_SHELL_FILE}
 	echo "QT_WAYLAND_RESIZE_AFTER_SWAP=1" >> ${QT_SHELL_FILE}
+
+	# https://jira.automotivelinux.org/browse/SPEC-3324
+	echo "QML_DISABLE_DISK_CACHE=1" >> ${QT_SHELL_FILE}
 }
