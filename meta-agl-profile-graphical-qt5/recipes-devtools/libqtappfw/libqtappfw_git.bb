@@ -13,8 +13,10 @@ DEPENDS += "qtbase qtdeclarative qtwebsockets"
 inherit cmake_qt5
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/libqtappfw;protocol=https;branch=${AGL_BRANCH}"
-SRCREV  = "3bd1bb068819f29b480812bc7db61a87006103e1"
+SRCREV  = "bc7e5b6e1741d70851acaaaaf68a08d4bbc9743b"
 S       = "${WORKDIR}/git/"
 
 # PV needs to be modified with SRCPV to work AUTOREV correctly
 PV = "0.0+git${SRCPV}"
+
+require libqtappfw_modules.inc
