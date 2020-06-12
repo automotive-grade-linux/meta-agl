@@ -2,7 +2,7 @@
 description: SanCloud BeagleBone Enhanced (BBE)
 authors: SanCloud Ltd <yocto@sancloud.co.uk>
 ---
-	
+ 	
 ### SanCloud BeagleBone Enhanced (BBE)
 
 * [SanCloud website](https://www.sancloud.co.uk/)
