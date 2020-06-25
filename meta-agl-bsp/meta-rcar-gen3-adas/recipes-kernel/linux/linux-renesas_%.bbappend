@@ -1,5 +1,9 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 
+inherit kernel_metadata_blacklist_patch
+
+BLACKLIST_PATCH += "perf/0009-perf-Make-perf-able-to-build-with-latest-libbfd.patch"
+
 SRC_URI_append_ulcb = " \
     file://0001-arm64-dts-renesas-preserve-drm-HDMI-connector-naming.patch \
     file://disable_most.cfg \
