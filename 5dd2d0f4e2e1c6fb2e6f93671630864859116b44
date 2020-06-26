@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3078176_f6e01bf8",
+        "filename": "meta-agl-bsp/meta-rcar-gen3-adas/conf/layer.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 105
+      },
+      "writtenOn": "2020-06-26T09:36:15Z",
+      "side": 1,
+      "message": "This method will probably make things more stable but OTOH, some improvements are not taken into account, for example:\n* bluez5_%.bbappend\n* v4l2-fw_1.0.bb (useful for cameras)\n* libpng (enable neon instructions - not sure if needed, but it\u0027s not stupid)\n...\n\nIMO, this is more dangerous than BBMASKing selectively the few packages which are incompatible.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "5dd2d0f4e2e1c6fb2e6f93671630864859116b44",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
