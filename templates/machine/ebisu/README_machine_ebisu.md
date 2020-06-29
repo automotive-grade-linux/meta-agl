@@ -1,8 +1,12 @@
 ---
 description: machine ebisu
-author: <undefined>
+author: Pierre Marzin <pierre.marzin@iot.bzh>
 ---
 ## Machine 'ebisu'
+
+* [R-Car E3 Starter Kit website](https://www.renesas.com/sg/en/solutions/automotive/soc/r-car-e3.html)
+
+* [elinux Ebisu](https://elinux.org/R-Car/Boards/Ebisu)
 
 ### Prepare the build
 

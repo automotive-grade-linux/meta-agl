@@ -4,6 +4,11 @@ authors: Jan-Simon Möller <jsmoeller@linuxfoundation.org>, Kevin Hilman <khilma
 ---
 	
 ### Machine h3ulcb-nogfx
-	 
-*Description is missing - please complete file meta-agl/templates/machine/m3ulcb-nogfx/README_machine_h3ulcb-nogfx.md*
+
+This is a "h3ulcb" machine without property driver support.
+
+* [R-Car H3 and M3 Starter Kit website](https://www.renesas.com/br/en/solutions/automotive/adas/solution-kits/r-car-starter-kit.html)
+
+* [elinux H3 Starter Kit](https://elinux.org/R-Car/Boards/H3SK)
+
 
