@@ -5,5 +5,8 @@ authors: Jan-Simon Möller <jsmoeller@linuxfoundation.org>, Ronan Le Martret <ro
 	
 ### Machine m3ulcb
 	 
-*Description is missing - please complete file meta-agl/templates/machine/m3ulcb/README_machine_m3ulcb.md*
+* [R-Car H3 and M3 Starter Kit website](https://www.renesas.com/br/en/solutions/automotive/adas/solution-kits/r-car-starter-kit.html)
+
+* [elinux M3 Starter Kit](https://elinux.org/R-Car/Boards/M3SK)
+
 

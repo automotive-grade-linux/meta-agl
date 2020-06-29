@@ -4,6 +4,10 @@ authors: Jan-Simon Möller <jsmoeller@linuxfoundation.org>, Kevin Hilman <khilma
 ---
 	
 ### Machine m3-salvator-nogfx
-	 
-*Description is missing - please complete file meta-agl/templates/machine/m3-salvator-x-nogfx/README_machine_m3-salvator-x-nogfx.md*
+
+This is a "m3-salvator" machine without property driver support.
+
+* [R-Car H3 and M3 Starter Kit website](https://www.renesas.com/br/en/solutions/automotive/adas/solution-kits/r-car-starter-kit.html)
+
+* [elinux H3 Salvator-X](https://elinux.org/R-Car/Boards/Salvator-X)
 
