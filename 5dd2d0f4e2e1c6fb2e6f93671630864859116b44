@@ -22,6 +22,30 @@
       "revId": "5dd2d0f4e2e1c6fb2e6f93671630864859116b44",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "402cae15_82a6fce9",
+        "filename": "meta-agl-bsp/meta-rcar-gen3-adas/conf/layer.conf",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-06-30T17:26:37Z",
+      "side": 1,
+      "message": "I did examine all the \u0027improvements\u0027 mentioned and my notes are in\nhttps://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/24796/3/meta-agl-bsp/meta-rcar-gen3-adas/conf/NOTES\n\ne.g. neon in libpng is already in upstream and so on and so on.\n\nThe outcome is a \u003e80% BBMASK , thus it is\na) easier\nb) cleaner\nc) maintainable\nto just use the limited symlink inclusion.\n\nAs I\u0027ve said multiple times, this layer is a big collection leading to a \u0027one usecase demo image\u0027 but not a *reusable* BSP. *Reusable* means small, all additional stuff can be in kept separate from the BSP.",
+      "parentUuid": "b3078176_f6e01bf8",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "5dd2d0f4e2e1c6fb2e6f93671630864859116b44",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
