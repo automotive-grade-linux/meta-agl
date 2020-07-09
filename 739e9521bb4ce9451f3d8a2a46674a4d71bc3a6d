@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c0482f4_1365a3dd",
+        "filename": "templates/machine/h3-salvator-x/README_machine_h3-salvator-x.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-07-09T12:05:06Z",
+      "side": 1,
+      "message": "salvator-x board with an h3 SoC.",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "739e9521bb4ce9451f3d8a2a46674a4d71bc3a6d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39132140_03134cd4",
+        "filename": "templates/machine/h3ulcb-kf/README_machine_h3ulcb-kf.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-07-09T12:05:06Z",
+      "side": 1,
+      "message": "link Kingfisher ?",
+      "revId": "739e9521bb4ce9451f3d8a2a46674a4d71bc3a6d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0220828f_e1c1f7cb",
+        "filename": "templates/machine/h3ulcb-nogfx/README_machine_h3ulcb-nogfx.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-07-09T12:05:06Z",
+      "side": 1,
+      "message": "proprietary graphics",
+      "range": {
+        "startLine": 8,
+        "startChar": 35,
+        "endLine": 8,
+        "endChar": 43
+      },
+      "revId": "739e9521bb4ce9451f3d8a2a46674a4d71bc3a6d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa65301d_755437f7",
+        "filename": "templates/machine/m3-salvator-x/README_machine_m3-salvator-x.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-07-09T12:05:06Z",
+      "side": 1,
+      "message": "salvator-x board with m3 SoC.",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "739e9521bb4ce9451f3d8a2a46674a4d71bc3a6d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4a33ff_4282e307",
+        "filename": "templates/machine/m3ulcb-kf/README_machine_m3ulcb-kf.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-07-09T12:05:06Z",
+      "side": 1,
+      "message": "link kingfisher ?",
+      "revId": "739e9521bb4ce9451f3d8a2a46674a4d71bc3a6d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21aacb04_93d3a2b0",
+        "filename": "templates/machine/m3ulcb-nogfx/README_machine_m3ulcb-nogfx.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-07-09T12:05:06Z",
+      "side": 1,
+      "message": "proprietary graphics",
+      "range": {
+        "startLine": 8,
+        "startChar": 35,
+        "endLine": 8,
+        "endChar": 43
+      },
+      "revId": "739e9521bb4ce9451f3d8a2a46674a4d71bc3a6d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
