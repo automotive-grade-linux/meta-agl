@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/app-framework-main;protocol=https;branch=${AGL_BRANCH}"
 
-SRCREV = "ac6f7ed88291b81cb70981bd7463b6a3b292fece"
+SRCREV = "ab30588176ba88f42b1d699550b03fbd32e6744e"
 PV = "${AGL_BRANCH}+git${SRCPV}"
 
 S = "${WORKDIR}/git"
@@ -25,6 +25,4 @@ CFLAGS_append_agl-devel = " -DAGL_DEVEL"
 # only install sample keys in agl-devel mode
 # for production you need to deploy real keys
 EXTRA_OECMAKE_append_agl-sign-wgts = " ${@bb.utils.contains('DISTRO_FEATURES', 'agl-devel', '-DINSTALL_SAMPLE_KEYS=ON', '-DINSTALL_SAMPLE_KEYS=OFF', d)}"
-
-
 
