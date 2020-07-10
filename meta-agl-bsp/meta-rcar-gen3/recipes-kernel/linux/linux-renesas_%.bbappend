@@ -16,6 +16,11 @@ SRC_URI_append_ulcb = " \
     ${perfFIX} \
 "
 
+SRC_URI_append_salvator-x = " \
+    file://0004-ADSP-enable-and-add-sound-hardware-abstraction.patch \
+    ${perfFIX} \
+"
+
 # For Xen
 SRC_URI_append = " \
     ${@bb.utils.contains('AGL_XEN_WANTED','1','file://xen-be.cfg','',d)} \
