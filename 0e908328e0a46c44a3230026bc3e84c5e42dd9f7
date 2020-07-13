@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e3de068_6165b359",
+        "filename": "meta-agl-bsp/meta-iot-cloud/recipes-aws/aws-iot-device-sdk-embedded-c/aws-iot-device-sdk-embedded-c.bb",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-07-13T15:03:37Z",
+      "side": 1,
+      "message": "I digged through the doc.\na) this file is not needed for the sdk itself but for the client apps.\nSo Nack as this is a client-wise configuration and should not be part of the library/SDK.\nb) this puts credentials into the rootfilesystem in clear text - not a good idea.\nNack.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "0e908328e0a46c44a3230026bc3e84c5e42dd9f7",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
