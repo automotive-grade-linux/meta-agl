@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eda6db06_010635eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1845
+      },
+      "writtenOn": "2020-07-13T13:04:58Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "2c20a6a0_e8e20e47",
+      "revId": "0a4a5e953877c25c2e0ebf578acd73274e3501ba",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bec306f1_8d2ab997",
         "filename": "meta-agl-bsp/meta-iot-cloud/recipes-aws/aws-iot-device-sdk-embedded-c/aws-iot-device-sdk-embedded-c.bb",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "0a4a5e953877c25c2e0ebf578acd73274e3501ba",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf6b6cb_0194f8d5",
+        "filename": "meta-agl-bsp/meta-iot-cloud/recipes-aws/aws-iot-device-sdk-embedded-c/aws-iot-device-sdk-embedded-c.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1845
+      },
+      "writtenOn": "2020-07-13T13:04:58Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "bec306f1_8d2ab997",
+      "range": {
+        "startLine": 8,
+        "startChar": 59,
+        "endLine": 8,
+        "endChar": 103
+      },
+      "revId": "0a4a5e953877c25c2e0ebf578acd73274e3501ba",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "52894818_d2fe7f61",
+        "filename": "meta-agl-bsp/meta-iot-cloud/recipes-aws/aws-iot-device-sdk-embedded-c/aws-iot-device-sdk-embedded-c.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1845
+      },
+      "writtenOn": "2020-07-13T13:04:58Z",
+      "side": 1,
+      "message": "File copying was removed to do_configure_prepend().\nNote about content: Makefile.aws, aws_iot_config.h and awsiotsdk.pc files are new files, therefore copy is used instead of diff/patch.\nAWS SDK expects, that developer will provide the aws_iot_config.h file with default setting such as certificate and names, buffers size and so on. But in case of library build, setting like cert/server/iot thing names is empty because these settings will be changed in runtime from user\u0027s config.",
+      "parentUuid": "fc3d45ea_e6e107e9",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "0a4a5e953877c25c2e0ebf578acd73274e3501ba",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "528b2184_e0512448",
         "filename": "meta-agl-bsp/meta-iot-cloud/recipes-aws/aws-iot-device-sdk-embedded-c/aws-iot-device-sdk-embedded-c.bb",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "0a4a5e953877c25c2e0ebf578acd73274e3501ba",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91ec840d_b3ec795d",
+        "filename": "meta-agl-bsp/meta-iot-cloud/recipes-aws/aws-iot-device-sdk-embedded-c/aws-iot-device-sdk-embedded-c.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1845
+      },
+      "writtenOn": "2020-07-13T13:04:58Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "528b2184_e0512448",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "0a4a5e953877c25c2e0ebf578acd73274e3501ba",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     },
     {
       "key": {
