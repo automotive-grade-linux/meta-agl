@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=fac6abe0003c4d142ff8fa1f18316df0"
 DEPENDS = "wayland wayland-protocols wayland-native weston"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/agl-compositor.git;protocol=https;branch=${AGL_BRANCH}"
-SRCREV = "0056122343c782902457802bb1ef6bde7c14d3c9"
+SRCREV = "57792d3da260de6205e37003b3f99a988cb79c99"
 
 PV = "0.0.10+git${SRCPV}"
 S = "${WORKDIR}/git"
