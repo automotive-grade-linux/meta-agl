@@ -22,6 +22,7 @@ inherit meson pkgconfig python3native
 
 FILES_${PN} = " \
                ${bindir}/agl-compositor \
+               ${bindir}/agl-screenshooter \
                ${datadir}/${PN}/protocols/agl-shell.xml \
                ${datadir}/${PN}/protocols/agl-shell-desktop.xml \
               "
