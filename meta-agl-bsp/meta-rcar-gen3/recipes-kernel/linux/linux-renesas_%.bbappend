@@ -8,6 +8,7 @@ SRC_URI_append  = " file://namespace_fix.cfg \
 # Add ADSP patch to enable and add sound hardware abstraction
 SRC_URI_append = " \
     file://0004-ADSP-enable-and-add-sound-hardware-abstraction.patch \
+    file://0001-scripts-dtc-Remove-redundant-YYLOC-global-declaratio.patch \
 "
 
 # For Xen
