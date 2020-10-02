@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8db3771_338ff3ab",
+        "filename": "meta-agl-distro/conf/distro/include/riscv64-tune.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2020-10-02T20:16:00Z",
+      "side": 1,
+      "message": "Do we need to comment about armv8.inc ???",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 49
+      },
+      "revId": "944e87f89c615e85451cc2fcaa9cf437c6d9261a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
