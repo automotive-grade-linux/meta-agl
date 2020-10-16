@@ -17,6 +17,9 @@ PV = "0.0.10+git${SRCPV}"
 S = "${WORKDIR}/git"
 
 PACKAGECONFIG[policy-deny-all] = "-Dpolicy-default=deny-all,,"
+PACKAGECONFIG[agl-weston-waltham-remoting] = ",,waltham-transmitter-plugin,waltham-transmitter-plugin"
+PACKAGECONFIG_append += "agl-weston-waltham-remoting"
+
 
 inherit meson pkgconfig python3native
 
