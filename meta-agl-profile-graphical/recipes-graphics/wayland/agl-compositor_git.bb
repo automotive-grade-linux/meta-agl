@@ -9,6 +9,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://COPYING;md5=fac6abe0003c4d142ff8fa1f18316df0"
 
 DEPENDS = "wayland wayland-protocols wayland-native weston"
+DEPENDS_append += "${@bb.utils.contains("DISTRO_FEATURES", "agl-weston-waltham-remoting", "waltham-transmitter-plugin", "", d)}"
 
 SRC_URI = "git://gerrit.automotivelinux.org/gerrit/src/agl-compositor.git;protocol=https;branch=${AGL_BRANCH}"
 SRCREV = "9bb8ea6f6156502bf1639ce349907b391e9b124d"
@@ -26,3 +27,5 @@ FILES_${PN} = " \
                ${datadir}/${PN}/protocols/agl-shell.xml \
                ${datadir}/${PN}/protocols/agl-shell-desktop.xml \
               "
+
+RDEPENDS_${PN} += "${@bb.utils.contains("DISTRO_FEATURES", "agl-weston-waltham-remoting", "waltham-transmitter-plugin", "", d)}"
