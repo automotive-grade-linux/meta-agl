@@ -6,7 +6,7 @@ IMAGE_FEATURES_append = " agl-test-wgt"
 
 # Required dependencies for app and test builds
 TOOLCHAIN_HOST_TASK += " \
-    nativesdk-lua \
+    nativesdk-lua nativesdk-waltham \
     "
 
 # Required dependencies for app and test builds
