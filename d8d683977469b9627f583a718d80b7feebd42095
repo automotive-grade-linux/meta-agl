@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "974d3b3c_800117fe",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/agl-compositor_git.bb",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2020-11-17T13:52:14Z",
+      "side": 1,
+      "message": "As it stands out now, no it won\u0027t really have any effect. \n\nBut even if I adapt the build file (that is, the meson build file) to make aware of it, waltham-transmitter-plugin is actually a recipe which gets turned on here, and will need be built. waltham-transmitter-plugin is a libWeston library and haven\u0027t found any \"valid\" ways of hanging this anywhere.\n\nGoing back to PACkAGECONFIG, if yocto is smart enough to handle it that (my impression is that waltham-transmitter-plugin might be both a recipe name and a literal value), and interpret correctly, I guess that would pretty nice. I need to give it a shot to see.",
+      "parentUuid": "939acc8f_98cf43bb",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 128
+      },
+      "revId": "d8d683977469b9627f583a718d80b7feebd42095",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "577e6869_4c8c31ef",
         "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/agl-compositor_git.bb",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-11-16T20:20:34Z",
       "side": 1,
       "message": "In theory this should autodetect. But yes, it might not for a plugin.\n\nPACKAGECONFIG might be nicer.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 128
+      },
+      "revId": "d8d683977469b9627f583a718d80b7feebd42095",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70258d65_a8e50b85",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/agl-compositor_git.bb",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2020-11-17T13:52:14Z",
+      "side": 1,
+      "message": "This is similar to gstwayland from gstreamer-plugins-bad. Both run-time and build time are needed. Unsure if PACKAGECONFIG would help at all. \n\nDocs says: \n| Additional runtime dependencies (RDEPENDS) that should be added if the feature is enabled.\n\nSo I guess I could try with that as well.",
+      "parentUuid": "577e6869_4c8c31ef",
       "range": {
         "startLine": 31,
         "startChar": 0,
