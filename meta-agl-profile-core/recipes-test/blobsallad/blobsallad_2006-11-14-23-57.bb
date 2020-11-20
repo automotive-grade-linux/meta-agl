@@ -13,6 +13,8 @@ SRC_URI = " \
 SRC_URI[md5sum] = "a2e3342cbf0f3a4a9b110af2663bed36"
 SRC_URI[sha256sum] = "cd6309df1929d3e6b7bce1dbecc751849aeaafe17c01e05fd2567dc4267faaa2"
 
+FETCHCMD_wget = "/usr/bin/env wget -t 2 -T 30 --user-agent='Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.9.2.12) Gecko/20101027 Ubuntu/9.10 (karmic) Firefox/3.6.12'"
+
 DEPENDS = "cairo virtual/libsdl"
 
 INSANE_SKIP_${PN} = "ldflags"
