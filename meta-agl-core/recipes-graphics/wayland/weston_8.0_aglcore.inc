@@ -10,3 +10,6 @@ SRC_URI_append = "\
 PACKAGECONFIG[remoting] = "-Dremoting=true,-Dremoting=false,gstreamer1.0 gstreamer1.0-plugins-base"
 PACKAGECONFIG_append = "${@bb.utils.contains('DISTRO_FEATURES', 'weston-remoting', ' remoting', '', d)}"
 PACKAGECONFIG_append = "${@bb.utils.contains('AGL_FEATURES', 'agl-weston-waltham-remoting', ' remoting', '', d)}"
+# tbd ...
+#PACKAGECONFIG_append += "remoting"
+
