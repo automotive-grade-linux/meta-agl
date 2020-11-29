@@ -1,1 +1,1 @@
-DISTRO_FEATURES_append = " weston-remoting"
+AGL_FEATURES_append = " weston-remoting"
