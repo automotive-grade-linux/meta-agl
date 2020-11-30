@@ -18,3 +18,4 @@ RDEPENDS_${PN} += " \
                   agl-compositor \
                   "
 
+RDEPENDS_${PN} += " ${@bb.utils.contains('AGL_FEATURES', 'weston-waltham-remoting', 'waltham-transmitter-plugin', '', d)}"
