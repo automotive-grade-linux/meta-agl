@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6fd5dc3_9e960077",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/wayland/agl-compositor_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2020-12-01T14:10:02Z",
+      "side": 1,
+      "message": "@JSM, Had a small chat with Scott on the PACKAGECONFIG bit, and this seems a bit easier to digest, rather than adding a PACKAGECONFIG for an option which doesn\u0027t really exist in the compositor. \n\nRDEPENDS is being added in packagegroup (as we need it to run it), in the next patch.",
+      "revId": "294012ce7216d9166956477db5149fb5648f4efc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
