@@ -1,9 +1,1 @@
-RDEPENDS_${PN} += "\
-	smack-system-setup \
-	xmlsec1 \
-	cynagora \
-	security-manager \
-	security-manager-policy \
-	agl-users \
-    "
-
+require ${@bb.utils.contains('DISTRO_FEATURES', 'appfw', '${PN}_appfw.inc', '', d)}
