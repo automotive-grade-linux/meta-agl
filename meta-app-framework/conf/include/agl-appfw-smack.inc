@@ -1,6 +1,6 @@
 # enable security features (smack, cynagora) - required by Application Framework
 OVERRIDES .= ":with-lsm-smack"
-DISTRO_FEATURES_append = " smack xattr"
+DISTRO_FEATURES_append = " smack xattr appfw"
 DISTRO_FEATURES_NATIVE_append = " smack xattr"
 
 # use tar-native to support SMACK extended attributes independently of host config
@@ -17,3 +17,6 @@ PACKAGECONFIG_append_pn-shadow-native = " attr"
 
 # set the home directory for root
 ROOT_HOME = "/home/0"
+
+# include devel wgts in images
+IMAGE_FEATURES_append = " agl-devel-wgt"
