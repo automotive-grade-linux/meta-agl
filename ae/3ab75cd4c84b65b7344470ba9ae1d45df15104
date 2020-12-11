@@ -1,0 +1,10 @@
+Code-Review+1: Tadao Tanikawa <tanikawa.tadao@jp.panasonic.com>
+Code-Review+2: Scott Murray <scott.murray@konsulko.com>
+Verified+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-build+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+ci-image-boot-test+1: Jenkins Job builder account <agl-jobbuilder@automotivelinux.org>
+Submitted-by: Scott Murray <scott.murray@konsulko.com>
+Submitted-at: Fri, 11 Dec 2020 21:52:08 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/25772
+Project: AGL/meta-agl
+Branch: refs/heads/master
