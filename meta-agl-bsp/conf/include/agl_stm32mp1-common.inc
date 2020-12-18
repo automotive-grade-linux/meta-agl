@@ -1,0 +1,6 @@
+DISTRO_FEATURES_append = " agl-medium-arm-compiler"
+
+MACHINE_SOCARCH = "${TUNE_PKGARCH}"
+AGL_DEFAULT_INITRAMFS_FSTYPES := ""
+IMAGE_FSTYPES = ""
+
