@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "eea91e22_df59ed18",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/rba/librba_1.0.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1571
+      },
+      "writtenOn": "2020-12-18T14:26:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8ddbd26_c100579f",
+      "revId": "7961917284de35d36bac21c4bce82e4ab965c158",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2379554b_51ffae33",
         "filename": "meta-agl-profile-graphical/recipes-graphics/rba/librba_1.0.bb",
         "patchSetId": 1
@@ -121,6 +139,24 @@
       "revId": "7961917284de35d36bac21c4bce82e4ab965c158",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28ce4d14_aa198ebe",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/rba/librba_1.0.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1571
+      },
+      "writtenOn": "2020-12-18T14:26:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "de8f6ea7_b8470957",
+      "revId": "7961917284de35d36bac21c4bce82e4ab965c158",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +244,24 @@
       "revId": "7961917284de35d36bac21c4bce82e4ab965c158",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdbd5f2b_0ab65b97",
+        "filename": "meta-agl-profile-graphical/recipes-graphics/rba/librba_1.0.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1571
+      },
+      "writtenOn": "2020-12-18T14:26:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff5f4dd0_a237f494",
+      "revId": "7961917284de35d36bac21c4bce82e4ab965c158",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": false
     },
     {
       "key": {
