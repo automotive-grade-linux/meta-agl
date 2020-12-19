@@ -10,7 +10,8 @@ RPI_USE_U_BOOT = "1"
 # For libomxil
 #LICENSE_FLAGS_WHITELIST = "commercial"
 
-IMAGE_INSTALL_append = " kernel-modules linux-firmware-rpidistro-bcm43430 linux-firmware-rpidistro-bcm43455 create-combined-dtb "
+IMAGE_INSTALL_append = " kernel-modules linux-firmware-rpidistro-bcm43430 linux-firmware-rpidistro-bcm43455"
+do_image_wic[depends] += "create-combined-dtb:do_deploy"
 
 # Psplash causes crash on first boot on RPi
 IMAGE_FEATURES_remove = "splash"
