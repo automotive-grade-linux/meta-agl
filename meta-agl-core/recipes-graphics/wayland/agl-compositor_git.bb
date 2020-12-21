@@ -16,6 +16,8 @@ SRCREV = "bdd8dd718496dc8e4330209c46c196442bcf7d3e"
 PV = "0.0.10+git${SRCPV}"
 S = "${WORKDIR}/git"
 
+PACKAGECONFIG ?= ""
+PACKAGECONFIG[policy-rba] = "-Dpolicy-default=rba,,librba"
 PACKAGECONFIG[policy-deny-all] = "-Dpolicy-default=deny-all,,"
 
 inherit meson pkgconfig python3native
@@ -25,4 +27,11 @@ FILES_${PN} = " \
                ${bindir}/agl-screenshooter \
                ${datadir}/${PN}/protocols/agl-shell.xml \
                ${datadir}/${PN}/protocols/agl-shell-desktop.xml \
+               ${sysconfdir}/rba/RBAModel.json \
               "
+do_install_append() {
+    if [ "${@bb.utils.contains('PACKAGECONFIG', 'policy-rba', 'yes', 'no', d)}" = "yes" ]; then
+    install -d ${D}${sysconfdir}/rba
+    install -m 0755 ${S}/src/RBAModel.json ${D}${sysconfdir}/rba
+    fi
+}
