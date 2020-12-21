@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab81075_29237ae4",
+        "filename": "meta-agl-core/recipes-graphics/wayland/agl-compositor_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2020-12-21T16:12:26Z",
+      "side": 1,
+      "message": "Can this be done install in the compositor build?  If not, and it needs to be done here, then change indentatin to be based on 4-space units, that\u0027s the OE style recommendation.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "fdbf67ce8842206810e285892c80d533630cf246",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
