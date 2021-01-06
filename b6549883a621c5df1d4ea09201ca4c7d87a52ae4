@@ -70,6 +70,24 @@
       "revId": "b6549883a621c5df1d4ea09201ca4c7d87a52ae4",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f2021f_26ce6181",
+        "filename": "meta-agl-core/recipes-graphics/wayland/agl-compositor_git.bb",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2021-01-06T10:43:15Z",
+      "side": 1,
+      "message": "The policy code is actually in RBA as that is the doing the decisions. The compositor provides you with an API which you call into, when making the decision. While they might be related, the model itself, should reside either with RBA or in some kind of distinct package.\n\nIf the policy code is like you said, in the compositor, then there\u0027s no need to use RBA in the first place. \n\nBut going back to the RBAModel.json file itself, the file installation of would not really work as it depends on 25823. If you insist of adding the model in the compositor, you would need to do in this series as well, though IMO, it should probably reside in a different package like the confs ones we have with weston-ini.conf or in RBA itself.",
+      "parentUuid": "ae367f8c_def89530",
+      "revId": "b6549883a621c5df1d4ea09201ca4c7d87a52ae4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
