@@ -1,0 +1,31 @@
+From 2536516aa85d14dcec580d8f3322c90dc10660ca Mon Sep 17 00:00:00 2001
+From: Anusha Gugale <external.agogale@jp.adit-jv.com>
+Date: Thu, 21 Jan 2021 00:45:43 +0530
+Subject: [PATCH] Allow Unregister app
+
+Bug-AGL: SPEC-3738
+
+Signed-off-by: Anusha Gugale <external.agogale@jp.adit-jv.com>
+Change-Id: If982b46bdf9b882242d46b6c87305ec57fb8332e
+---
+ src/rba_adapter.cpp | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/rba_adapter.cpp b/src/rba_adapter.cpp
+index 120d032..91eb79c 100644
+--- a/src/rba_adapter.cpp
++++ b/src/rba_adapter.cpp
+@@ -72,7 +72,9 @@ bool rba_adapter_arbitrate(const char *app_id)
+
+	if (result->getStatusType() == rba::RBAResultStatusType::UNKNOWN_CONTENT_STATE) {
+		weston_log("ERROR: Unknown context app: %s\n", app_id);
+-		return false;
++		result = arb->execute("unknown_app/NORMAL", true);
++		weston_log("!!! WARNING !!! Allowed unknown application to open as distro_features is set to rba-allow-all.\n");
++		weston_log("!!! WARNING !!! rba-allow-all should be disabled for release build.\n");
+	}
+	if (result->getStatusType() == rba::RBAResultStatusType::FAILED ||
+	    result->getStatusType() == rba::RBAResultStatusType::CANCEL_ERROR) {
+--
+2.7.4
+
