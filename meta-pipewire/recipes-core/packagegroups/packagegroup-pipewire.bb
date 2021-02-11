@@ -9,7 +9,11 @@ PACKAGES = "\
     "
 
 RDEPENDS_${PN} += "\
-    pipewire \
-    pipewire-alsa \
-    gstreamer1.0-pipewire \
+    pipewire-0.3 \
+    pipewire-0.3-modules-meta \
+    pipewire-0.3-spa-plugins-meta \
+    pipewire-0.3-alsa \
+    gstreamer1.0-pipewire-0.3 \
+    wireplumber \
+    ${@bb.utils.contains('DISTRO_FEATURES', 'agl-devel', 'pipewire-0.3-tools pipewire-0.3-spa-tools', '', d)} \
 "
