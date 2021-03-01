@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d3e9651f_3619ebae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2021-03-01T12:19:56Z",
+      "side": 1,
+      "message": "Ack, I will add metadata.",
+      "parentUuid": "8950c5c7_34fb2864",
+      "revId": "db0c310cd32201c5fcb8c565772c7a1d907157cb",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a80ca8c5_ee38ba80",
         "filename": "meta-pipewire/dynamic-layers/meta-app-framework/recipes-apis/agl-service-audiomixer/agl-service-audiomixer_git.bb",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1f1e1b21_a5c7b9a5",
+        "filename": "meta-pipewire/dynamic-layers/meta-app-framework/recipes-apis/agl-service-audiomixer/agl-service-audiomixer_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2021-03-01T12:19:56Z",
+      "side": 1,
+      "message": "Yes, Julian is working on that. This change here is WIP",
+      "parentUuid": "a80ca8c5_ee38ba80",
+      "range": {
+        "startLine": 9,
+        "startChar": 98,
+        "endLine": 9,
+        "endChar": 133
+      },
+      "revId": "db0c310cd32201c5fcb8c565772c7a1d907157cb",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "826d0973_946ef517",
         "filename": "meta-pipewire/dynamic-layers/meta-app-framework/recipes-apis/agl-service-audiomixer/agl-service-audiomixer_git.bb",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2021-02-26T16:07:57Z",
       "side": 1,
       "message": "Comment removed by: Jan-Simon Moeller",
+      "range": {
+        "startLine": 16,
+        "startChar": 19,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "db0c310cd32201c5fcb8c565772c7a1d907157cb",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08d1d22f_35194daa",
+        "filename": "meta-pipewire/dynamic-layers/meta-app-framework/recipes-apis/agl-service-audiomixer/agl-service-audiomixer_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2021-03-01T12:19:56Z",
+      "side": 1,
+      "message": "The CI breaks because it also needs adjustments in meta-agl-demo, which I have not submitted. Which is why I marked the change as WIP.\nThere is 1 packagegroup there that needs to depend on packagegroup-pipewire instead of pipewire directly. And bluez-alsa needs to be removed.\n\nIt was Carlos\u0027 decision to change the name to have the 0.3 suffix and I simply copied the recipe. I will discuss this with him. I think the rationale is that you can have both 0.2 and 0.3 installed, and currently mutter in openembedded depends on pipewire 0.2",
+      "parentUuid": "826d0973_946ef517",
       "range": {
         "startLine": 16,
         "startChar": 19,
