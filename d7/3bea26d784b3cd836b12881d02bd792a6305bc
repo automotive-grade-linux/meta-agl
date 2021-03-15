@@ -1,0 +1,8 @@
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+1: Harunobu Kurokawa <harunobu.kurokawa.dn@renesas.com>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Mon, 15 Mar 2021 21:34:45 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/26049
+Project: AGL/meta-agl
+Branch: refs/heads/master
