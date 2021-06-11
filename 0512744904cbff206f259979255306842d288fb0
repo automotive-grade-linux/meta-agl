@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1302139f_b75b566b",
+        "filename": "meta-pipewire/recipes-multimedia/pipewire/pipewire_0.3.30.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2021-06-11T08:54:36Z",
+      "side": 1,
+      "message": "Please note that this change generates warnings during build, which I don\u0027t know how to fix. Any advice is welcome.\n\nTo explain the change:\n  - LGPL-2.1+ is here because the alsa-card-profile codebase is copied from pulseaudio and licensed under these terms. We don\u0027t use this code in AGL, although the code is getting built and ends up in the binaries that we load.\n  - GPL-2.0 is here because there is one header file from jack that is licensed under these terms. This is only used in the pipewire-jack compat layer that we don\u0027t build and don\u0027t distribute.",
+      "revId": "0512744904cbff206f259979255306842d288fb0",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
