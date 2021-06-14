@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fb8b4a9_87ceca33",
+        "filename": "meta-pipewire/recipes-multimedia/pipewire/pipewire_0.3.30.bb",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2021-06-14T09:36:54Z",
+      "side": 1,
+      "message": "Looks good, but the LGPL-2.1+ also needs to apply to the dynamic `pipewire-spa-plugins-alsa` package, which contains the binary code for alsa-card-profile. (this package here is just data files). Can we tag the dynamic pakgages in the same way?",
+      "revId": "e6c6fe1abc43679264c87d8b5f15b08adfeee4f2",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
