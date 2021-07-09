@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ada5a89_87c8d8c2",
+        "filename": "meta-agl-core/recipes-graphics/wayland/agl-compositor-protocols_git.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2021-07-09T09:31:13Z",
+      "side": 1,
+      "message": "I wonder if we should explicitly add something about the pc file here and remove it from the original recipe? (I mean, from agl-compositor). \n\nOr we leave it as is? It does seem that we should bundle the pc file with the -protocols, otherwise this de-coupling could be problematic. RDEPENDS on agl-compositor might also be needed, such that pulling agl-compositor-protocols would pull agl-compositor which in turns installs the pc file for it. \n\nAlternatively, I\u0027ve been looking at distros and it seems that the -dev package seem to bundle the protocol extensions. \n\nWould it work to do something like DEPENDS +\u003d \"agl-compositor-dev\" instead of DEPENDS +\u003d \"agl-compositor-protocols\"? I\u0027d be happy if there\u0027s a way to do that instead.\n\n@Scott, @Jan-Simon what do you think?",
+      "revId": "c6b5473757ea743427391d9c82051f2b15addb6a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
