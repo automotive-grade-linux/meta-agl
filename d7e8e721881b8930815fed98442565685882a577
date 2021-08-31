@@ -231,6 +231,24 @@
       "revId": "d7e8e721881b8930815fed98442565685882a577",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c66739ae_a9ca179d",
+        "filename": "meta-agl-core/recipes-graphics/wayland/weston-ini-conf/transmitter-output.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2021-08-31T15:53:22Z",
+      "side": 1,
+      "message": "\u003e WARNING: \n\u003e gsth264parse.c:1349:gst_h264_parse_handle_frame:\u003ch264parse0\u003e broken/invalid nal Type: 1 Slice, Size: 9443 will be dropped​\n\nThis warning shows there\u0027s something wrong with processing the frames by h264parse. I don\u0027t know why. To be able to understand more, I would need to read the full gstreamer logs. \n\nNote that sometimes, the error is not clearly visible in an error or warning message. It may simply be that some code is not operating as expected, so you need to dig deeper into the code, following the (debug level) log messages, and understand why.\n\nClearly, the problem is not the resolution (as I previously suggested), although you did use a different resolution this time (1080x1488 instead of 1080x1920). Also, this time you did not use RTP packetizing, but instead you sent h264 data directly. Not sure if this will work like that. h264parse may not be properly configured this way. Are you able to stream h264 data outside the context of weston with a similar pipeline that uses videotestsrc?\n\nTo be honest, I am lost with this change. I don\u0027t know what you are trying to achieve and why you are suggesting this change. It would help to have a clear description of why the change is needed in the commit message. And in any case, I will agree with Marius that since this is a platform-specific change, it should be in a platform-specific layer.",
+      "parentUuid": "2184d41a_f6c35e7a",
+      "revId": "d7e8e721881b8930815fed98442565685882a577",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
