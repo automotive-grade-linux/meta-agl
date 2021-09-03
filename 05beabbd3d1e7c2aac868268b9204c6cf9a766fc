@@ -88,6 +88,24 @@
       "revId": "05beabbd3d1e7c2aac868268b9204c6cf9a766fc",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9200f806_d23616ca",
+        "filename": "meta-agl-core/recipes-graphics/wayland/weston-ini-conf/transmitter-output.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1571
+      },
+      "writtenOn": "2021-09-03T14:29:29Z",
+      "side": 1,
+      "message": "\u003e It is also OK to apply the patch only for x86 qemu and rcar.\n\nSorry,please ignore this comment. We should not discuss about qemu at this point.\n\nIs there any reason why it is better to keep the current resolution (640x720@30) than the resolution (1080x1488) that matches the HMI of the current IVI demo?\nThe resolution (1080x1488) should be applied not only for rcar HW codec but also jpeg SW codec to match HMI. Why should this change be applied only for rcar?",
+      "parentUuid": "2ee4f95f_cf27f135",
+      "revId": "05beabbd3d1e7c2aac868268b9204c6cf9a766fc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
