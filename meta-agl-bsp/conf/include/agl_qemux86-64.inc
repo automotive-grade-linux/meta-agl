@@ -22,7 +22,7 @@ DISTRO_FEATURES:append = " sota"
 
 # Add firmware required by Up^2 board and default Intel mPCIe wifi card
 # sold by upshop.org
-MACHINE_EXTRA_RRECOMMENDS:append = " \
+MACHINE_EXTRA_INSTALL:append = " \
     linux-firmware-i915 \
     linux-firmware-rtl8168 \
     linux-firmware-ibt-hw-37-8 \

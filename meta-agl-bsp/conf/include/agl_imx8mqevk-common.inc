@@ -8,6 +8,6 @@ IMX_DEFAULT_KERNEL:imx8mqevk = "linux-fslc-imx"
 MACHINE_FEATURES:append = " bcm4356"
 
 # Add helper to drive setting up HCI UART device
-MACHINE_EXTRA_RRECOMMENDS:append = " hci-uart-helper"
+MACHINE_EXTRA_INSTALL:append = " hci-uart-helper"
 
 AGL_DEFAULT_INITRAMFS_FSTYPES := ""
