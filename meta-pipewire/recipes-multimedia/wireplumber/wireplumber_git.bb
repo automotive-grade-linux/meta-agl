@@ -14,7 +14,7 @@ DEPENDS = "glib-2.0 glib-2.0-native pipewire lua"
 SRC_URI = "\
     git://gitlab.freedesktop.org/pipewire/wireplumber.git;protocol=https;branch=master \
 "
-SRCREV = "4af7e2bd68c4862bb707b62edf7557df56dad10f"
+SRCREV = "3946457a7942a179c0f61c60de8cb8fc643391dd"
 
 PV = "0.4.0"
 S  = "${WORKDIR}/git"
