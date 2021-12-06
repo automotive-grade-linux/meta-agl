@@ -1,30 +1,28 @@
 # AGL Profiles
 
 The AGL Profiles cover the different use-cases that the AGL platform serves.\
-This ranges from minimal systems without display, telematic systems, HUD, IVI, ADAS and more.\
+This ranges from minimal systems, telematic systems, and more.\
 Common to all of them is the use of the AGL APIs (agl-service-*).
 
 All systems have the 'core' profile in common.\
 This small set of libraries and binaries is the essential set including the AGL APIs that every AGL system needs.\
+And the small set also contains a basic graphical system with wayland/weston.\
 All other profiles reuse the 'core' profile.
 
 The other profiles and their dependencies are currently:
 
-* agl-profile-core
-  * agl-profile-telematics
-  * agl-profile-hud
-  * agl-profile-graphical
-  * agl-profile-graphical-html5
-  * agl-profile-graphical-qt5
-  * agl-demo-platform
+* meta-agl-core
+  * meta-agl-telematics-demo
+  * meta-agl-demo
 
-## agl-profile-core
+## meta-agl-core
 
 This profile contains the following images:
 
 * agl-image-boot
   * agl-image-minimal
   * agl-image-minimal-crosssdk
+  * agl-image-weston
 
 ### agl-image-boot
 
@@ -39,45 +37,39 @@ This is the smallest image that includes all (non-graphical) AGL APIs.
 
 This is the SDK for systems without display including the AGL APIs.
 
-## agl-profile-telematics
-
-N.N.
-
-## agl-profile-hud
-
-N.N.
-
-## agl-profile-graphical
-
-This profile contains a basic graphical system with wayland/weston.\
-It is used as a base for the more targeted profiles:
-
-* agl-profile-graphical-html5
-* agl-profile-graphical-qt5
-
-Part of this layer are the following images:
-
-* agl-image-weston
-
 ### agl-image-weston
 
 Pure wayland + weston image but with all AGL service APIs.
 
-## agl-profile-graphical-html5
+## meta-agl-telematics-demo
 
-This profile contains all components to build a html5 / web-based system and should be used as a base layer for further projects.\
-All AGL APIs are included.
+N.N.
 
-## agl-profile-graphical-qt5
+## meta-agl-demo
 
-This profile is used as base for all projects that build on qt5 like the agl-demo-platform.\
+This profile provides a reference or demo platform and applications for the AGL Distribution.\
+The reference UI is part of the `meta-agl-demo` layer.
+
 Part of this layer are the ffollowing images:
 
+* agl-image-ivi
+* agl-image-graphical-html5
 * agl-image-graphical-qt5
 * agl-image-graphical-qt5-crosssdk\
   (THIS IS THE SDK TARGET WE AIM TO USE FOR AGL-DEMO-PLATFORM IN THE END)
+* agl-demo-platform
+* agl-demo-platform-crosssdk
+* agl-demo-platform-html5
 
 All AGL APIs are included.
+
+### agl-image-ivi
+
+Basic image for baseline of AGL Distribution for IVI profile.
+
+### agl-image-graphical-html5
+
+An image containing all packages required to run web applications
 
 ### agl-image-graphical-qt5
 
@@ -87,60 +79,75 @@ Image with wayland/weston and the qt5 packages installed.
 
 SDK based on agl-image-graphical-qt5 suitable for development under qt5.
 
-## agl-demo-platform
 
-This layer builds on-top of agl-profile-graphical-qt5 and builds the full AGL demonstrator image.\
-It hosts these images:
-
-* agl-demo-platform
-* agl-demo-platform-crosssdk
-* agl-demo-platform-qa
 
 TLDR:
 
 ```tree
-meta-agl/meta-agl-profile-core/recipes-platform
-|-- images
+        meta-agl/meta-agl-core/recipes-platform
+|-- | images
+|   |-- agl-image-agl-compositor.bb
 |   |-- agl-image-boot.bb
 |   |-- agl-image-boot.inc
-|   |-- agl-image-minimal-crosssdk.bb
-|   |-- agl-image-minimal-qa.bb
+|   |-- agl-image-core-autobuilder.bb
 |   |-- agl-image-minimal.bb
-|   `-- agl-image-minimal.inc
+|   |-- agl-image-minimal-crosssdk.bb
+|   |-- agl-image-minimal-crosssdk.inc
+|   |-- agl-image-minimal.inc
+|   |-- agl-image-weston.bb
+|   |-- agl-image-weston.inc
+|   |-- core-image-weston_aglcore.inc
+|   |-- core-image-weston.bbappend
 `-- packagegroups
     |-- packagegroup-agl-core-boot.bb
     |-- packagegroup-agl-core-connectivity.bb
-    |-- packagegroup-agl-core-multimedia.bb
-    |-- packagegroup-agl-core-navigation.bb
+    |-- packagegroup-agl-core-devel.bb
     |-- packagegroup-agl-core-os-commonlibs.bb
     |-- packagegroup-agl-core-security.bb
-    |-- packagegroup-agl-core-services.bb
+    |-- packagegroup-agl-graphical-multimedia.bb
+    |-- packagegroup-agl-graphical-weston.bb
     |-- packagegroup-agl-image-boot.bb
-    `-- packagegroup-agl-image-minimal.bb
+    |-- packagegroup-agl-image-minimal.bb
+    `-- packagegroup-agl-profile-graphical.bb
 
-    meta-agl/meta-agl-profile-graphical/recipes-platform
-|-- images
-|   |-- agl-image-weston.bb
-|   `-- agl-image-weston.inc
-`-- packagegroups
-    |-- packagegroup-agl-graphical-services.bb
-    `-- packagegroup-agl-image-weston.bb
 
-    meta-agl/meta-agl-profile-graphical-html5/recipes-platform
+        meta-agl-demo/recipes-platform
 |-- images
-|   |-- agl-demo-platform-html5-crosssdk.bb
-|   |-- agl-demo-platform-html5.bb
-|   `-- agl-demo-platform-html5.inc
-`-- packagegroups
-    `-- packagegroup-agl-demo-platform-html5.bb
-
-    meta-agl/meta-agl-profile-graphical-qt5/recipes-platform
-|-- images
+|   |-- agl-demo-platform.bb -> agl-ivi-demo-platform.bb
+|   |-- agl-demo-platform-crosssdk.bb -> agl-ivi-demo-platform-crosssdk.bb
+|   |-- agl-demo-platform-html5.bb -> agl-ivi-demo-platform-html5.bb
+|   |-- agl-image-graphical-html5.bb
 |   |-- agl-image-graphical-qt5-crosssdk.bb
-|   |-- agl-image-graphical-qt5.bb
-|   `-- agl-image-graphical-qt5.inc
+|   |-- agl-image-ivi.bb
+|   |-- agl-image-ivi-crosssdk.bb
+|   |-- agl-ivi-demo-platform.bb
+|   |-- agl-ivi-demo-platform-crosssdk.bb
+|   `-- agl-ivi-demo-platform-html5.bb
 `-- packagegroups
-    |-- packagegroup-agl-demo-qt-examples.bb
+    |-- packagegroup-agl-demo.bb
+    |-- packagegroup-agl-demo-platform.bb
+    |-- packagegroup-agl-demo-platform-html5.bb
+    |-- packagegroup-agl-graphical-weston_agldemo.inc
+    |-- packagegroup-agl-graphical-weston.bbappend
+    |-- packagegroup-agl-image-ivi.bb
+    |-- packagegroup-agl-image-ivi.bbappend
+    |-- packagegroup-agl-ivi-connectivity.bb
+    |-- packagegroup-agl-ivi-graphics.bb
+    |-- packagegroup-agl-ivi-identity.bb
+    |-- packagegroup-agl-ivi-multimedia.bb
+    |-- packagegroup-agl-ivi-navigation.bb
+    |-- packagegroup-agl-ivi-services.bb
+    |-- packagegroup-agl-networking.bb
+    |-- packagegroup-agl-profile-cluster.bb
+    |-- packagegroup-agl-profile-cluster-qt5.bb
+    |-- packagegroup-agl-profile-cluster-qtcompositor.bb
+    |-- packagegroup-agl-profile-graphical-html5.bb
     |-- packagegroup-agl-profile-graphical-qt5.bb
+    |-- packagegroup-agl-profile-telematics.bb
+    |-- packagegroup-agl-source-han-sans-ttf-fonts.bb
+    |-- packagegroup-agl-speech-services.bb
+    |-- packagegroup-agl-telematics-demo-platform.bb
+    |-- packagegroup-agl-ttf-fonts.bb
+    |-- packagegroup-hmi-framework.bb
     `-- packagegroup-qt5-toolchain-target.bbappend
 ```
