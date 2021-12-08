@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d382f442_9cad7f0b",
+        "filename": "meta-app-framework/recipes-config/agl-session/files/agl-session@.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2466
+      },
+      "writtenOn": "2021-12-08T10:49:51Z",
+      "side": 1,
+      "message": "Just making sure the system has tty\u0027s, if tty0 exists then tty7 will likely exist too. I\u0027ll keep to the same tty name as the one used for the session, it\u0027ll be less confusing indeed.",
+      "parentUuid": "e6feac69_fd7fe7d8",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "c414cca9df74c836eea597b29dba85d7bd93220c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8590c837_c5086cbe",
         "filename": "meta-app-framework/recipes-config/agl-session/files/agl-session@.service",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0e9e1e91_49c7ea66",
+        "filename": "meta-app-framework/recipes-config/agl-session/files/agl-session@.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2466
+      },
+      "writtenOn": "2021-12-08T10:49:51Z",
+      "side": 1,
+      "message": "Yes, we want this session to be able to start a compositor. I could just as well split it into `agl-session@.service` and `agl-graphical-session@.service`, (or maybe use fragment files for tty allocation).",
+      "parentUuid": "8590c837_c5086cbe",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 17
+      },
+      "revId": "c414cca9df74c836eea597b29dba85d7bd93220c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5beae4f5_b7bf1374",
         "filename": "meta-app-framework/recipes-config/agl-session/files/agl-session@.service",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2021-12-07T22:50:15Z",
       "side": 1,
       "message": "Hmm, thats static as well. What if there are multiple sessions ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "c414cca9df74c836eea597b29dba85d7bd93220c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a9c253e_f704e043",
+        "filename": "meta-app-framework/recipes-config/agl-session/files/agl-session@.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2466
+      },
+      "writtenOn": "2021-12-08T10:49:51Z",
+      "side": 1,
+      "message": "Another option would be to have `TTYPath\u003d/dev/tty%i` and `UtmpIdentifier\u003dtty%i`, and replace the \"User\" specifier with `User\u003d100%i` (that\u0027s assuming that there\u0027s only one graphical session per user).\n\nThat way, instantiating `agl-session@1.service` (or `agl-graphical-session@1.service` if we go for a separate service for graphical sessions) would create a session for UID 1001 on /dev/tty1.",
+      "parentUuid": "5beae4f5_b7bf1374",
       "range": {
         "startLine": 28,
         "startChar": 0,
