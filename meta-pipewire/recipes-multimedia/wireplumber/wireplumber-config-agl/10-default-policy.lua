@@ -5,6 +5,10 @@ default_policy = {}
 default_policy.endpoints = {
   -- [endpoint name] = { endpoint properties }
 
+  ["endpoint.capture"] = {
+    ["media.class"] = "Audio/Source",
+    ["role"] = "Multimedia",
+  },
   ["endpoint.multimedia"] = {
     ["media.class"] = "Audio/Sink",
     ["role"] = "Multimedia",
@@ -54,7 +58,7 @@ default_policy.policy = {
 
   ["roles"] = {
     ["Multimedia"] = {
-      ["alias"] = { "Movie", "Music", "Game" },
+      ["alias"] = { "Movie", "Music", "Game", "Voice" },
       ["priority"] = 25,
       ["action.default"] = "cork",
     },
