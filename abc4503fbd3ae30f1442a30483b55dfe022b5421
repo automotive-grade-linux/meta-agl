@@ -22,6 +22,30 @@
       "revId": "abc4503fbd3ae30f1442a30483b55dfe022b5421",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc930699_8db3280c",
+        "filename": "meta-app-framework/recipes-graphics/wayland/agl-compositor-init/agl-compositor.service.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2022-01-17T11:39:43Z",
+      "side": 1,
+      "message": "Changed to using agl-compositor.",
+      "parentUuid": "51d532ef_40852f95",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "abc4503fbd3ae30f1442a30483b55dfe022b5421",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
     }
   ]
 }
