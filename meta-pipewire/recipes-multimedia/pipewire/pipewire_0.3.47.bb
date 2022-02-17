@@ -70,12 +70,13 @@ EXTRA_OEMESON += " \
     -Dlibcamera=disabled \
     -Dman=disabled \
     -Dsession-managers=[] \
+    -Dpw-cat=enabled \
 "
 
 PACKAGECONFIG ??= "\
     ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'bluez', '', d)} \
     ${@bb.utils.filter('DISTRO_FEATURES', 'alsa systemd', d)} \
-    gstreamer jack v4l2 \
+    gstreamer jack v4l2 sndfile \
 "
 
 # "jack" and "pipewire-jack" packageconfigs cannot be both enabled,
