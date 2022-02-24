@@ -1,0 +1,13 @@
+diff -uprN a/libweston/compositor.c b/libweston/compositor.c
+--- a/libweston/compositor.c	2022-02-22 06:43:17.837403580 +0000
++++ b/libweston/compositor.c	2022-02-22 06:47:58.217141094 +0000
+@@ -7368,6 +7368,9 @@ weston_compositor_shutdown(struct weston
+ 	weston_binding_list_destroy_all(&ec->debug_binding_list);
+ 
+ 	weston_plane_release(&ec->primary_plane);
++
++	free(ec->repaint_timer);
++	ec->repaint_timer = NULL;
+ }
+ 
+ /** weston_compositor_exit_with_code
