@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d71fc03_737aa4f5",
+        "filename": "meta-pipewire/recipes-multimedia/pipewire/pipewire_0.3.47.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2022-03-09T08:52:20Z",
+      "side": 1,
+      "message": "This is wrong. The default value of \u0027auto\u0027 is good enough to build pw-cat if sndfile is enabled and not build it if sndfile is disabled. Adding this flag here will make the build fail if sndfile is not in PACKAGECONFIG.",
+      "revId": "6c3e3a2cd522d36c14e674500b4844cf8f5deb23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878d1841_cfc5275c",
+        "filename": "meta-pipewire/recipes-multimedia/pipewire/pipewire_0.3.47.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2022-03-09T08:52:20Z",
+      "side": 1,
+      "message": "sndfile is added in the .bbappend file, you don\u0027t need to add it here",
+      "revId": "6c3e3a2cd522d36c14e674500b4844cf8f5deb23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ecf1b9f_7ec951f8",
+        "filename": "meta-pipewire/recipes-multimedia/pipewire/pipewire_0.3.47.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2022-03-09T08:52:20Z",
+      "side": 1,
+      "message": "sndfile was dependent on \u0027agl-devel\u0027 so that pw-cat/pw-play/pw-record are only built on the \"development\" profile. Since we only use them for testing, I think this is more appropriate. If this is to change, let\u0027s do it in a separate commit, not here.",
+      "revId": "6c3e3a2cd522d36c14e674500b4844cf8f5deb23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9b5d39d_fcbe168f",
+        "filename": "meta-pipewire/recipes-multimedia/wireplumber/wireplumber-config-agl_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2022-03-09T08:52:20Z",
+      "side": 1,
+      "message": "RDEPENDS on \"wireplumber\" alone would be enough here, wouldn\u0027t it? Everything in this package is for the \"wireplumber\" daemon. pipewire-tools and libraries are not relevant.",
+      "revId": "6c3e3a2cd522d36c14e674500b4844cf8f5deb23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41859ff5_92bb4736",
+        "filename": "meta-pipewire/recipes-multimedia/wireplumber/wireplumber-policy-config-agl_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2022-03-09T08:52:20Z",
+      "side": 1,
+      "message": "Do we really need all these manual RDEPENDS ?",
+      "revId": "6c3e3a2cd522d36c14e674500b4844cf8f5deb23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "302e2f36_4431d631",
+        "filename": "meta-pipewire/recipes-multimedia/wireplumber/wireplumber/0004-systemd-wireplumber-to-not-depend-on-the-pipewire-de.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1341
+      },
+      "writtenOn": "2022-03-09T08:52:20Z",
+      "side": 1,
+      "message": "This patch shouldn\u0027t be here. It should be in the lxc layer, where it is applied.",
+      "revId": "6c3e3a2cd522d36c14e674500b4844cf8f5deb23",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e",
+      "unresolved": true
+    }
+  ]
+}
