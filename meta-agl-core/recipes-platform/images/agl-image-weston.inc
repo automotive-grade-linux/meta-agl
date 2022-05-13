@@ -7,3 +7,8 @@ SYSTEMD_DEFAULT_TARGET = "graphical.target"
 inherit features_check
 
 REQUIRED_DISTRO_FEATURES = "wayland"
+
+IMAGE_INSTALL:append = "\
+    polkit \
+    "
+
