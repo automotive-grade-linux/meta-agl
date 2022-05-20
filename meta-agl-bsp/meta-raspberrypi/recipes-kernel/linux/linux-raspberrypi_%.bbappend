@@ -16,6 +16,9 @@ AGL_KCONFIG_FRAGMENTS += "raspberrypi-hciuart.cfg"
 # ENABLE NETWORK (built-in)
 AGL_KCONFIG_FRAGMENTS += "raspberrypi_network.cfg"
 
+# Rather than using LZMA compression use GZIP (kmod default)
+AGL_KCONFIG_FRAGMENTS += "raspberrypi_compressed_modules.cfg"
+
 # For Xen
 AGL_KCONFIG_FRAGMENTS += " \
     ${@bb.utils.contains('AGL_XEN_WANTED','1','xen-be.cfg','',d)} \
