@@ -50,6 +50,23 @@
       "message": "recheck",
       "revId": "bfd49761ca9eea4124a6ef941c540a9491f5a046",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09e62c4_65c64ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-06-13T17:23:42Z",
+      "side": 1,
+      "message": "recheck",
+      "revId": "bfd49761ca9eea4124a6ef941c540a9491f5a046",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
