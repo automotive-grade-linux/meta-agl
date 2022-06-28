@@ -1,0 +1,10 @@
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+1: Jose Dapena Paz <jdapena@igalia.com>
+Code-Review+1: Marius Vlad <marius.vlad@collabora.com>
+Verified+1: Jenkins Job builder account
+ci-image-build+1: Jenkins Job builder account
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 28 Jun 2022 21:17:21 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/27683
+Project: AGL/meta-agl
+Branch: refs/heads/master
