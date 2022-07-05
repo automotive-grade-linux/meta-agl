@@ -8,17 +8,19 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=ae6497158920d9524cf208c09cc4c984"
 DEPENDS = " \
     glib-2.0 \
     glib-2.0-native \
+    systemd \
 "
 
-PV      = "1.0+git${SRCPV}"
+PV = "2.0+git${SRCPV}"
 
 SRC_URI = " \
+    git://gerrit.automotivelinux.org/gerrit/src/applaunchd;protocol=https;branch=sandbox/denix/systemd \
     git://gerrit.automotivelinux.org/gerrit/src/applaunchd;protocol=https;branch=${AGL_BRANCH}  \
     file://agl-app@.service \
     file://no-network.conf \
     file://private-tmp.conf \
 "
-SRCREV = "c84836ec5ddaf2d0e91c46713475c35652bb540f"
+SRCREV = "4f9c804a4882bb6049326fa89eb5475fee1cb0c2"
 
 S = "${WORKDIR}/git"
 
