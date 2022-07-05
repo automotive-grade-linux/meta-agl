@@ -4,6 +4,9 @@ SRC_URI += "\
     file://e2fsck.conf \
     file://canbus-can.network \
     ${@bb.utils.contains('VIRTUAL-RUNTIME_net_manager','systemd','file://wired.network','',d)} \
+    file://agl-app@.service \
+    file://no-network.conf \
+    file://private-tmp.conf \
 "
 
 # enable networkd/resolved support
@@ -22,6 +25,14 @@ do_install:append() {
        # Install DHCP configuration for Ethernet adapters
        install -m 644 ${WORKDIR}/wired.network ${D}${sysconfdir}/systemd/network
     fi
+
+    # Install generic template for all agl-app services
+    install -m 644 ${WORKDIR}/agl-app@.service ${D}${sysconfdir}/systemd/system/
+
+    # Install individual sandboxing overrides/drop-ins to be used by apps
+    mkdir -p ${D}${sysconfdir}/systemd/sandboxing/
+    install -m 644 ${WORKDIR}/no-network.conf ${D}${sysconfdir}/systemd/sandboxing/
+    install -m 644 ${WORKDIR}/private-tmp.conf ${D}${sysconfdir}/systemd/sandboxing/
 }
 
 FILES:${PN} += "${sysconfdir}/e2fsck.conf "
