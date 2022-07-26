@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4396271_d361ca9f",
+        "filename": "meta-agl-core/conf/include/agl-selinux.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-07-26T21:02:14Z",
+      "side": 1,
+      "message": "I was envisioning it perhaps being better to not hard-define it here, but given this is pulled in by the user asking for SELinux support, it likely makes sense for it to be \"\u003d\" here and still \"?\u003d\" in agl-image-boot.inc.  I am not a big fan of \"??\u003d\" unless it\u0027s working around a specific issue, and it\u0027s behavior is less obvious and more difficult to explain to users IMO.  I will refresh with the tweak to use \"\u003d\" here.",
+      "parentUuid": "e21c2940_d250d801",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "3440d965dde5d6be70874fbdba5d5e34c17d8367",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daa9224b_fd525d5b",
         "filename": "meta-agl-core/recipes-platform/images/agl-image-boot.inc",
         "patchSetId": 1
