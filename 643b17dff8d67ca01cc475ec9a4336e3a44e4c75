@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e62d26_7c45a285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-07-28T16:21:16Z",
+      "side": 1,
+      "message": "I\u0027ve refreshed with the applaunchd SRCREV bump, the required \u0027/\u0027 for the WAM path, and changing an over-zealous switch to %I in the agl-app template that a rebuild showed broke the weston-terminal unit.",
+      "revId": "643b17dff8d67ca01cc475ec9a4336e3a44e4c75",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}

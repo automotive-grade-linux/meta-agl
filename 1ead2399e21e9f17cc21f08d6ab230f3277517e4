@@ -68,6 +68,24 @@
       "message": "Please add a slash bar to the end of --app-install-dir parameter. Otherwise there is a bug in WAM that prevents application from finding the right toplevel path. It breaks at least HVAC images fetching.\n\nThis is a bug in WAM/Chromium, but to avoid regression we can workaround this way.",
       "revId": "1ead2399e21e9f17cc21f08d6ab230f3277517e4",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aea78c3_da215086",
+        "filename": "meta-app-framework/recipes-core/applaunchd/applaunchd/agl-app-web@.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-07-28T16:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0bbe9a_dd7e422e",
+      "revId": "1ead2399e21e9f17cc21f08d6ab230f3277517e4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
