@@ -16,6 +16,23 @@
       "message": "This change depends on 27833 and will need to be updated with the required SRCREV bump in the applaunchd recipe once that change gets merged.",
       "revId": "1ead2399e21e9f17cc21f08d6ab230f3277517e4",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc68fb1_73ea4fda",
+        "filename": "meta-app-framework/classes/agl-app.bbclass",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2022-07-28T08:20:33Z",
+      "side": 1,
+      "message": "Aren\u0027t the assignments overwriting what\u0027s in other recipes? I\u0027ve seen this pattern before but I guess I forgot. Why not doing it from the start?",
+      "revId": "1ead2399e21e9f17cc21f08d6ab230f3277517e4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
