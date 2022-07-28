@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09566de3_43b7263a",
+        "filename": "meta-app-framework/recipes-core/applaunchd/applaunchd/agl-app-flutter@.service",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2022-07-28T08:20:38Z",
+      "side": 1,
+      "message": "Does this app-id really work?",
+      "revId": "e9df37fbea4af2e8bc141a26e685e9111b0f85d5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
