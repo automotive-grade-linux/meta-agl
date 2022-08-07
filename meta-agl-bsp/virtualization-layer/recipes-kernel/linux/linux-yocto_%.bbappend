@@ -1,8 +1,10 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/linux-yocto:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 SRC_URI:append:virtio-all = " \
-    file://virtio-kmeta;type=kmeta;destsuffix=virtio-kmeta \
-    file://virtio-kmeta/bsp/virtio/virtio-aarch64-${LINUX_KERNEL_TYPE}.scc \
+    git://gerrit.automotivelinux.org/gerrit/src/agl-yocto-kernel-meta.git;protocol=https;type=kmeta;name=agl-meta;destsuffix=agl-kernel-meta;nobranch=1 \
+    file://virtio-aarch64-${LINUX_KERNEL_TYPE}.scc \
 "
+
+SRCREV_agl-meta = "4deb7357eab5962b0553a5ad1f11be5ac35f9da9"
 
 COMPATIBLE_MACHINE:virtio-aarch64 = "virtio-aarch64"
