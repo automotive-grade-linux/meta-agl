@@ -3,6 +3,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/systemd:"
 SRC_URI += "\
     file://e2fsck.conf \
     file://canbus-can.network \
+    file://canbus-virtio.network \
     ${@bb.utils.contains('VIRTUAL-RUNTIME_net_manager','systemd','file://wired.network','',d)} \
 "
 
@@ -22,6 +23,10 @@ do_install:append() {
        # Install DHCP configuration for Ethernet adapters
        install -m 644 ${WORKDIR}/wired.network ${D}${sysconfdir}/systemd/network
     fi
+}
+
+do_install:append:virtio-all() {
+    install -m 0644 ${WORKDIR}/canbus-virtio.network ${D}${nonarch_base_libdir}/systemd/network/60-canbus-can.network
 }
 
 FILES:${PN} += "${sysconfdir}/e2fsck.conf "
