@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64a3f7d_d4f2b0b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2022-12-19T10:28:54Z",
+      "side": 1,
+      "message": "Fyi, this seems to fix the first time boot-up image corruption issue we\u0027re seeing on rcar3 in a virtualized container with virgl enabled. \n\n@Scott, please give it a test on your end to verify that it works. ",
+      "revId": "f04a1bdc8965f45aa26ddb68b9d4c0b1c9423d6d",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
