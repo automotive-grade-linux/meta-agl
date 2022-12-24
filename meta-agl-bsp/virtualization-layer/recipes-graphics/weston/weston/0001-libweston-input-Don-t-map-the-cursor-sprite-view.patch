@@ -1,0 +1,58 @@
+From 3d2d8e3abb1d86fa6dae631a2d732e09d4fe161c Mon Sep 17 00:00:00 2001
+From: Marius Vlad <marius.vlad@collabora.com>
+Date: Fri, 23 Dec 2022 18:04:37 +0200
+Subject: [PATCH] libweston/input: Don't map the cursor sprite view
+
+A hackish way of not mapping the cursor sprite view such that it won't
+get into the view list and thus being not renderer/displayed at all.
+
+This should allow compositors to disable showing/rendering the cursor
+entirely.
+
+This isn't really a suitable option, just a work-around to cope with the
+fact that input devices might be advertised as pointer device when in
+fact they aren't.
+
+Signed-off-by: Marius Vlad <marius.vlad@collabora.com>
+---
+ include/libweston/libweston.h | 2 ++
+ libweston/input.c             | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/include/libweston/libweston.h b/include/libweston/libweston.h
+index d99dc76..966393e 100644
+--- a/include/libweston/libweston.h
++++ b/include/libweston/libweston.h
+@@ -1184,6 +1184,8 @@ struct weston_compositor {
+ 	struct weston_log_scope *timeline;
+ 
+ 	struct content_protection *content_protection;
++
++	bool hide_cursor;
+ };
+ 
+ struct weston_buffer {
+diff --git a/libweston/input.c b/libweston/input.c
+index 6fb4bed..e14086f 100644
+--- a/libweston/input.c
++++ b/libweston/input.c
+@@ -2675,6 +2675,7 @@ pointer_cursor_surface_committed(struct weston_surface *es,
+ 				 int32_t dx, int32_t dy)
+ {
+ 	struct weston_pointer *pointer = es->committed_private;
++	bool hide_cursor = es->compositor->hide_cursor;
+ 	int x, y;
+ 
+ 	if (es->width == 0)
+@@ -2693,7 +2694,7 @@ pointer_cursor_surface_committed(struct weston_surface *es,
+ 	empty_region(&es->pending.input);
+ 	empty_region(&es->input);
+ 
+-	if (!weston_surface_is_mapped(es)) {
++	if (!weston_surface_is_mapped(es) && !hide_cursor) {
+ 		weston_layer_entry_insert(&es->compositor->cursor_layer.view_list,
+ 					  &pointer->sprite->layer_link);
+ 		weston_view_update_transform(pointer->sprite);
+-- 
+2.35.1
+
