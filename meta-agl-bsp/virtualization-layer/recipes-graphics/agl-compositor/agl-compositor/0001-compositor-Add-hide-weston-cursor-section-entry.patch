@@ -1,0 +1,40 @@
+From 3a448c14c4e94fc5bbbf4e41e51b7e7d78874a90 Mon Sep 17 00:00:00 2001
+From: Marius Vlad <marius.vlad@collabora.com>
+Date: Sat, 24 Dec 2022 19:52:04 +0200
+Subject: [PATCH] compositor: Add 'hide-weston-cursor' section entry
+
+This works together with weston patch 'libweston/input: Don't map the
+cursor sprite view' to avoid mapping  the cursor sprite view to hide the
+cursor, but still keep the pointer device.
+
+Signed-off-by: Marius Vlad <marius.vlad@collabora.com>
+Change-Id: I0cdc31becea13c9dca27f8a05f735520f19a4a24
+---
+ src/compositor.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/compositor.c b/src/compositor.c
+index 1f45a71..57e7b62 100644
+--- a/src/compositor.c
++++ b/src/compositor.c
+@@ -1288,6 +1288,7 @@ compositor_init_config(struct weston_compositor *compositor,
+ 	int repaint_msec;
+ 	bool vt_switching;
+ 	bool require_input;
++	bool hide_cursor;
+ 
+ 	/* agl-compositor.ini [keyboard] */
+ 	section = weston_config_get_section(config, "keyboard", NULL, NULL);
+@@ -1320,6 +1321,9 @@ compositor_init_config(struct weston_compositor *compositor,
+ 	weston_config_section_get_bool(section, "require-input", &require_input, true);
+ 	compositor->require_input = require_input;
+ 
++	weston_config_section_get_bool(section, "hide-weston-cursor", &hide_cursor, false);
++	compositor->hide_cursor = hide_cursor;
++
+ 	weston_config_section_get_int(section, "repaint-window", &repaint_msec,
+ 				      compositor->repaint_msec);
+ 	if (repaint_msec < -10 || repaint_msec > 1000) {
+-- 
+2.35.1
+
