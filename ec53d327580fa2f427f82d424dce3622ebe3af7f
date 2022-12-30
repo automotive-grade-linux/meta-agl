@@ -16,6 +16,23 @@
       "message": "A hackish workaround for not mapping the cursor sprite view, while still retaining pointer capabilities. \n\nMy touchscreen seems to be acting up a bit (get this x,y offset), with and without this patch. In the end this seems to the job, it won\u0027t show the cursor, but still have the ability the drive the pointer. Please give this a test on your end to verify that it works. Note that it still requires ini configuration, it won\u0027t be enabled by default. \n\nWith this I plan on renaming \u0027hide-cursor\u0027 in AGL compositor, to `disable-cursor` as that fits better, though with libweston10 we do that by default if there\u0027s no pointer movement. It might be handy at some point. ",
       "revId": "ec53d327580fa2f427f82d424dce3622ebe3af7f",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c5d671_25f2fafd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2022-12-30T07:19:00Z",
+      "side": 1,
+      "message": "I can confirm this does work as expected with virtio-tablet.  Given it is adding a configuration option, if we decide to add it perhaps it\u0027d be better to just add it to agl-compositor directly instead of having it as a patch tied to using meta-virt.",
+      "revId": "ec53d327580fa2f427f82d424dce3622ebe3af7f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
