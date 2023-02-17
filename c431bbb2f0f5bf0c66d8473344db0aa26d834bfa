@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7a69aa0_d29b3c1b",
+        "filename": "meta-agl-core/recipes-graphics/wayland/agl-compositor_git.bb",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-02-17T22:01:56Z",
+      "side": 0,
+      "message": "I think it would be enough to make a separate\n\nFILES:${PN}-grpc-server \u003d \"${libdir}/agl-compositor/agl-shell-grpc-server\"\n\nThat would mean if the PACKAGECONFIG is off that no package would be created (due to empty) and in case it is there it would be packaged as separate package and it can be installed if the user chooses to do so. \n\n\nP.S. likewise we might do with the screenshooter. It is not a strictly essential component.",
+      "parentUuid": "bad35d9b_b587b0fb",
+      "revId": "c431bbb2f0f5bf0c66d8473344db0aa26d834bfa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "158e9d09_765ecc9d",
         "filename": "meta-agl-core/scripts/run-yocto-check-layer.sh",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 0,
       "message": "I guess it could be a separate patch\nthis is a wrapper y-c-l script Jan-Simon uses and it had this unexpected dependency on meta-oe passed that was masking the issue",
       "parentUuid": "158e9d09_765ecc9d",
+      "revId": "c431bbb2f0f5bf0c66d8473344db0aa26d834bfa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a2b85f_dae6d6e8",
+        "filename": "meta-agl-core/scripts/run-yocto-check-layer.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-02-17T22:01:56Z",
+      "side": 0,
+      "message": "I\u0027ll spice this out.",
+      "parentUuid": "0f7197f9_3a20d573",
       "revId": "c431bbb2f0f5bf0c66d8473344db0aa26d834bfa",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
