@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444e0093_83643cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-03-08T13:25:17Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1:\n\u003e \n\u003e CI-cycle started. URL: https://build.automotivelinux.org/job/ci-platform-meta-agl-verify/5121/\n\nThis requires a homescreen srcrev bump update. ",
+      "revId": "0a0911e44d61a43f037df7c67403ae3d3c4348ce",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
