@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f038dff5_9dd16b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-05-10T20:30:58Z",
+      "side": 1,
+      "message": "Wait for the patch to land before we bump the SRCREV. It might rebase automagically.",
+      "revId": "c788da12f02dcc7df8c413ab7b25f18a57ada7b4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
