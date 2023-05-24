@@ -6,30 +6,26 @@ Common targets are:
     * agl-image-minimal-crosssdk    (crosssdk for ^^)
 
     * agl-image-weston              (minimal filesystem with weston)
+    * agl-image-agl-compositor      (minimal filesystem with agl-compositor)
 
 - meta-agl-demo:                    (IVI demo with UI)
-  - with 'agl-demo'
+  - principal demo
+    * agl-ivi-demo-platform         (* default IVI demo target *)
+    * agl-ivi-demo-platform-crosssdk(sdk for ^^)
+    * agl-ivi-demo-platform-html5   (demo platform of agl html5 profile)
+    * agl-ivi-demo-platform-flutter (agl flutter based demo platform image)
+
+  - extra demo
+    * agl-cluster-demo-platform     (agl-demo-platform based cluster demo image)
+    * agl-cluster-demo-platform-crosssdk  (sdk for ^^)
+    * agl-cluster-demo-qtcompositor (agl-demo-platform based cluster demo using own compositor)
+    * agl-telematics-demo-platform  (telematics demo image)
+    * agl-kvm-demo-platform         (agl kvm+qemu demo platform image)
+
+  - base demo image for development
     * agl-image-ivi                 (base for IVI targets)
     * agl-image-ivi-crosssdk        (sdk for ^^)
-
-    * agl-image-graphical-qt5       (weston plus qt5 framework libs)
-    * agl-image-graphical-qt5-crosssdk  (sdk for ^^)
-
     * agl-image-graphical-html5     (weston plus chromium for html5)
 
-    * agl-image-cluster             (minimal image with APIs for cluster)
-    * agl-image-cluster-qt5         (image with QT5 and APIs for cluster)
-
-    * agl-image-telematics          (image with APIs for telematics)
-
-    * agl-demo-platform             (* default IVI demo target *)
-    * agl-demo-platform-crosssdk    (sdk for ^^)
-
-    * agl-cluster-demo-platform     (cluster demo image)
-    * agl-cluster-demo-platform-crosssdk  (sdk for ^^)
-    * agl-cluster-demo-qtcompositor (cluster demo using own compositor)
-
-    * agl-telematics-demo-platform  (telematics demo image)
-    * agl-telematics-demo-platform-crosssdk  (sdk for ^^)
 
 
