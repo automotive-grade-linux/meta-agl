@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741a82cf_11b686ef",
+        "filename": "templates/base/conf-notes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2023-05-24T15:40:18Z",
+      "side": 0,
+      "message": "agl-image-graphical-qt5* is nothing in master.",
+      "revId": "07c3fbfb7716c290bdcf3931f27bea1a36fb6520",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b152337_64715d5b",
+        "filename": "templates/base/conf-notes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2023-05-24T15:40:18Z",
+      "side": 0,
+      "message": "agl-image-cluster is nothing in master.",
+      "revId": "07c3fbfb7716c290bdcf3931f27bea1a36fb6520",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8e4f75_47927643",
+        "filename": "templates/base/conf-notes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2023-05-24T15:40:18Z",
+      "side": 0,
+      "message": "agl-image-telematics is nothing in master.",
+      "revId": "07c3fbfb7716c290bdcf3931f27bea1a36fb6520",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79667cb_ce89b519",
+        "filename": "templates/base/conf-notes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2023-05-24T15:40:18Z",
+      "side": 0,
+      "message": "name changed from agl-demo-platform to agl-ivi-demo-platform",
+      "revId": "07c3fbfb7716c290bdcf3931f27bea1a36fb6520",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81ca64e_2773a7ad",
+        "filename": "templates/base/conf-notes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2023-05-24T15:40:18Z",
+      "side": 0,
+      "message": "agl-telematics-demo-platform-crosssdk is nothing in master.",
+      "revId": "07c3fbfb7716c290bdcf3931f27bea1a36fb6520",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
