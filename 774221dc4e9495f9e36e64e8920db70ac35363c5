@@ -16,6 +16,46 @@
       "message": "Need to discuss in devcall",
       "revId": "774221dc4e9495f9e36e64e8920db70ac35363c5",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa1c29d_9cfff2f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-05-29T11:51:46Z",
+      "side": 1,
+      "message": "In general looks good ... i wonder if we somhow get the features to enable in there ... but that might be too convoluted or too much crammed in. \nInstead of layers we might go by feature ?\n\nIts late ... e.g. after configuration actually, but it does teach ppl. ",
+      "revId": "774221dc4e9495f9e36e64e8920db70ac35363c5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9b5884_933a3e73",
+        "filename": "templates/base/conf-notes.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-05-29T11:51:46Z",
+      "side": 1,
+      "message": "Could imagine this:\n Common targets are:\n - meta-agl layer:                  \u003d default (no extra feature required)\n  - included by default\n    * agl-image-boot                (just enough to boot)\n    * agl-image-minimal             (minimal filesystem with APIs)\n    * agl-image-minimal-crosssdk    (crosssdk for ^^)\n    * agl-image-weston              (minimal filesystem with weston)\n    * agl-image-agl-compositor      (minimal filesystem with agl-compositor)\n - meta-agl-demo:                   \u003d agl-demo feature\n  - principal demo                  (IVI demo with UI)\n    * agl-ivi-demo-platform         (* default IVI demo target *)\n    * agl-ivi-demo-platform-crosssdk(sdk for ^^)\n    * agl-ivi-demo-platform-html5   (demo platform of agl html5 profile)\n    * agl-ivi-demo-platform-flutter (agl flutter based demo platform image)\n  - extra demo\n    * agl-cluster-demo-platform     (agl-demo-platform based cluster demo image)\n    * agl-cluster-demo-platform-crosssdk  (sdk for ^^)\n    * agl-cluster-demo-qtcompositor (agl-demo-platform based cluster demo using own compositor)\n    * agl-telematics-demo-platform  (telematics demo image)\n    * agl-kvm-demo-platform         (agl kvm+qemu demo platform image)\n  - sample images for re-use/development\n    * agl-image-ivi                 (base for IVI targets)\n    * agl-image-ivi-crosssdk        (sdk for ^^)\n    * agl-image-graphical-html5     (weston plus chromium for html5)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "774221dc4e9495f9e36e64e8920db70ac35363c5",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
