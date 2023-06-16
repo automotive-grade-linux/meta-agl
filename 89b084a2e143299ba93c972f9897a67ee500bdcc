@@ -16,6 +16,24 @@
       "message": "+1-ing, but note that ideally there should be a follow up to remove the noe redundant no-activate .ini file creation and packaging altogether once meta-agl-demo has been switched back to just using the appropriate default weston-ini-conf packages.",
       "revId": "89b084a2e143299ba93c972f9897a67ee500bdcc",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045cadc5_54bf845e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-06-16T08:59:47Z",
+      "side": 1,
+      "message": "Right, I do have prepared on update but it conflicts with one. Once this gets in I\u0027ll post those, or should I should just include them?",
+      "parentUuid": "20d63dbc_202e3f4c",
+      "revId": "89b084a2e143299ba93c972f9897a67ee500bdcc",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
