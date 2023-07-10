@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a413a428_6ec0cf48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2023-07-10T13:47:35Z",
+      "side": 1,
+      "message": "Needs 29044. I have built and successfully test booted the 2 changes on AGL reference hardware.",
+      "revId": "b45df53de33f7ab87f2651507cd5e0992e33cb04",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
