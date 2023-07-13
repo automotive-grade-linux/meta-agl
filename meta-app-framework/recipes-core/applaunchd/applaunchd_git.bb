@@ -21,6 +21,7 @@ SRC_URI = " \
     file://applaunchd.service \
     file://agl-app@.service \
     file://agl-app-web@.service \
+    file://agl-app-web-cef@.service \
     file://agl-app-flutter@.service \
     file://no-network.conf \
     file://private-tmp.conf \
@@ -47,7 +48,13 @@ do_install:append() {
     install -d ${D}${systemd_system_unitdir}
     install -m 644 ${WORKDIR}/applaunchd.service ${D}${systemd_system_unitdir}/
     install -m 644 ${WORKDIR}/agl-app@.service ${D}${systemd_system_unitdir}/
-    install -m 644 ${WORKDIR}/agl-app-web@.service ${D}${systemd_system_unitdir}/
+
+    if ${@bb.utils.contains('AGL_FEATURES', 'agl-cef', 'true', 'false', d)}; then
+        install -m 644 ${WORKDIR}/agl-app-web-cef@.service ${D}${systemd_system_unitdir}/agl-app-web@.service
+    else
+        install -m 644 ${WORKDIR}/agl-app-web@.service ${D}${systemd_system_unitdir}/
+    fi
+
     install -m 644 ${WORKDIR}/agl-app-flutter@.service ${D}${systemd_system_unitdir}/
 
     # Install individual sandboxing overrides/drop-ins to be used by apps
