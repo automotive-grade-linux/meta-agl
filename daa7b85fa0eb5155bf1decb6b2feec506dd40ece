@@ -16,6 +16,24 @@
       "message": "I would strongly prefer to maintain having a single agl-app-web@.service.  Would it be possible to use a wrapper shell script (e.g. /usr/bin/wam) and have it select which to run based on a variable set in the (optional) environment file?",
       "revId": "daa7b85fa0eb5155bf1decb6b2feec506dd40ece",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7488c5_4f2bc2d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2349
+      },
+      "writtenOn": "2023-07-17T18:57:49Z",
+      "side": 1,
+      "message": "Would it be acceptable to have a string in the service to be replaced using sed in the install() of this recipe?\nSome recipes do this (like meta-agl-devel/meta-agl-ic-container/recipes-container/lxc, which replaces @LIBEXECDIR@ with the appropriate path. Other recipes do the same). I\u0027m asking because it would be ok for the cef executable to be wrapped in a script because it doesn\u0027t use the env variables from the EnvironmentFile, but regular wam uses it. If I\u0027m not mistaken, environment won\u0027t be passed to the executable if I wrap it in a script.",
+      "parentUuid": "89675f8a_3557a8dd",
+      "revId": "daa7b85fa0eb5155bf1decb6b2feec506dd40ece",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
