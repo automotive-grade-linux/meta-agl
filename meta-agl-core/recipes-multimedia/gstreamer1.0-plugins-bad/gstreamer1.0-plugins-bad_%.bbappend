@@ -1,2 +1,2 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
-SRC_URI = "file://0001-Added-appid-and-title-support.patch"
+SRC_URI:append = "file://0001-Added-appid-and-title-support.patch"
