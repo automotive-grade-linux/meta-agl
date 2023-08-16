@@ -50,6 +50,23 @@
       "message": "dunfell 3.1.26 is on uninative 3.7 ... maybe lock it there. Then we have time to check if we go to uninative 4.1 in 3.1.28 with upstream ?",
       "revId": "e89556d0370b53a2ec70b44453e70c0b1a2185b2",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253f9429_11607293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-08-16T21:42:20Z",
+      "side": 1,
+      "message": "Well, we also have https://git.yoctoproject.org/poky/commit/?h\u003ddunfell\u0026id\u003d756bae9bf901474c1bb98d1b5603d22591652e21 . I\u0027d say lock it down to 3.1.26 state until we have all issues worked out.",
+      "revId": "e89556d0370b53a2ec70b44453e70c0b1a2185b2",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
