@@ -18,6 +18,24 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1a3df8_fd11d990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2852
+      },
+      "writtenOn": "2023-09-05T02:13:24Z",
+      "side": 1,
+      "message": "Thanks for your pointing out. I renamed it.",
+      "parentUuid": "57159376_fa167c0d",
+      "revId": "d1a889b9a3af2731eea3893876dcbf431c4dd69a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c3e7ef_97ac31ae",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-31T15:47:25Z",
       "side": 1,
       "message": "filename agl_salvator-nogfx   is missing  .inc",
+      "revId": "d1a889b9a3af2731eea3893876dcbf431c4dd69a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e844d1b0_3410f5a7",
+        "filename": "meta-agl-bsp/conf/include/agl_salvator-nogfx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 2852
+      },
+      "writtenOn": "2023-09-05T02:13:24Z",
+      "side": 1,
+      "message": "Thank you! I renamed it.",
+      "parentUuid": "29c3e7ef_97ac31ae",
       "revId": "d1a889b9a3af2731eea3893876dcbf431c4dd69a",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
