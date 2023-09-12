@@ -1,0 +1,24 @@
+From 033da3c280a69db5885fc8cd87513747d493c203 Mon Sep 17 00:00:00 2001
+From: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Date: Tue, 26 Sep 2023 14:39:59 +0200
+Subject: [PATCH] Add -latomic to fix RiscV64 build of grpc-proxy
+
+This fixes the build for the grpc-proxy executable by adding
+the -latomic to the meson build.
+
+Bug-AGL: SPEC-4909
+Signed-off-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+---
+ grpc-proxy/meson.build | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/grpc-proxy/meson.build b/grpc-proxy/meson.build
+index 3d7171b..eb73bd0 100644
+--- a/grpc-proxy/meson.build
++++ b/grpc-proxy/meson.build
+@@ -43,4 +43,5 @@ executable(
+     dependencies: [ grpc_deps, dep_wayland_client, libweston_dep ],
+     install: true,
+     install_dir: dir_module_agl_compositor,
++    link_args : '-latomic',
+ )
