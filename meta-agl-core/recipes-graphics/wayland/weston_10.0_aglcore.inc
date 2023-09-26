@@ -10,6 +10,7 @@ SRC_URI:append = "file://0001-libweston-Send-name-description-update-wl_output-t
 		  file://0001-simple-touch-Add-maximized-fullscreen-states.patch \
 		  file://0001-backend-drm-make-sure-all-buffers-are-released-when-.patch \
 		  file://0001-libweston-weston-log-Add-a-iterator-helper-for-debug.patch \
+		  file://0001-toy-toolkit-Fix-rotations.patch \
 "
 
 # Split weston-terminal out of the main package to allow installing it
