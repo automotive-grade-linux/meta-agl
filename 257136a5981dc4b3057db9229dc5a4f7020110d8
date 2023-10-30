@@ -16,6 +16,24 @@
       "message": "SRCREV seems incorrect. Is there any chance that you\u0027re referring to a local branch or something?\n\n$ git log --oneline origin/master | head -4\n0d2e33d grpc-proxy/main-grpc: Don\u0027t fall trough assuming we have a wl_display\n994d8a3 grpc-proxy: Don\u0027t attempt to connect if there\u0027s no compositor running\nd8e7209 grpc-proxy: Terminate thread when we\u0027re exiting\nca537df grpc-proxy: Add dynamic scale of floating windows",
       "revId": "257136a5981dc4b3057db9229dc5a4f7020110d8",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bcbfd8d_4c6558f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-10-30T10:18:48Z",
+      "side": 1,
+      "message": "\u003e local branch or something\n\nThanks for the report! Notice this is for pike and not master.",
+      "parentUuid": "fdc9d2db_041f8c18",
+      "revId": "257136a5981dc4b3057db9229dc5a4f7020110d8",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
