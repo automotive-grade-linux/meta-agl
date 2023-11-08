@@ -86,6 +86,59 @@
       "message": "I think CI did its job. We did find that we missed a patch in pike thats only on master. No ?",
       "revId": "14ff498cecab8a25774aded55c5bf48a05d6f6a6",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ff61f7_31606bbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-11-08T18:05:48Z",
+      "side": 1,
+      "message": "Totally, it did catch the problem. \n\nNow that you mention it, could\u0027ve the CI catch this if we did an automatic SRC_REV bump after the point release? \n\nDoes the CI run at all any tests when doing a (point) release, independently of the patch checks we have already? \n\nI\u0027m trying to figure out if by doing a SRC_REV bump before tagging all the trees might have been able to catch this. \n\nShould this be like the norm, do a SRC_REV bump for all projects, rather then letting the maintainer do that, just before tagging? I mean after all, we already acked those changes when they got merged in the tree.\n\nBump SRC_REV to all trees, do a CI run, then cut/tag the tree and do a release with that?",
+      "parentUuid": "78fbdedd_26eea5bc",
+      "revId": "14ff498cecab8a25774aded55c5bf48a05d6f6a6",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96944977_217239a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-11-08T18:05:48Z",
+      "side": 1,
+      "message": "I\u0027m adding the patches now and testing it one more, it will a bit and I\u0027ll update this.",
+      "revId": "14ff498cecab8a25774aded55c5bf48a05d6f6a6",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c3a93b_f4eb2dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-11-08T18:05:48Z",
+      "side": 1,
+      "message": "For sure not that not normal, but in the same time, using SRC_REV is not either.\n\nThe problem is not the deed itself, I\u0027d happily do it, but the fact that I forget to do it, which might have been prevented.",
+      "parentUuid": "c4c74f38_77333b26",
+      "revId": "14ff498cecab8a25774aded55c5bf48a05d6f6a6",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
