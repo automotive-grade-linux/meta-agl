@@ -53,6 +53,24 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "675bcbeb_5a5642ec",
+        "filename": "meta-agl-core/recipes-multimedia/gstreamer1.0-plugins-bad/gstreamer1.0-plugins-bad_aglcore.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-11-09T17:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b4cf569_c9f11e22",
+      "revId": "f13b93528fa3c7f90917e4e1ad3370b0024c897a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf5feec8_6fb76360",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Thanks, it did test build for other platforms so there\u0027s likely trailing whitespace in the SRC_URI, but that cannot be relied upon.",
       "parentUuid": "bf5feec8_6fb76360",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "f13b93528fa3c7f90917e4e1ad3370b0024c897a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14eada7b_2e357b44",
+        "filename": "meta-agl-core/recipes-multimedia/gstreamer1.0-plugins-bad/gstreamer1.0-plugins-bad_aglcore.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2023-11-09T17:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d45ef000_3257d371",
       "range": {
         "startLine": 9,
         "startChar": 0,
