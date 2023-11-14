@@ -16,6 +16,24 @@
       "message": "Note this is based on https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/29404 that should be merge first.",
       "revId": "51ddd922a15c2257b8084d17f935a7525196dd90",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1226e193_57ecd525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2023-11-14T13:25:31Z",
+      "side": 1,
+      "message": "Actually, I believe https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl-demo/+/29404 would be better to be merge before this one.",
+      "parentUuid": "d8cfd9db_94c0a22e",
+      "revId": "51ddd922a15c2257b8084d17f935a7525196dd90",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
