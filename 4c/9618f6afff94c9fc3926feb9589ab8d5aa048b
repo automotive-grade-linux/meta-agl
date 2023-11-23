@@ -1,0 +1,10 @@
+ci-image-boot-test+1: Jenkins Job builder account
+Verified+1: Jenkins Job builder account
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+1: Georgios Kiagiadakis <george.kiagiadakis@collabora.com>
+ci-image-build+1: Jenkins Job builder account
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Thu, 23 Nov 2023 14:59:27 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/29465
+Project: AGL/meta-agl
+Branch: refs/heads/master
