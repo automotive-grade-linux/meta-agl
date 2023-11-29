@@ -123,6 +123,24 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddc6c2b_65ab851b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2405
+      },
+      "writtenOn": "2023-11-29T08:41:44Z",
+      "side": 1,
+      "message": "Thank you for re-opening this one. Honestly I\u0027ve forgat it completely.\nSo I\u0027ve just tested this on master quickly and llvmpipe looks working fine as same as before, for both reducing memory usage and having rendering faster.\nPlease note that there is already another workaround pushed so that we have to revert it (58c40e9e 2023-05-05 meta-agl-bsp: Use pixman renderer on qemuarm/qemuarm64).",
+      "parentUuid": "bddb9f10_c5c1f413",
+      "revId": "d4c278f22650a5f76a439a459bc32a8218296d94",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d74c7185_575eec52",
