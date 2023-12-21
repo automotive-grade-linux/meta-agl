@@ -30,7 +30,10 @@ do_install:append() {
     # config of the main (host) instance
     install -d ${config_dir}/host.lua.d/
     ln -s ../00-functions.lua ${config_dir}/host.lua.d/00-functions.lua
-    install -m 0644 ${WORKDIR}/host.lua.d/*.lua ${config_dir}/host.lua.d/
+    install -m 0644 ${WORKDIR}/host.lua.d/30-alsa-monitor.lua ${config_dir}/host.lua.d/
+    install -m 0644 ${WORKDIR}/host.lua.d/${@bb.utils.contains('DISTRO_FEATURES', 'agl-devel', '30-v4l2-monitor-devel.lua', '30-v4l2-monitor.lua', d)} ${config_dir}/host.lua.d/
+    install -m 0644 ${WORKDIR}/host.lua.d/40-device-defaults.lua ${config_dir}/host.lua.d/
+    install -m 0644 ${WORKDIR}/host.lua.d/90-enable-all.lua ${config_dir}/host.lua.d/
     install -m 0644 ${WORKDIR}/wireplumber.conf ${config_dir}
 
     # config of the bluetooth instance
