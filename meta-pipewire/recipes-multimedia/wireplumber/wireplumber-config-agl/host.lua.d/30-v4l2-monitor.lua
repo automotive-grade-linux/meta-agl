@@ -38,6 +38,17 @@ v4l2_monitor.rules = {
       --["node.pause-on-idle"] = false,
     },
   },
+  {
+  matches = {
+    {
+      { "node.name", "matches", "v4l2_input*usb*" },
+    },
+  },
+  apply_properties = {
+    ["priority.driver"]        = 1300,
+    ["priority.session"]       = 1300,
+  },
+  },
 }
 
 function v4l2_monitor.enable()
