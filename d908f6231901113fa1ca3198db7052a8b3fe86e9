@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49232d0_90e3c806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2024-01-04T11:29:08Z",
+      "side": 1,
+      "message": "The latest update in this change is that this selectively installs the rule only if the agl-devel distro feature is on. \n\nTo make this easier, rather than copying pasteing files, I\u0027ve decided to just a single file that adds those rules and install that file if agl-devel is set. The -devel file is literally the original one with the added bits.",
+      "revId": "d908f6231901113fa1ca3198db7052a8b3fe86e9",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
