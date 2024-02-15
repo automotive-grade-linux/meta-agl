@@ -1,0 +1,9 @@
+ci-image-build+1: Jenkins Job builder account
+Verified+1: Jenkins Job builder account
+ci-image-boot-test+1: Jenkins Job builder account
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Thu, 15 Feb 2024 20:20:13 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/29625
+Project: AGL/meta-agl
+Branch: refs/heads/quillback
