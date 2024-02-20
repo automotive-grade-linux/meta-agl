@@ -16,7 +16,7 @@ alsa_monitor.rules = {
       },
     },
     apply_properties = {
-      ["api.alsa.use-acp"] = false,
+      ["api.alsa.use-acp"] = true,
     },
   },
 
