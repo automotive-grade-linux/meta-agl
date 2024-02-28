@@ -19,6 +19,7 @@ SRC_URI = " \
 	file://virtual-180.cfg \
 	file://virtual-270.cfg \
 	file://grpc-proxy.cfg \
+	file://rdp-standalone.cfg \
 "
 
 S = "${WORKDIR}"
@@ -31,7 +32,7 @@ WESTON_DISPLAYS ?= "hdmi-a-1-90"
 # Configuration fragments to use in weston.ini.*
 # Note that some may be replaced/removed when building the landscape
 # configuration.
-WESTON_FRAGMENTS = "core shell grpc-proxy ${WESTON_DISPLAYS}"
+WESTON_FRAGMENTS ?= "core shell grpc-proxy ${WESTON_DISPLAYS}"
 
 # On-target weston.ini directory
 weston_ini_dir = "${sysconfdir}/xdg/weston"
