@@ -10,3 +10,5 @@ WESTON_DISPLAYS:append = "${@bb.utils.contains("DISTRO_FEATURES", "weston-remoti
 WESTON_DISPLAYS:append:qemuall = " virtual-90"
 WESTON_DISPLAYS:append:intel-corei7-64 = " virtual-90"
 WESTON_DISPLAYS:append:virtio-aarch64 = " virtual-90"
+WESTON_DISPLAYS:agl-rdp = " "
+WESTON_FRAGMENTS:agl-rdp = " rdp-standalone "
