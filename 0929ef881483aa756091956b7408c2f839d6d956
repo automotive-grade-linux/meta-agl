@@ -51,6 +51,24 @@
       "parentUuid": "0391026a_0b7326eb",
       "revId": "0929ef881483aa756091956b7408c2f839d6d956",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c55be5_3e29d0c9",
+        "filename": "meta-pipewire/recipes-multimedia/wireplumber/wireplumber-config-agl/host.lua.d/30-alsa-monitor.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 2519
+      },
+      "writtenOn": "2024-04-09T00:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0391026a_0b7326eb",
+      "revId": "0929ef881483aa756091956b7408c2f839d6d956",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
