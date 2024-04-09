@@ -1,0 +1,46 @@
+From 38322e0a73236966c9d6d6b6cac4c0aa0f1c03f7 Mon Sep 17 00:00:00 2001
+From: Marius Vlad <marius.vlad@collabora.com>
+Date: Tue, 9 Apr 2024 16:42:55 +0300
+Subject: [PATCH] libweston: Reorder paint node destruction before view
+ destruction
+
+This prevents a potential crash where users of
+weston_layer_entry_insert/layer_entry_remove() would see when moving
+views into a NULL layer (effectively unmapping the surface/view).
+
+Users that have migrated to the weston_view_move_to_layer() are immune
+to this issue because that takes care paint node destruction.
+
+Alternatively another fix would have been to add the paint node
+destruction into weston_layer_entry_remove().
+
+Signed-off-by: Marius Vlad <marius.vlad@collabora.com>
+---
+ libweston/compositor.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/libweston/compositor.c b/libweston/compositor.c
+index 2cec8bc..f79fe56 100644
+--- a/libweston/compositor.c
++++ b/libweston/compositor.c
+@@ -2506,14 +2506,14 @@ weston_surface_unref(struct weston_surface *surface)
+ 	if (surface->dmabuf_feedback)
+ 		weston_dmabuf_feedback_destroy(surface->dmabuf_feedback);
+ 
+-	wl_list_for_each_safe(ev, nv, &surface->views, surface_link)
+-		weston_view_destroy(ev);
+-
+ 	wl_list_for_each_safe(pnode, pntmp,
+ 			      &surface->paint_node_list, surface_link) {
+ 		weston_paint_node_destroy(pnode);
+ 	}
+ 
++	wl_list_for_each_safe(ev, nv, &surface->views, surface_link)
++		weston_view_destroy(ev);
++
+ 	weston_surface_state_fini(&surface->pending);
+ 
+ 	weston_buffer_reference(&surface->buffer_ref, NULL,
+-- 
+2.43.0
+
