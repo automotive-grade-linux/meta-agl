@@ -18,6 +18,24 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "290dbfcf_cca16633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2024-05-07T13:27:18Z",
+      "side": 1,
+      "message": "Ack on the inline comments. \n\nBut the feature is not aws/ec2 specific ... it would actually work on any board. \nThe main use case would be ec2 atm , yes. But nothing is stopping it from working with any local board as well. Thus I\u0027d like to keep is as generic agl-rdp.",
+      "parentUuid": "ffe09ebe_d8e01762",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b659fbb_a8e05126",
