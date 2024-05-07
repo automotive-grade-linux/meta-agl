@@ -71,6 +71,59 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c532c7_4e3865f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2024-05-07T15:43:15Z",
+      "side": 1,
+      "message": "I\u0027m ok with that in general. QUestion for Marius: if we do not configure it, rdp will be off, right ?",
+      "parentUuid": "05e46493_d7799c59",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd126530_79f50f16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2024-05-07T15:43:15Z",
+      "side": 1,
+      "message": "No the cert stuff is rdp specific. It will work in the same way with the same cert w/o meta-aws. \n\nLocal access via network through rdp for development ?",
+      "parentUuid": "7d36995c_3232c572",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308eef01_b17e9943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2024-05-07T15:43:15Z",
+      "side": 1,
+      "message": "Tnx for the review, comments inline.",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b659fbb_a8e05126",
