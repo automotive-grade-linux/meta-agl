@@ -36,6 +36,41 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e46493_d7799c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-05-07T15:09:35Z",
+      "side": 1,
+      "message": "Inline reply below, but I did have another thought.  Using an override with this seems problematic since Weston is so low down on the stack, and it\u0027s a step backwards from where we\u0027d like to get to for binary packaging support.  How bad would it be to just always build Weston with RDP support?",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d36995c_3232c572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-05-07T15:09:35Z",
+      "side": 1,
+      "message": "The certificate stuff seems to all be AWS specific, does it \"just work\" without any authentication at all if building w/o meta-aws?  Is there much benefit to us actually supporting that?",
+      "parentUuid": "290dbfcf_cca16633",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b659fbb_a8e05126",
