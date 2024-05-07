@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe09ebe_d8e01762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-05-07T12:58:33Z",
+      "side": 1,
+      "message": "I\u0027ve got some inline comments, but one global one is I\u0027d prefer the feature name to be \"agl-aws-rdp\" since the built result is AWS specific AFAICT.",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b659fbb_a8e05126",
+        "filename": "meta-agl-bsp/meta-aws/recipes-graphics/wayland/weston_%.bbappend",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-05-07T12:58:33Z",
+      "side": 1,
+      "message": "There doesn\u0027t seem to be any benefit to putting the content in a .inc and doing a require here if it\u0027s not conditional.  All of the other dynamic layer bbappends in meta-agl-bsp are unconditional, anyways.",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5fd610_33cbaf75",
+        "filename": "meta-agl-core/recipes-graphics/wayland/weston-ini-conf.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-05-07T12:58:33Z",
+      "side": 1,
+      "message": "I\u0027m somewhat not a fan of switching to ?\u003d here (and I could see switching WESTON_DISPLAYS to just \u0027\u003d\u0027). It does not actually do anything in the context of your other changes, since you define a new complete value in the bbappend, and it means that anything downstream that does a \"+\u003d\" gets an unexpected result...",
+      "revId": "4bb57450c3e8cd63d00a08c546127335744381aa",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
