@@ -1,0 +1,8 @@
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Verified+1: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Code-Review+1: Scott Murray <scott.murray@konsulko.com>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Tue, 28 May 2024 12:00:25 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/29938
+Project: AGL/meta-agl
+Branch: refs/heads/quillback
