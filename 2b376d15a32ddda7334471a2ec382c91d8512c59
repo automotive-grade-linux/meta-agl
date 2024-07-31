@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f78f4bf_f49cadf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2024-07-31T16:49:02Z",
+      "side": 1,
+      "message": "It fixes the issue and we take 2 snapshots as expected.",
+      "revId": "2b376d15a32ddda7334471a2ec382c91d8512c59",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
