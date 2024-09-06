@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a904397_78bb1767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2024-09-06T12:36:16Z",
+      "side": 1,
+      "message": "SRCURI needs a fix. \n\n  ERROR: wireplumber-0.5.6-r0 do_fetch: Fetcher failure: Unable to find revision 141b2d5d3f793e20f94421c554d8d9c51143ce0d in branch master even from upstream\n  ERROR: wireplumber-0.5.6-r0 do_fetch: Bitbake Fetcher Error: FetchError(\u0027Unable to fetch URL from any source.\u0027, \u0027git://gitlab.freedesktop.org/gkiagia/wireplumber.git;branch\u003dmaster;protocol\u003dhttps\u0027)\n  \n  \nDue to the upstream repo being now the main repo.",
+      "revId": "9c70e65ba723bd65612487adcd5e99c363bcc4bf",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c061082_0a25d876",
+        "filename": "meta-pipewire/recipes-multimedia/wireplumber/wireplumber_0.5.6.bb",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2024-09-06T12:36:16Z",
+      "side": 1,
+      "message": "this should be \u0027/pipewire/\u0027 ?!?!",
+      "range": {
+        "startLine": 15,
+        "startChar": 33,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "9c70e65ba723bd65612487adcd5e99c363bcc4bf",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
