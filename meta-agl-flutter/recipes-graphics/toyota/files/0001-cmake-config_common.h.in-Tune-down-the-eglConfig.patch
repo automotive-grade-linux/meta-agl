@@ -1,0 +1,59 @@
+From 185687cc68072982eba92d6f568fbe3ee94a055c Mon Sep 17 00:00:00 2001
+From: Marius Vlad <marius.vlad@collabora.com>
+Date: Thu, 17 Oct 2024 17:25:41 +0300
+Subject: [PATCH] cmake/config_common.h.in: Tune down the eglConfig
+
+This seems to flutter-auto display an image on agl-kvm and agl-rdp
+with software rendering. Note this should be properly fixed, this is
+just a test.
+
+Signed-off-by: Marius Vlad <marius.vlad@collabora.com>
+---
+ cmake/config_common.h.in | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/cmake/config_common.h.in b/cmake/config_common.h.in
+index 07ce9b7..4f95118 100644
+--- a/cmake/config_common.h.in
++++ b/cmake/config_common.h.in
+@@ -121,7 +121,7 @@ static constexpr std::array<EGLint, 5> kEglContextAttribs = {{
+     EGL_NONE
+     // clang-format on
+ }};
+-
++#if 0
+ static constexpr std::array<EGLint, 27> kEglConfigAttribs = {{
+     // clang-format off
+     EGL_SURFACE_TYPE, EGL_WINDOW_BIT,
+@@ -154,6 +154,21 @@ static constexpr std::array<EGLint, 27> kEglConfigAttribs = {{
+     EGL_NONE // termination sentinel
+     // clang-format on
+ }};
++#endif
++
++static constexpr std::array<EGLint, 27> kEglConfigAttribs = {{
++    // clang-format off
++    EGL_SURFACE_TYPE, EGL_WINDOW_BIT,
++    EGL_RENDERABLE_TYPE, EGL_OPENGL_ES2_BIT,
++
++    EGL_RED_SIZE, 1,
++    EGL_GREEN_SIZE, 1,
++    EGL_BLUE_SIZE, 1,
++    EGL_ALPHA_SIZE, 2,
++    EGL_NONE // termination sentinel
++    // clang-format on
++}};
++
+ 
+ // All vkCreate* functions take an optional allocator. For now, we select the
+ // default allocator by passing in a null pointer, and we highlight the argument
+@@ -181,4 +196,4 @@ constexpr struct VkAllocationCallbacks* VKALLOC = nullptr;
+ #cmakedefine01 ENV32BIT
+ #cmakedefine01 ENV64BIT
+ 
+-#endif //CONFIG_COMMON_H_
+\ No newline at end of file
++#endif //CONFIG_COMMON_H_
+-- 
+2.43.0
+
