@@ -1,0 +1,32 @@
+From 62383a651bd747f704324995a381d82670ee0877 Mon Sep 17 00:00:00 2001
+From: Marius Vlad <marius.vlad@collabora.com>
+Date: Thu, 24 Oct 2024 14:45:35 +0300
+Subject: [PATCH] key_event_handler: Disable sending events over channel
+
+We don't seem to have a valid channel when we don't have keyboard
+input which causes flutter-auto to crash. This a work-around for
+testing.
+
+Bug-AGL: SPEC-5260
+Signed-off-by: Marius Vlad <marius.vlad@collabora.com>
+---
+ shell/platform/homescreen/key_event_handler.cc | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/shell/platform/homescreen/key_event_handler.cc b/shell/platform/homescreen/key_event_handler.cc
+index 6357210..ba812d3 100644
+--- a/shell/platform/homescreen/key_event_handler.cc
++++ b/shell/platform/homescreen/key_event_handler.cc
+@@ -58,6 +58,8 @@ void KeyEventHandler::KeyboardHook(bool released,
+     event.AddMember(kTypeKey, kKeyDown, allocator);
+   }
+ 
+-  channel_->Send(event);
++  // FIXME: check for channel validity as we don't seem to have a channel when
++  // switching out from rdp client
++  //channel_->Send(event);
+ }
+ }  // namespace flutter
+-- 
+2.43.0
+
