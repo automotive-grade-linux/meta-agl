@@ -14,6 +14,7 @@ PACKAGECONFIG:append = " \
 
 PACKAGECONFIG:remove = " \
    ${@bb.utils.contains('VIRTUAL-RUNTIME_net_manager','systemd','','timesyncd',d)} \
+   cgroupv2 \
 "
 
 # Enable systemd-coredump when agl-devel is set on
