@@ -35,6 +35,24 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49044bed_eea1c2c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2024-11-12T23:54:31Z",
+      "side": 1,
+      "message": "LXC5.0.x and LXC6.0.x has a cgroupv2 support, but it lost lxc.cgroup.dir.x feature. It need to protect overwrite resource limitation setting from guest side.\nAt least, it need to update to LXC6.0.x to get a improvement resource control in feature.\n\nAnd it require to big change in latest container management daemon and lxc configs for lxc only integration.  In this case, I will drop lxc only integration from all board to avoid more big work.",
+      "parentUuid": "c95e399f_19204d47",
+      "revId": "8f7ca796ca017da974375a1ee64e839c17ffbd4a",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b44c317b_ba46ed1d",
