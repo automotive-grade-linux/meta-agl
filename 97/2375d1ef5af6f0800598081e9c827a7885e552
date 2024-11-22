@@ -1,0 +1,9 @@
+ci-image-boot-test+1: Jenkins Job builder account
+Verified+1: Jenkins Job builder account
+ci-image-build+1: Jenkins Job builder account
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Fri, 22 Nov 2024 15:44:31 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/30557
+Project: AGL/meta-agl
+Branch: refs/heads/ricefish
