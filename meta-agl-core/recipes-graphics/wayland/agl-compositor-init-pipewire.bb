@@ -7,18 +7,34 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 SRC_URI = "file://agl-compositor-pipewire.conf \
+           file://agl-compositor-stream-pipewire.service \
 "
 
 S = "${WORKDIR}"
 
+AGL_KVM_REMOTE_OUTPUT_IP ?= "172.16.10.2"
+AGL_KVM_REMOTE_OUTPUT_PORT ?= "5005"
+
 do_install() {
+    sed -i -e "s,@REMOTE_OUTPUT_IP@,${AGL_KVM_REMOTE_OUTPUT_IP},g" \
+	${WORKDIR}/agl-compositor-stream-pipewire.service
+
+    sed -i -e "s,@REMOTE_OUTPUT_PORT@,${AGL_KVM_REMOTE_OUTPUT_PORT},g" \
+	${WORKDIR}/agl-compositor-stream-pipewire.service
+
+    install -D -p -m0644 ${WORKDIR}/agl-compositor-stream-pipewire.service ${D}${systemd_system_unitdir}/agl-compositor-stream-pipewire.service
+
     install -d ${D}${systemd_system_unitdir}/agl-compositor.service.d
     install -m644 ${WORKDIR}/agl-compositor-pipewire.conf ${D}/${systemd_system_unitdir}/agl-compositor.service.d/agl-compositor-pipewire.conf
 }
+
 FILES:${PN} += "\
     ${systemd_system_unitdir}/agl-compositor.service.d \
     ${systemd_system_unitdir}/agl-compositor.service.d/agl-compositor-pipewire.conf \
+    ${systemd_system_unitdir}/agl-compositor-stream-pipewire.service \
     "
 
 RDEPENDS:${PN} = "agl-compositor-init weston-ini"
 RCONFLICTS:${PN} = "weston-init"
+
+SYSTEMD_SERVICE:${PN} = "agl-compositor-stream-pipewire.service"
