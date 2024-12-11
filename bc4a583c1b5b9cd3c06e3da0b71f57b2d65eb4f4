@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657bc8c4_87887afb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797
+      },
+      "writtenOn": "2024-12-11T10:31:45Z",
+      "side": 1,
+      "message": "Patchset now contains a SRCREV bump for AGL compositor to get a couple of hot-fixes for getting PipeWire streaming working.",
+      "revId": "bc4a583c1b5b9cd3c06e3da0b71f57b2d65eb4f4",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
