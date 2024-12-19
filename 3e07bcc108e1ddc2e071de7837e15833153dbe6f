@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b52ec1f_ad637ba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2024-12-19T19:22:09Z",
+      "side": 1,
+      "message": "Doesn\u0027t the beaglebone machine come from meta-ti?  There\u0027s also beaglebone-yocto in poky we coule maybe switch our \"beaglebone\" to in a pinch...",
+      "revId": "3e07bcc108e1ddc2e071de7837e15833153dbe6f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
