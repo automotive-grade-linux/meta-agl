@@ -2,7 +2,7 @@ SUMMARY = "Startup systemd unit for the AGL Wayland compositor"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384361b4de20420"
 
-inherit systemd
+inherit systemd combine-multiple-file
 
 # Reuse include file from upstream weston since we have the same requirements
 require recipes-graphics/wayland/required-distro-features.inc
@@ -22,6 +22,9 @@ AGL_COMPOSITOR_USE_PIXMAN ??= "0"
 
 AGL_COMPOSITOR_ARGS:append = " ${@bb.utils.contains("DISTRO_FEATURES", "agl-devel", " --debug", "",d)}"
 AGL_COMPOSITOR_ARGS:append = " ${@bb.utils.contains("WESTON_USE_PIXMAN", "1", " --use-pixman", "",d)}"
+
+COMBINE_MULTIPLE_FILE_TARGET_PATH = "${sysconfdir}/default/"
+COMBINE_MULTIPLE_FILE_TARGET_FILE = "agl-compositor"
 
 do_install() {
     # Install systemd service
