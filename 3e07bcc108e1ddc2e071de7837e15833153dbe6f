@@ -16,6 +16,23 @@
       "message": "Doesn\u0027t the beaglebone machine come from meta-ti?  There\u0027s also beaglebone-yocto in poky we coule maybe switch our \"beaglebone\" to in a pinch...",
       "revId": "3e07bcc108e1ddc2e071de7837e15833153dbe6f",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd168ecb_5f2c5a1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-01-02T21:16:40Z",
+      "side": 1,
+      "message": "we cannot build the flutter image for beagle ... nor rust atm.",
+      "revId": "3e07bcc108e1ddc2e071de7837e15833153dbe6f",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
