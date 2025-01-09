@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342d4af8_692916e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-01-09T15:07:48Z",
+      "side": 1,
+      "message": "After going through the history, I would prefer switching back to the systemd override (patchset 5) as it\u0027s much simpler and I\u0027m not that concerned with respect to confusion over the environment file ATM.  If the need for this workaround persists, we can look into working up something the alternatives mechanism for /etc/default/agl-compositor.env in a later release.",
+      "revId": "22bfd9c9c5443e8e58d4807bbce639f094632755",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
