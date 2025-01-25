@@ -16,6 +16,24 @@
       "message": "In my local build, I used BBMASK instead, but this is perhaps more visible. Have you tried contacting the BSP maintainer, it would be good if they addressed this upstream so we did not need a workaround?",
       "revId": "f8b6690fcc607ccc6375f2f1595fc5c3fbbe4cb1",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1961c4_407ed0f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-01-25T13:39:06Z",
+      "side": 1,
+      "message": "It\u0027s already reported at issue #137 in upstream.",
+      "parentUuid": "4264991d_704286c9",
+      "revId": "f8b6690fcc607ccc6375f2f1595fc5c3fbbe4cb1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
