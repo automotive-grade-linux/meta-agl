@@ -9,6 +9,6 @@ IMAGE_INSTALL:append = " \
 "
 
 # For systemd CAN bus configuration
-#MACHINE_FEATURES:append = " canfd"
+MACHINE_FEATURES:append = " canfd"
 CANBUS_NETWORK_CONFIG = "canbus-can-fd.network"
 
