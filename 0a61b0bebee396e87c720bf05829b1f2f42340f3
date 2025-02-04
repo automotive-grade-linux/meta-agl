@@ -16,6 +16,23 @@
       "message": "Can\u0027t we enable it in config.txt with \"cgroup_memory\u003d1 cgroup_enable\u003dmemory\" ?\nThat would avoid us patching the kernel.\nReference:\nhttps://github.com/High5Apps/organize-backend/commit/66851b26baf4691763a53b191a69a1a782805da4",
       "revId": "0a61b0bebee396e87c720bf05829b1f2f42340f3",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6edeae_9edda3e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-02-04T20:02:00Z",
+      "side": 1,
+      "message": "If we can make the config.txt change work this would be good.",
+      "revId": "0a61b0bebee396e87c720bf05829b1f2f42340f3",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
