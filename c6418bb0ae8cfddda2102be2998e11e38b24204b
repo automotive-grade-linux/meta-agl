@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99881d9_25db5454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-03-20T11:17:23Z",
+      "side": 1,
+      "message": "Thanks for the patchset. We\u0027ll review this next.\nMaybe we have suggestions or ask for edits.\nSo it may take an iteration or two.\nIn any case we\u0027ll work with you on the patch.\nYour contribution is very welcome.",
+      "revId": "c6418bb0ae8cfddda2102be2998e11e38b24204b",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
