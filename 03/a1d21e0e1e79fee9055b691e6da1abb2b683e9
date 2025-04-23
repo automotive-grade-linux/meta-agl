@@ -1,0 +1,9 @@
+ci-image-build+1: Jenkins Job builder account
+ci-image-boot-test+1: Jenkins Job builder account
+Code-Review+2: Scott Murray <scott.murray@konsulko.com>
+Verified+1: Jenkins Job builder account
+Submitted-by: Scott Murray <scott.murray@konsulko.com>
+Submitted-at: Wed, 23 Apr 2025 13:44:18 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/30929
+Project: AGL/meta-agl
+Branch: refs/heads/master
