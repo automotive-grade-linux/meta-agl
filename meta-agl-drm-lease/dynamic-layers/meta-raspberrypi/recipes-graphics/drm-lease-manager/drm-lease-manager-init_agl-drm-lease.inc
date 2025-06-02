@@ -1,2 +1,2 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 SRC_URI = "file://drm-lease-manager.ini"
