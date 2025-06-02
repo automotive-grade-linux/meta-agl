@@ -16,6 +16,23 @@
       "message": "I believe these and probably the rcar-gen3 tweaks could instead be done like how the rcar-gen3 specific patch is handled in meta-agl/meta-agl-core/recipes-multimedia/gstreamer1.0-plugins-bad (i.e. using the existing overrides mechanism)  I think I would prefer that if you\u0027re just needing to install a different .ini file or the like, as opposed to needing to change do_compile/do_install or the like.",
       "revId": "c04db52531c8a64beddb2b5d64f6050db90f6cca",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bbcba0_8ae3686a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-06-02T19:28:08Z",
+      "side": 1,
+      "message": "Also, subject line of commit should have \"meta-agl-drm-lease: \" prefix.",
+      "revId": "c04db52531c8a64beddb2b5d64f6050db90f6cca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
