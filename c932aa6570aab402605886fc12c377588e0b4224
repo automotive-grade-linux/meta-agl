@@ -41,6 +41,30 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a2fdae_caa67d26",
+        "filename": "meta-agl-core/conf/distro/agl.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-10-15T15:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6834c4e5_03fd4d5f",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 51
+      },
+      "revId": "c932aa6570aab402605886fc12c377588e0b4224",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8ee8a47_664883f1",
@@ -64,6 +88,30 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35d0ef8_c3a5d058",
+        "filename": "meta-agl-core/conf/distro/agl.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-10-15T15:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ee8a47_664883f1",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 60
+      },
+      "revId": "c932aa6570aab402605886fc12c377588e0b4224",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e87d05ee_ba657190",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-10-15T12:25:23Z",
       "side": 1,
       "message": "Include these.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 43
+      },
+      "revId": "c932aa6570aab402605886fc12c377588e0b4224",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0ab581_a6d6af41",
+        "filename": "meta-agl-core/conf/distro/agl.conf",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-10-15T15:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e87d05ee_ba657190",
       "range": {
         "startLine": 148,
         "startChar": 0,
