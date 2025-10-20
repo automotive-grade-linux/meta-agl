@@ -1,0 +1,9 @@
+ci-image-boot-test+1: Jenkins Job builder account
+Code-Review+2: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+ci-image-build+1: Jenkins Job builder account
+Verified+1: Jenkins Job builder account
+Submitted-by: Jan-Simon Moeller <jsmoeller@linuxfoundation.org>
+Submitted-at: Mon, 20 Oct 2025 17:03:33 +0000
+Reviewed-on: https://gerrit.automotivelinux.org/gerrit/c/AGL/meta-agl/+/31190
+Project: AGL/meta-agl
+Branch: refs/heads/trout
