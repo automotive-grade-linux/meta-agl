@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8ccc02_dea0d24e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "Hi Yamaguchi-san. Thank you for the v4h support patchset. \nPlease consider my comments below. Thank you.",
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86dc52f_d0973422",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "do we need \u0027bsp-demo\u0027 ? what is in there we need ?\ndo we need \u0027bsp-tools\u0027 ? what is in there we need ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 64
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b5e97b_318c0eba",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "Why is this required ? Do we need this for newer distros ? Wouldn\u0027t this not be a global setting ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c1023c_8fccfff0",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "already there",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c47399a_9b47720f",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "Two thoughts:\n- as a _global_ flag I\u0027d rather see the user set this himself\n- if we can limit to just :pn-gstreamer and :sparrow-hawk , I\u0027m ok with it.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378f4921_8d67432a",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "This is not in our DISTRO_FEATURES -- why do we have to remove it ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27abc6f7_8e07bbbd",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "Now is this specific to SH-board or more likely affecting the nativesdk across the board / globally ?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901c089f_b652a5d1",
+        "filename": "templates/machine/sparrow-hawk/50_bblayers.conf.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-03T11:45:18Z",
+      "side": 1,
+      "message": "why does the BSP require meta-python ?",
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
