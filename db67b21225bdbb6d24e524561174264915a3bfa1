@@ -65,6 +65,30 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b941e12_deccc1b0",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-04T14:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "490899bf_ee5e5389",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 64
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b5e97b_318c0eba",
@@ -78,6 +102,30 @@
       "writtenOn": "2025-12-03T11:45:18Z",
       "side": 1,
       "message": "Why is this required ? Do we need this for newer distros ? Wouldn\u0027t this not be a global setting ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c682fc85_2b49944d",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-04T14:28:53Z",
+      "side": 1,
+      "message": "It carries from meta-sparrow-hawk default config.  Need to ask to renesas.",
+      "parentUuid": "57b5e97b_318c0eba",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -206,6 +254,30 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c027b4a_78ce410c",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-04T14:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6faf3eb1_5257a69e",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "378f4921_8d67432a",
@@ -302,6 +374,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7ba1b9c_5f709454",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-04T14:28:53Z",
+      "side": 1,
+      "message": "It carries from meta-sparrow-hawk default config.  Need to ask to renesas.",
+      "parentUuid": "27abc6f7_8e07bbbd",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "901c089f_b652a5d1",
         "filename": "templates/machine/sparrow-hawk/50_bblayers.conf.inc",
         "patchSetId": 2
@@ -331,6 +427,24 @@
       "side": 1,
       "message": "It pick from LAYERDEPENDS of meta-sparrow-hawk.\nAnd need to add meta-networking..",
       "parentUuid": "901c089f_b652a5d1",
+      "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a847e43a_0843a268",
+        "filename": "templates/machine/sparrow-hawk/50_bblayers.conf.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-04T14:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c74e0f2_a66518b7",
       "revId": "db67b21225bdbb6d24e524561174264915a3bfa1",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
