@@ -33,6 +33,24 @@
       "message": "Also, there is a strong case to be made for squashing whatever is decided on for this into 31340, as that change is unbuildable out of the box without some form of workaround for the bin file.",
       "revId": "aff4c7c99bc0b1c6f20c4ae103e4e1ae98b7d9f1",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28739465_27c61852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-17T08:53:07Z",
+      "side": 1,
+      "message": "How to remove this workaround, it\u0027s depend on meta-sparrowhawk upstream work, not a AGL work.\nCurrently, everyone could not download firmware.\nUpdate linux-firmware recipe by resesas bsp?\nDownload and install pciefirmware by sparrow-hawk-fw?\n\nCurrent V4H-SH board can not use USB that caused by this issue.  On the other hand, AGL demo IVI and IC container can exec fullfeature using RPI display.",
+      "parentUuid": "ada4616a_1b5d6420",
+      "revId": "aff4c7c99bc0b1c6f20c4ae103e4e1ae98b7d9f1",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
