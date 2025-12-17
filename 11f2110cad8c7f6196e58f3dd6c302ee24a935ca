@@ -35,6 +35,24 @@
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "224869ed_3978644f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-17T08:43:28Z",
+      "side": 1,
+      "message": "kernel-module-gles:\nThis error caused in your yocto environment? In my environment, it success to build.\n\nbbappends:\nIt\u0027s good point.  IMU, upstream supports to non wayland environment.  Ex. directly use drm.\nIn this case, upstream should not depend to wayland-wsegl.\n\nOn of the idea.  We will change upstream recipe \"if DISTRO_FEATURES has wayland, gles-user-module add RDEPEND to wayland-wsegl\".  But currently this bbappend is needed.\n\nkernel-module-gles.bbappend is a traditional fix in R-Car environment.  It same as R-CarGen3.\n\n\nBBMASK:\nNeed to discuss renesas bsp developers every points.\nNFS: Could you share detaile of runtime problems? I don\u0027t use NFS environment. I don\u0027t that problems.",
+      "parentUuid": "4efe36dc_d1733eeb",
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "434b6fbb_c9b21e76",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-12-17T03:21:20Z",
       "side": 1,
       "message": "We have this for the other boards used in the IC EG demo, but can you clarify why it is that it needs it?  Is it because PulseAudio in your demo does not work without it?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d425513c_aec53567",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-17T08:43:28Z",
+      "side": 1,
+      "message": "It change volume setting in some boards (Nano-PC T6, V4H-SH, R-CarGen3).  The default setting of those boards are muting many sound channels other than master volume.\nIf this setting is removed, AGL user need to change mixer by myself.   But that setting is much complex.\nIt is required in agl-ivi-demo-* not olny a IC demo.",
+      "parentUuid": "434b6fbb_c9b21e76",
       "range": {
         "startLine": 8,
         "startChar": 4,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ea00d75_a1e2e013",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-17T08:43:28Z",
+      "side": 1,
+      "message": "OK, it remove.",
+      "parentUuid": "d5d8790b_284d0e75",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 64
+      },
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4fda7430_6a473ce9",
         "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
         "patchSetId": 4
@@ -94,6 +160,30 @@
       "writtenOn": "2025-12-17T03:21:20Z",
       "side": 1,
       "message": "Since the other Renesas board configs have had this, I can live with having it here for now.  However, in next branch I have changed this to a more specific declaration in the IC EG container feature configuration, which I think is much better because with it here we\u0027re forcing it on for all downstream images.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e6a152_7994dd47",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2025-12-17T08:43:28Z",
+      "side": 1,
+      "message": "Is it unnecessarily to change this line?",
+      "parentUuid": "4fda7430_6a473ce9",
       "range": {
         "startLine": 30,
         "startChar": 0,
