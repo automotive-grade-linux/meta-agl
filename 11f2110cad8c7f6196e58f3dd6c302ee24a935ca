@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efe36dc_d1733eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-12-17T03:21:20Z",
+      "side": 1,
+      "message": "In addition to my inline comments of the .inc file changes below, I have the following questions:\n* kernel-module-gles fails to build for me locally, and AFAICT it is due to its source missing tracing macro changes made in 6.10.  It is unclear to me how your builds and the upstream github CI builds have been working, as I see no workaround for this anywhere.\n* How were the bbappend tweaks for kernel-module-gles, gles-user-module, and wayland-wsegl arrived at? I\u0027m somewhat guessing they stem from upstream relying on the renesas-graphics packagegroup, making these real dependency bugs we need to address with them...\n\nOther comments:\n* More BBMASKs will be required, as I can\u0027t see wanting the os-release change, and the systemd hack for NFS mounts has caused runtime problems on every other Renesas platform and needed to be disabled.  Also, the busybox patching strikes me as strange, as it seems like it would support 921k baud, and AFAICT that\u0027s all that should be required for this board.",
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434b6fbb_c9b21e76",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-12-17T03:21:20Z",
+      "side": 1,
+      "message": "We have this for the other boards used in the IC EG demo, but can you clarify why it is that it needs it?  Is it because PulseAudio in your demo does not work without it?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d8790b_284d0e75",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-12-17T03:21:20Z",
+      "side": 1,
+      "message": "IMO this should not be added here, as the packagegroup seems intended for local Python development with pip, which seems very situational.  The tools packagegroup at least seems focused on hardware testing tools.",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 64
+      },
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fda7430_6a473ce9",
+        "filename": "meta-agl-bsp/conf/include/agl_sparrow-hawk.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2025-12-17T03:21:20Z",
+      "side": 1,
+      "message": "Since the other Renesas board configs have had this, I can live with having it here for now.  However, in next branch I have changed this to a more specific declaration in the IC EG container feature configuration, which I think is much better because with it here we\u0027re forcing it on for all downstream images.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "11f2110cad8c7f6196e58f3dd6c302ee24a935ca",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    }
+  ]
+}
