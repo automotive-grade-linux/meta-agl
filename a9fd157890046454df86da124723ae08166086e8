@@ -16,6 +16,24 @@
       "message": "It\u0027s used for \u0027 When gstreamer1.0 package is installed, it foce install gstreamer1.0-rockchip-rockchipmpp in rockchip environment\u0027.\nIf this RDDEPEND will remove, all image will not install gstreamer1.0-rockchip-rockchipmpp package.",
       "revId": "a9fd157890046454df86da124723ae08166086e8",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42c6511_eecb7fd4",
+        "filename": "meta-agl-bsp/meta-rockchip/recipes-multimedia/gstreamer/gstreamer1.0_%.bbappend",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 4
+      },
+      "writtenOn": "2025-12-22T09:44:41Z",
+      "side": 0,
+      "message": "See https://github.com/JeffyCN/meta-rockchip/pull/162",
+      "parentUuid": "13d9c184_db83fe0f",
+      "revId": "a9fd157890046454df86da124723ae08166086e8",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
