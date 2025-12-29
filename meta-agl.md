@@ -14,24 +14,26 @@ The `meta-agl` layer itself contains many sub-layers and files.
 Following is a "tree" look at the layer:
 
 ```
-|-- LICENSE
-|-- LICENSE.GPL-2.0-only
-|-- LICENSE.MIT
-|-- README-AGL.md
-|-- README.md -> meta-agl.md
-|-- agl-layers-overview.md
-|-- docs
-|-- meta-agl-bsp
-|-- meta-agl-core
-|-- meta-agl-core-test
-|-- meta-agl-ic
-|-- meta-agl-ivi
-|-- meta-agl-kuksa-val
-|-- meta-agl.md
-|-- meta-netboot
-|-- meta-pipewire
-|-- scripts
-`-- templates
+... LICENSE
+... LICENSE.GPL-2.0-only
+... LICENSE.MIT
+... README-AGL.md
+... README.md -> meta-agl.md
+... agl-layers-overview.md
+... docs
+... meta-agl-bsp
+... meta-agl-core
+... meta-agl-drm-lease
+... meta-agl-flutter
+... meta-agl-ic
+... meta-agl-ivi
+... meta-agl-kuksa-val
+... meta-agl.md
+... meta-app-framework
+... meta-netboot
+... meta-pipewire
+... scripts
+... templates
 ```
 
 This list provides some overview information on the files and sub-layers
@@ -44,7 +46,8 @@ in `meta-agl`:
 * `meta-agl-bsp`: Contains adaptations for recipes and required packages
   to boot an AGL distribution on targeted hardware and emulation (i.e. QEMU).
 * `meta-agl-core`: This is the core layer with essential recipes and the distro.
-* `meta-agl-core-test`: recipes supporting qa images (separate layer due to external dependencies)
+* `meta-agl-drm-lease`: recipes supporting drm lease manager enabling sharing of drm devices
+* `meta-agl-flutter`: Core flutter integration
 * `meta-agl-ic`: Instrument Cluster platform
 * `meta-agl-ivi`: IVI platform
 * `meta-agl-kuksa-val`: Contains KUKSA.val databroker and VSS schema tooling recipes.
@@ -96,6 +99,3 @@ meta-agl-core/recipes-platform/images/agl-image-weston.bb
 
 ### image for use in the YP autobuilder
 meta-agl-core/recipes-platform/images/agl-image-core-autobuilder.bb
-
-### image with extra QA tooling (e.g. to run LTP)
-meta-agl-core-test/images/agl-image-minimal-qa.bb
