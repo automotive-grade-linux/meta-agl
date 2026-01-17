@@ -46,6 +46,30 @@
       },
       "revId": "a6d25dad08324f446ef37bcbd9a669826d408b72",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b326aff5_a32260ff",
+        "filename": "meta-agl-bsp/meta-sifive/recipes-bsp/u-boot/u-boot-sifive_2023.07.02.bbappend",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 637
+      },
+      "writtenOn": "2026-01-17T12:59:52Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "bbb45f1b_c6f66652",
+      "range": {
+        "startLine": 4,
+        "startChar": 40,
+        "endLine": 4,
+        "endChar": 41
+      },
+      "revId": "a6d25dad08324f446ef37bcbd9a669826d408b72",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
