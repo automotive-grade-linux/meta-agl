@@ -33,6 +33,23 @@
       "message": "recheck",
       "revId": "21c46b75917db3ebd82e05e7959b4d59add9bc7c",
       "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376736b3_ec7e3e95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 597
+      },
+      "writtenOn": "2026-02-05T15:50:02Z",
+      "side": 1,
+      "message": "Actually, I may need to do similar for Sparrow Hawk, might be better to hold off to see if we do need something for it, which would make me lean towards just doing this in meta-agl-core.",
+      "revId": "21c46b75917db3ebd82e05e7959b4d59add9bc7c",
+      "serverId": "2db66874-6d0c-4434-a3ad-56d904acc56e"
     }
   ]
 }
